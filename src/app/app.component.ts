@@ -42,8 +42,11 @@ export class AppComponent {
 
     afterNextRender(() => {
       // Mesure d'audience hors du bundle initial : chargée une fois la page affichée.
+      // L'application peut avoir été détruite entre-temps (tests, rechargement).
       void import('./core/services/analytics.service').then(
-        ({ AnalyticsService }) => injector.get(AnalyticsService).init(),
+        ({ AnalyticsService }) => {
+          if (!destroyRef.destroyed) injector.get(AnalyticsService).init();
+        },
       );
       const detach = pointerEffects.attach(this.ambience().nativeElement);
       destroyRef.onDestroy(detach);

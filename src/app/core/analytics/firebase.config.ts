@@ -7,12 +7,12 @@
  * l'indique : le site fonctionne normalement.
  */
 export const firebaseConfig = {
-  apiKey: '',
+  apiKey: 'AIzaSyBKdlpQJQfEp_3DG7Mak5kv_9LE2401hCs',
   authDomain: 'portfolio-brice.firebaseapp.com',
   projectId: 'portfolio-brice',
   storageBucket: 'portfolio-brice.firebasestorage.app',
-  messagingSenderId: '',
-  appId: '',
+  messagingSenderId: '761514454449',
+  appId: '1:761514454449:web:3649b8de530bbb73dd6190',
 };
 
 export type FirebaseConfig = typeof firebaseConfig;
