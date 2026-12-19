@@ -23,11 +23,13 @@ class BlankComponent {}
 
 const backend = (enabled = true) => ({
   enabled,
+  adminUid: 'uid-admin',
   record: vi.fn<AnalyticsBackend['record']>(() => Promise.resolve()),
   load: vi.fn(),
   currentUser: vi.fn(),
   signInWithGoogle: vi.fn(),
   signOut: vi.fn(),
+  deleteCurrentUser: vi.fn(),
 });
 
 const setup = (options: { enabled?: boolean; platform?: string } = {}) => {

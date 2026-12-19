@@ -16,3 +16,9 @@ export const firebaseConfig = {
 };
 
 export type FirebaseConfig = typeof firebaseConfig;
+
+/**
+ * UID du compte Google admin (console Firebase > Authentication). Doit rester
+ * identique à celui de `firestore.rules`, qui seul protège réellement les données.
+ */
+export const ADMIN_UID = 'edOKVzAdgyU8eSFGstLKWG3qucu1';

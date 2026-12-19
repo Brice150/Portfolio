@@ -93,7 +93,7 @@
     @if (state() === 'error') {
       <div class="status surface" role="alert">
         <app-icon name="alert" size="1.2em" />
-        <p>Impossible de charger les statistiques.</p>
+        <p>{{ loadError() }}</p>
         <button type="button" class="btn btn-ghost" (click)="load()">
           Réessayer
         </button>

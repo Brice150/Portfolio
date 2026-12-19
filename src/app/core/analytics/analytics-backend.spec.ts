@@ -23,7 +23,7 @@ describe('ANALYTICS_BACKEND', () => {
 
   it('reste désactivé tant que la configuration Firebase est vide', () => {
     expect(
-      createFirebaseBackend({ ...firebaseConfig, apiKey: '' }).enabled,
+      createFirebaseBackend({ ...firebaseConfig, apiKey: '' }, 'uid').enabled,
     ).toBe(false);
   });
 });
