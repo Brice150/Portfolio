@@ -37,9 +37,10 @@ service cloud.firestore {
         && diff.affectedKeys().size() <= 1;
     }
 
-    function bumpsVisits() {
-      let previous = resource == null ? 0 : resource.data.get('visits', 0);
-      let next = request.resource.data.get('visits', 0);
+    // Un compteur simple (visites, visites engagées) avance de 0 ou 1.
+    function bumpsCount(field) {
+      let previous = resource == null ? 0 : resource.data.get(field, 0);
+      let next = request.resource.data.get(field, 0);
       return next is int && (next - previous) in [0, 1];
     }
 
@@ -48,11 +49,19 @@ service cloud.firestore {
 
       allow create, update: if day.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
         && isCurrentDay(day)
-        && request.resource.data.keys().hasOnly(['visits', 'pages', 'sources', 'clicks'])
-        && bumpsVisits()
+        && request.resource.data.keys().hasOnly([
+          'visits', 'engaged', 'pages', 'sources', 'clicks',
+          'landings', 'devices', 'langs', 'conversions'
+        ])
+        && bumpsCount('visits')
+        && bumpsCount('engaged')
         && bumpsOneKey('pages')
         && bumpsOneKey('sources')
-        && bumpsOneKey('clicks');
+        && bumpsOneKey('clicks')
+        && bumpsOneKey('landings')
+        && bumpsOneKey('devices')
+        && bumpsOneKey('langs')
+        && bumpsOneKey('conversions');
 
       allow delete: if false;
     }

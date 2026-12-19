@@ -9,6 +9,14 @@ export interface AnalyticsHit {
   source?: string;
   page?: string;
   click?: string;
+  /** Page d'arrivée, appareil et langue : notés avec la visite. */
+  landing?: string;
+  device?: string;
+  lang?: string;
+  /** Visite qui a vu une deuxième page ou cliqué : comptée une fois. */
+  engaged?: boolean;
+  /** Action clé rapportée à l'origine de la visite : `linkedin__cv`. */
+  conversion?: string;
 }
 
 /** Compteurs d'une journée, tels que stockés dans `analytics/{AAAA-MM-JJ}`. */
@@ -18,6 +26,12 @@ export interface AnalyticsDay {
   pages: Record<string, number>;
   sources: Record<string, number>;
   clicks: Record<string, number>;
+  /** Compteurs ajoutés après la mise en service : absents des premiers jours. */
+  engaged?: number;
+  landings?: Record<string, number>;
+  devices?: Record<string, number>;
+  langs?: Record<string, number>;
+  conversions?: Record<string, number>;
 }
 
 /** Compte connecté sur la page admin. */

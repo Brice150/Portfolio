@@ -59,6 +59,11 @@ export const createFirebaseBackend = (
       if (hit.source) data['sources'] = { [hit.source]: one };
       if (hit.page) data['pages'] = { [hit.page]: one };
       if (hit.click) data['clicks'] = { [hit.click]: one };
+      if (hit.engaged) data['engaged'] = one;
+      if (hit.landing) data['landings'] = { [hit.landing]: one };
+      if (hit.device) data['devices'] = { [hit.device]: one };
+      if (hit.lang) data['langs'] = { [hit.lang]: one };
+      if (hit.conversion) data['conversions'] = { [hit.conversion]: one };
 
       await lite.setDoc(lite.doc(db, COLLECTION, day), data, { merge: true });
     },
@@ -82,6 +87,11 @@ export const createFirebaseBackend = (
           pages: counters(data['pages']),
           sources: counters(data['sources']),
           clicks: counters(data['clicks']),
+          engaged: typeof data['engaged'] === 'number' ? data['engaged'] : 0,
+          landings: counters(data['landings']),
+          devices: counters(data['devices']),
+          langs: counters(data['langs']),
+          conversions: counters(data['conversions']),
         };
       });
     },
