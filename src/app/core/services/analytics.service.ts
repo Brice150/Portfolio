@@ -9,10 +9,17 @@ import {
   analyticsDay,
 } from '../analytics/analytics-backend';
 import { resolveSource, sanitizeKey } from '../analytics/sources';
+import { LanguageService } from './language.service';
 
 /** Posé par la page admin : les visites du propriétaire ne sont pas comptées. */
 export const OPT_OUT_KEY = 'portfolio-analytics-optout';
-const SESSION_KEY = 'portfolio-analytics-session';
+const SESSION_PREFIX = 'portfolio-analytics-';
+
+/** Actions clés rapportées à l'origine de la visite, une fois par visite. */
+const CONVERSIONS: Record<string, string> = {
+  cv: 'cv',
+  contact_sent: 'contact',
+};
 
 /** Développement local : rien n'est compté. */
 export const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -27,12 +34,14 @@ export class AnalyticsService {
   private readonly backend = inject(ANALYTICS_BACKEND);
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
+  private readonly languageService = inject(LanguageService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private started = false;
   private lastPage: string | null = null;
-  private sessionChecked = false;
+  private readonly memory = new Map<string, string>();
+  private storageBlocked = false;
 
   init(): void {
     if (this.started || !this.active()) return;
@@ -57,7 +66,7 @@ export class AnalyticsService {
 
   /** Événement qui n'est pas un clic, comme l'envoi réussi du formulaire. */
   track(key: string): void {
-    if (this.active()) this.send({ click: sanitizeKey(key) });
+    if (this.active()) this.recordClick(key);
   }
 
   setOptOut(optOut: boolean): void {
@@ -99,45 +108,93 @@ export class AnalyticsService {
     if (!page || page === this.lastPage) return;
     this.lastPage = page;
 
-    if (this.isNewSession()) {
-      const location = this.document.defaultView!.location;
+    if (this.once('visit')) {
+      const view = this.document.defaultView!;
+      const source = resolveSource(
+        view.location.search,
+        this.document.referrer,
+        view.location.hostname,
+      );
+      this.write('source', source);
       this.send({
         visit: true,
         page,
-        source: resolveSource(
-          location.search,
-          this.document.referrer,
-          location.hostname,
-        ),
+        source,
+        landing: page,
+        device: deviceType(view),
+        lang: this.languageService.lang(),
       });
       return;
     }
 
-    this.send({ page });
+    this.send({ page, ...this.engagement() });
   }
 
   private onClick(event: Event): void {
     const target = event.target as Element | null;
     const tracked = target?.closest?.('[data-track]');
-    const key = sanitizeKey(tracked?.getAttribute('data-track') ?? '');
 
-    if (key) this.send({ click: key });
+    this.recordClick(tracked?.getAttribute('data-track') ?? '');
   }
 
-  /** Une visite par onglet : `sessionStorage` disparaît avec lui. */
-  private isNewSession(): boolean {
-    if (this.sessionChecked) return false;
-    this.sessionChecked = true;
+  private recordClick(raw: string): void {
+    const click = sanitizeKey(raw);
+    if (!click) return;
 
-    try {
-      const storage = this.document.defaultView!.sessionStorage;
-      if (storage.getItem(SESSION_KEY)) return false;
-      storage.setItem(SESSION_KEY, '1');
-    } catch {
-      // Stockage bloqué : chaque chargement complet compte comme une visite.
+    const action = CONVERSIONS[click];
+    const conversion =
+      action && this.once(`conversion-${action}`)
+        ? `${this.read('source') ?? 'direct'}__${action}`
+        : undefined;
+
+    this.send({
+      click,
+      ...this.engagement(),
+      ...(conversion ? { conversion } : {}),
+    });
+  }
+
+  /** Deuxième page ou premier clic : la visite n'est plus un simple passage. */
+  private engagement(): { engaged?: true } {
+    return this.once('engaged') ? { engaged: true } : {};
+  }
+
+  /** Vrai la première fois par onglet : `sessionStorage` disparaît avec lui. */
+  private once(flag: string): boolean {
+    if (this.read(flag)) return false;
+    this.write(flag, '1');
+    return true;
+  }
+
+  private read(key: string): string | null {
+    if (!this.storageBlocked) {
+      try {
+        return this.document.defaultView!.sessionStorage.getItem(
+          SESSION_PREFIX + key,
+        );
+      } catch {
+        // Stockage bloqué : la session vit le temps de la page.
+        this.storageBlocked = true;
+      }
     }
 
-    return true;
+    return this.memory.get(key) ?? null;
+  }
+
+  private write(key: string, value: string): void {
+    if (!this.storageBlocked) {
+      try {
+        this.document.defaultView!.sessionStorage.setItem(
+          SESSION_PREFIX + key,
+          value,
+        );
+        return;
+      } catch {
+        this.storageBlocked = true;
+      }
+    }
+
+    this.memory.set(key, value);
   }
 
   private send(hit: AnalyticsHit): void {
@@ -157,4 +214,14 @@ export const pageKey = (url: string): string | null => {
   if (segments[0] === 'admin') return null;
 
   return sanitizeKey(segments.join('_'), 60) || null;
+};
+
+/** Classe d'appareil d'après la largeur d'écran et le type de pointeur. */
+export const deviceType = (view: Window): string => {
+  const width = view.innerWidth;
+  const coarse = view.matchMedia?.('(pointer: coarse)').matches ?? false;
+
+  if (width < 768) return 'mobile';
+  if (coarse && width < 1280) return 'tablet';
+  return 'desktop';
 };

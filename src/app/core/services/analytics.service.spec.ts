@@ -15,6 +15,7 @@ import {
   AnalyticsService,
   LOCAL_HOSTS,
   OPT_OUT_KEY,
+  deviceType,
   pageKey,
 } from './analytics.service';
 
@@ -53,6 +54,15 @@ const setup = (options: { enabled?: boolean; platform?: string } = {}) => {
   };
 };
 
+const visit = (page: string, source = 'direct') => ({
+  visit: true,
+  page,
+  source,
+  landing: page,
+  device: 'desktop',
+  lang: expect.stringMatching(/^(fr|en)$/),
+});
+
 const hits = (fake: ReturnType<typeof backend>) =>
   fake.record.mock.calls.map(([, hit]) => hit);
 
@@ -85,8 +95,8 @@ describe('AnalyticsService', () => {
     await router.navigateByUrl('/admin');
 
     expect(hits(fake)).toEqual([
-      { visit: true, page: 'accueil', source: 'direct' },
-      { page: 'projets_life-rise' },
+      visit('accueil'),
+      { page: 'projets_life-rise', engaged: true },
     ]);
     expect(fake.record.mock.calls[0][0]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
@@ -98,19 +108,17 @@ describe('AnalyticsService', () => {
     service.init();
     await router.navigateByUrl('/parcours');
 
-    expect(hits(fake)).toEqual([
-      { visit: true, page: 'parcours', source: 'direct' },
-    ]);
+    expect(hits(fake)).toEqual([visit('parcours')]);
   });
 
   it('ne recompte pas la visite d’un onglet déjà ouvert', async () => {
-    sessionStorage.setItem('portfolio-analytics-session', '1');
+    sessionStorage.setItem('portfolio-analytics-visit', '1');
     const { fake, service, router } = setup();
     service.init();
 
     await router.navigateByUrl('/contact');
 
-    expect(hits(fake)).toEqual([{ page: 'contact' }]);
+    expect(hits(fake)).toEqual([{ page: 'contact', engaged: true }]);
   });
 
   it('compte la visite même sans sessionStorage', async () => {
@@ -124,8 +132,8 @@ describe('AnalyticsService', () => {
     await router.navigateByUrl('/contact');
 
     expect(hits(fake)).toEqual([
-      { visit: true, page: 'ia', source: 'direct' },
-      { page: 'contact' },
+      visit('ia'),
+      { page: 'contact', engaged: true },
     ]);
   });
 
@@ -139,7 +147,7 @@ describe('AnalyticsService', () => {
     document.getElementById('plain')!.click();
     document.dispatchEvent(new Event('click'));
 
-    expect(hits(fake)).toEqual([{ click: 'demo_life-rise' }]);
+    expect(hits(fake)).toEqual([{ click: 'demo_life-rise', engaged: true }]);
   });
 
   it('compte un événement explicite', () => {
@@ -147,7 +155,42 @@ describe('AnalyticsService', () => {
 
     service.track('contact_sent');
 
-    expect(hits(fake)).toEqual([{ click: 'contact_sent' }]);
+    expect(hits(fake)).toEqual([
+      { click: 'contact_sent', engaged: true, conversion: 'direct__contact' },
+    ]);
+  });
+
+  it('rapporte une seule fois le CV à l’origine de la visite', async () => {
+    const { fake, service, router } = setup();
+    service.init();
+    sessionStorage.setItem('portfolio-analytics-source', 'linkedin');
+    sessionStorage.setItem('portfolio-analytics-visit', '1');
+
+    await router.navigateByUrl('/');
+    service.track('cv');
+    service.track('cv');
+
+    expect(hits(fake)).toEqual([
+      { page: 'accueil', engaged: true },
+      { click: 'cv', conversion: 'linkedin__cv' },
+      { click: 'cv' },
+    ]);
+  });
+
+  it('survit à un stockage qui refuse l’écriture', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('plein');
+    });
+    const { fake, service, router } = setup();
+    service.init();
+
+    await router.navigateByUrl('/ia');
+    await router.navigateByUrl('/contact');
+
+    expect(hits(fake)).toEqual([
+      visit('ia'),
+      { page: 'contact', engaged: true },
+    ]);
   });
 
   it('ignore l’échec d’un envoi', async () => {
@@ -227,6 +270,21 @@ describe('AnalyticsService', () => {
     document.getElementById('cv')!.click();
 
     expect(fake.record).not.toHaveBeenCalled();
+  });
+});
+
+describe('deviceType', () => {
+  const view = (width: number, coarse: boolean) =>
+    ({
+      innerWidth: width,
+      matchMedia: () => ({ matches: coarse }),
+    }) as unknown as Window;
+
+  it('classe l’appareil', () => {
+    expect(deviceType(view(390, true))).toBe('mobile');
+    expect(deviceType(view(1024, true))).toBe('tablet');
+    expect(deviceType(view(1024, false))).toBe('desktop');
+    expect(deviceType({ innerWidth: 1440 } as Window)).toBe('desktop');
   });
 });
 

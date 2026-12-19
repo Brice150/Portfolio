@@ -44,3 +44,17 @@ export const clickLabel = (key: string): string => {
 
 /** Une campagne `utm_source` inconnue s'affiche telle quelle. */
 export const sourceLabel = (key: string): string => SOURCE_LABELS[key] ?? key;
+
+const DEVICE_LABELS: Record<string, string> = {
+  mobile: 'Mobile',
+  tablet: 'Tablette',
+  desktop: 'Ordinateur',
+};
+
+const LANG_LABELS: Record<string, string> = {
+  fr: 'Français',
+  en: 'Anglais',
+};
+
+export const deviceLabel = (key: string): string => DEVICE_LABELS[key] ?? key;
+export const langLabel = (key: string): string => LANG_LABELS[key] ?? key;

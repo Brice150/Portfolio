@@ -145,8 +145,20 @@
           @for (kpi of kpis(); track kpi.label) {
             <li class="kpi surface">
               <app-icon [name]="kpi.icon" size="1.1em" />
-              <span class="kpi-value">{{ kpi.value | number: '1.0-0' }}</span>
-              <span class="kpi-label">{{ kpi.label }}</span>
+              <span class="kpi-value">{{ kpi.value }}</span>
+              <span class="kpi-label">
+                {{ kpi.label }}
+                @if (kpi.delta; as delta) {
+                  <span
+                    class="delta"
+                    [class.bad]="!delta.good"
+                    [title]="
+                      'Par rapport aux ' + period() + ' jours précédents'
+                    "
+                    >{{ delta.text }}</span
+                  >
+                }
+              </span>
               @if (kpi.hint) {
                 <span class="kpi-hint">{{ kpi.hint }}</span>
               }
@@ -170,6 +182,41 @@
             }
           </div>
         </figure>
+
+        <section class="table sources surface">
+          <h2>
+            <app-icon name="globe" size="1em" />
+            Origines et ce qu’elles rapportent
+          </h2>
+
+          @if (sources().length) {
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Origine</th>
+                  <th scope="col">Visites</th>
+                  <th scope="col">CV</th>
+                  <th scope="col">Messages</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of sources(); track row.key) {
+                  <tr>
+                    <th scope="row">{{ row.label }}</th>
+                    <td>{{ row.visits }}</td>
+                    <td [class.hit]="row.cv">{{ row.cv }}</td>
+                    <td [class.hit]="row.contact">{{ row.contact }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            <p class="note">
+              CV et messages comptés une fois par visite, selon son origine.
+            </p>
+          } @else {
+            <p class="muted">Rien sur la période.</p>
+          }
+        </section>
 
         <div class="tables">
           @for (table of tables(); track table.title) {
@@ -196,6 +243,73 @@
             </section>
           }
         </div>
+
+        <section class="links surface" aria-labelledby="links-title">
+          <h2 id="links-title">
+            <app-icon name="send" size="1em" />
+            Lien suivi
+          </h2>
+          <p class="muted">
+            Pour savoir ce que rapporte un CV, un profil ou une candidature :
+            les visites arrivées par ce lien apparaissent sous son origine.
+          </p>
+
+          <div class="link-form">
+            <label>
+              <span>Origine</span>
+              <input
+                type="text"
+                maxlength="30"
+                [value]="linkSource()"
+                (input)="linkSource.set($any($event.target).value)"
+              />
+            </label>
+            <label>
+              <span>Page</span>
+              <select
+                [value]="linkPage()"
+                (change)="linkPage.set($any($event.target).value)"
+              >
+                @for (page of linkPages; track page.path) {
+                  <option [value]="page.path">{{ page.label }}</option>
+                }
+              </select>
+            </label>
+          </div>
+
+          <div class="presets" role="group" aria-label="Origines courantes">
+            @for (preset of linkPresets; track preset) {
+              <button
+                type="button"
+                class="chip"
+                [class.active]="preset === linkSource()"
+                (click)="linkSource.set(preset)"
+              >
+                {{ preset }}
+              </button>
+            }
+          </div>
+
+          @if (trackedLink(); as link) {
+            <div class="link-result">
+              <code>{{ link }}</code>
+              <button
+                type="button"
+                class="btn btn-ghost"
+                [appCopyText]="link"
+                appCopyLabel="Lien copié"
+                #copyLink="appCopyText"
+              >
+                <app-icon
+                  [name]="copyLink.copied() ? 'check' : 'copy'"
+                  size="1em"
+                />
+                {{ copyLink.copied() ? 'Copié' : 'Copier' }}
+              </button>
+            </div>
+            <p class="note">Apparaîtra sous « {{ trackedLabel() }} ».</p>
+          }
+        </section>
       </div>
     }
   </section>

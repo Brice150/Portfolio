@@ -21,7 +21,26 @@ import { fromLocales } from '../core/i18n/localize';
 import { AnalyticsService } from '../core/services/analytics.service';
 import { SeoService } from '../core/services/seo.service';
 import { IconComponent } from '../shared/components/icon/icon.component';
-import { clickLabel, pageLabel, sourceLabel } from './admin-labels';
+import {
+  clickLabel,
+  deviceLabel,
+  langLabel,
+  pageLabel,
+  sourceLabel,
+} from './admin-labels';
+import {
+  Delta,
+  Totals,
+  aggregate,
+  bounceRate,
+  percentDelta,
+  pointsDelta,
+  sourceRows,
+  sum,
+} from './admin-stats';
+import { sanitizeKey } from '../core/analytics/sources';
+import { SITE_URL } from '../shared/data/profile';
+import { CopyTextDirective } from '../shared/directives/copy-text.directive';
 
 type AdminState =
   'checking' | 'disabled' | 'signed-out' | 'loading' | 'ready' | 'error';
@@ -39,10 +58,21 @@ export interface Row {
 
 export interface Kpi {
   label: string;
-  value: number;
+  value: string;
   icon: IconName;
   hint?: string;
+  delta: Delta | null;
 }
+
+const LINK_PAGES = [
+  { path: '/', label: 'Accueil' },
+  { path: '/projets', label: 'Projets' },
+  { path: '/parcours', label: 'Parcours' },
+  { path: '/contact', label: 'Contact' },
+];
+
+/** Origines courantes à poser dans un lien. */
+const LINK_PRESETS = ['cv', 'linkedin', 'malt', 'github', 'email', 'qr'];
 
 export interface DayBar {
   day: string;
@@ -55,15 +85,6 @@ const DAY_MS = 86_400_000;
 
 const errorCode = (error: unknown): string =>
   (error as { code?: string } | null)?.code ?? '';
-
-const sumInto = (
-  target: Record<string, number>,
-  source: Record<string, number>,
-) => {
-  for (const [key, value] of Object.entries(source)) {
-    target[key] = (target[key] ?? 0) + value;
-  }
-};
 
 const toRows = (
   totals: Record<string, number>,
@@ -89,7 +110,7 @@ const toRows = (
  */
 @Component({
   selector: 'app-admin',
-  imports: [DecimalPipe, RouterLink, IconComponent],
+  imports: [DecimalPipe, RouterLink, IconComponent, CopyTextDirective],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -117,56 +138,123 @@ export class AdminComponent implements OnInit {
     ['checking', 'disabled', 'signed-out'].includes(this.state()),
   );
 
-  private readonly totals = computed(() => {
-    const pages: Record<string, number> = {};
-    const sources: Record<string, number> = {};
-    const clicks: Record<string, number> = {};
-    let visits = 0;
+  /** Premier jour de la période affichée ; avant, la période de comparaison. */
+  private readonly periodStart = computed(() =>
+    analyticsDay(new Date(Date.now() - (this.period() - 1) * DAY_MS)),
+  );
 
-    for (const day of this.days()) {
-      visits += day.visits;
-      sumInto(pages, day.pages);
-      sumInto(sources, day.sources);
-      sumInto(clicks, day.clicks);
-    }
+  private readonly totals = computed(() =>
+    aggregate(this.days().filter((day) => day.day >= this.periodStart())),
+  );
 
-    return { visits, pages, sources, clicks };
-  });
+  private readonly previousTotals = computed(() =>
+    aggregate(this.days().filter((day) => day.day < this.periodStart())),
+  );
 
-  readonly sources = computed(() => toRows(this.totals().sources, sourceLabel));
-  readonly pages = computed(() => toRows(this.totals().pages, pageLabel));
-  readonly clicks = computed(() => toRows(this.totals().clicks, clickLabel));
+  readonly sources = computed(() => sourceRows(this.totals(), sourceLabel));
 
   readonly tables = computed<{ title: string; icon: IconName; rows: Row[] }[]>(
-    () => [
-      { title: 'Origines', icon: 'globe', rows: this.sources() },
-      { title: 'Pages vues', icon: 'layers', rows: this.pages() },
-      { title: 'Clics', icon: 'target', rows: this.clicks() },
-    ],
+    () => {
+      const totals = this.totals();
+
+      return [
+        {
+          title: 'Pages d’arrivée',
+          icon: 'pin',
+          rows: toRows(totals.landings, pageLabel),
+        },
+        {
+          title: 'Pages vues',
+          icon: 'layers',
+          rows: toRows(totals.pages, pageLabel),
+        },
+        {
+          title: 'Clics',
+          icon: 'target',
+          rows: toRows(totals.clicks, clickLabel),
+        },
+        {
+          title: 'Appareils',
+          icon: 'smartphone',
+          rows: toRows(totals.devices, deviceLabel),
+        },
+        {
+          title: 'Langues',
+          icon: 'globe',
+          rows: toRows(totals.langs, langLabel),
+        },
+      ];
+    },
   );
 
   readonly kpis = computed<Kpi[]>(() => {
-    const { visits, pages, clicks } = this.totals();
-    const pageViews = Object.values(pages).reduce((a, b) => a + b, 0);
-    const clickCount = Object.values(clicks).reduce((a, b) => a + b, 0);
+    const now = this.totals();
+    const before = this.previousTotals();
+    const pageViews = sum(now.pages);
+    const bounce = bounceRate(now);
+    const count = (totals: Totals, key: string) => totals.clicks[key] ?? 0;
 
     return [
-      { label: 'Visites', value: visits, icon: 'user' },
+      {
+        label: 'Visites',
+        value: `${now.visits}`,
+        icon: 'user',
+        delta: percentDelta(now.visits, before.visits),
+      },
       {
         label: 'Pages vues',
-        value: pageViews,
+        value: `${pageViews}`,
         icon: 'layers',
-        hint: visits ? `${(pageViews / visits).toFixed(1)} par visite` : '',
+        hint: now.visits
+          ? `${(pageViews / now.visits).toFixed(1)} par visite`
+          : '',
+        delta: percentDelta(pageViews, sum(before.pages)),
       },
-      { label: 'Clics suivis', value: clickCount, icon: 'target' },
-      { label: 'CV téléchargés', value: clicks['cv'] ?? 0, icon: 'download' },
+      {
+        label: 'Rebond',
+        value: bounce === null ? '–' : `${bounce} %`,
+        icon: 'arrow-left',
+        hint: 'Une seule page, sans clic',
+        delta: pointsDelta(bounce, bounceRate(before)),
+      },
+      {
+        label: 'Clics suivis',
+        value: `${sum(now.clicks)}`,
+        icon: 'target',
+        delta: percentDelta(sum(now.clicks), sum(before.clicks)),
+      },
+      {
+        label: 'CV téléchargés',
+        value: `${count(now, 'cv')}`,
+        icon: 'download',
+        delta: percentDelta(count(now, 'cv'), count(before, 'cv')),
+      },
       {
         label: 'Messages envoyés',
-        value: clicks['contact_sent'] ?? 0,
+        value: `${count(now, 'contact_sent')}`,
         icon: 'mail',
+        delta: percentDelta(
+          count(now, 'contact_sent'),
+          count(before, 'contact_sent'),
+        ),
       },
     ];
   });
+
+  readonly linkPages = LINK_PAGES;
+  readonly linkPresets = LINK_PRESETS;
+  readonly linkSource = signal('cv');
+  readonly linkPage = signal(LINK_PAGES[0].path);
+
+  /** Lien suivi : ses visites apparaissent sous cette origine. */
+  readonly trackedLink = computed(() => {
+    const source = sanitizeKey(this.linkSource(), 30);
+    return source ? `${SITE_URL}${this.linkPage()}?utm_source=${source}` : '';
+  });
+
+  readonly trackedLabel = computed(() =>
+    sourceLabel(sanitizeKey(this.linkSource(), 30)),
+  );
 
   /** Une barre par jour de la période, jours sans visite compris. */
   readonly bars = computed<DayBar[]>(() => {
@@ -245,8 +333,9 @@ export class AdminComponent implements OnInit {
     const now = Date.now();
 
     try {
+      // Deux périodes : l'affichée et la précédente, pour comparer.
       const days = await this.backend.load(
-        analyticsDay(new Date(now - (period - 1) * DAY_MS)),
+        analyticsDay(new Date(now - (2 * period - 1) * DAY_MS)),
         analyticsDay(new Date(now)),
       );
       this.days.set(days);

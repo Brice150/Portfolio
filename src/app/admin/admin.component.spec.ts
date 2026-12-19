@@ -18,9 +18,14 @@ const sample: AnalyticsDay[] = [
   {
     day: today,
     visits: 4,
+    engaged: 3,
     pages: { accueil: 4, 'projets_life-rise': 2 },
     sources: { linkedin: 3, direct: 1 },
     clicks: { cv: 2, contact_sent: 1, 'demo_life-rise': 1, zero: 0 },
+    landings: { accueil: 3, 'projets_life-rise': 1 },
+    devices: { mobile: 1, desktop: 3 },
+    langs: { fr: 3, en: 1 },
+    conversions: { linkedin__cv: 2, direct__contact: 1 },
   },
   {
     day: analyticsDay(new Date(Date.now() - 86_400_000)),
@@ -28,6 +33,14 @@ const sample: AnalyticsDay[] = [
     pages: { contact: 1 },
     sources: { direct: 1 },
     clicks: {},
+  },
+  // Période précédente : sert seulement à la comparaison.
+  {
+    day: analyticsDay(new Date(Date.now() - 40 * 86_400_000)),
+    visits: 2,
+    pages: { accueil: 2 },
+    sources: { direct: 2 },
+    clicks: { cv: 2 },
   },
 ];
 
@@ -81,21 +94,41 @@ describe('AdminComponent', () => {
 
     expect(admin.state()).toBe('ready');
     expect(fake.load).toHaveBeenCalledWith(
-      analyticsDay(new Date(Date.now() - 29 * 86_400_000)),
+      analyticsDay(new Date(Date.now() - 59 * 86_400_000)),
       today,
     );
-    expect(
-      admin.sources().map((row) => [row.key, row.count, row.share]),
-    ).toEqual([
-      ['linkedin', 3, 60],
-      ['direct', 2, 40],
+    expect(admin.sources()).toEqual([
+      { key: 'linkedin', label: 'LinkedIn', visits: 3, cv: 2, contact: 0 },
+      { key: 'direct', label: 'Accès direct', visits: 2, cv: 0, contact: 1 },
     ]);
-    expect(admin.clicks().map((row) => row.label)).toEqual([
+
+    const tables = Object.fromEntries(
+      admin
+        .tables()
+        .map((table) => [table.title, table.rows.map((row) => row.label)]),
+    );
+    expect(tables['Clics']).toEqual([
       'Téléchargement du CV',
       'Message envoyé',
       'Site en ligne · Life Rise',
     ]);
-    expect(admin.kpis().map((kpi) => kpi.value)).toEqual([5, 7, 4, 2, 1]);
+    expect(tables['Pages d’arrivée']).toEqual([
+      'Accueil',
+      'Projet · Life Rise',
+    ]);
+    expect(tables['Appareils']).toEqual(['Ordinateur', 'Mobile']);
+    expect(tables['Langues']).toEqual(['Français', 'Anglais']);
+
+    expect(
+      admin.kpis().map((kpi) => [kpi.value, kpi.delta?.text ?? null]),
+    ).toEqual([
+      ['5', '+150 %'],
+      ['7', '+250 %'],
+      ['25 %', null],
+      ['4', '+100 %'],
+      ['2', '0 %'],
+      ['1', 'nouveau'],
+    ]);
     expect(admin.kpis()[1].hint).toBe('1.4 par visite');
 
     const bars = admin.bars();
@@ -122,10 +155,45 @@ describe('AdminComponent', () => {
     expect(fixture.componentInstance.bars()).toHaveLength(7);
   });
 
+  it('compose un lien suivi à copier', async () => {
+    const fixture = await open(backend());
+    const host = fixture.nativeElement as HTMLElement;
+    const admin = fixture.componentInstance;
+
+    expect(admin.trackedLink()).toBe(
+      'https://portfolio-brice.web.app/?utm_source=cv',
+    );
+
+    const input = host.querySelector<HTMLInputElement>('.link-form input')!;
+    input.value = 'Salon Tech 2027';
+    input.dispatchEvent(new Event('input'));
+    const select = host.querySelector<HTMLSelectElement>('.link-form select')!;
+    select.value = '/projets';
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    expect(admin.trackedLink()).toBe(
+      'https://portfolio-brice.web.app/projets?utm_source=salon-tech-2027',
+    );
+    expect(textOf(fixture)).toContain('Apparaîtra sous « salon-tech-2027 »');
+
+    [...host.querySelectorAll<HTMLButtonElement>('.presets .chip')]
+      .find((chip) => chip.textContent?.trim() === 'linkedin')!
+      .click();
+    fixture.detectChanges();
+    expect(textOf(fixture)).toContain('Apparaîtra sous « LinkedIn »');
+
+    admin.linkSource.set('***');
+    fixture.detectChanges();
+    expect(admin.trackedLink()).toBe('');
+    expect(host.querySelector('.link-result')).toBeNull();
+  });
+
   it('affiche des tableaux vides sans erreur', async () => {
     const fixture = await open(backend({ load: () => Promise.resolve([]) }));
 
     expect(fixture.componentInstance.kpis()[1].hint).toBe('');
+    expect(fixture.componentInstance.kpis()[2].value).toBe('–');
     expect(textOf(fixture)).toContain('Rien sur la période');
   });
 

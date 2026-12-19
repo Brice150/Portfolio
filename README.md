@@ -62,6 +62,10 @@ compteurs par jour sont stockés dans Firestore (`analytics/AAAA-MM-JJ`).
   `referrer` (Google, LinkedIn, GitHub, assistant IA, un de mes projets…). Un lien
   `?utm_source=cv` dans le CV apparaît tel quel.
 - **Pages vues** : une clé par route, fiches projet comprises.
+- **Page d'arrivée, appareil, langue** et visites **engagées** (une deuxième page ou un
+  clic), d'où le taux de rebond.
+- **Actions clés par origine** : CV téléchargé et message envoyé, une fois par visite,
+  rapportés à l'origine de celle-ci.
 - **Clics** : tout élément portant `data-track="clé"` (CV, LinkedIn, GitHub, email,
   démo et code de chaque projet, palette) et l'envoi réussi du formulaire.
 
@@ -70,8 +74,9 @@ le bundle initial. En local, pour un navigateur automatisé ou sur l'appareil de
 l'admin, rien n'est compté.
 
 La page `/admin` (hors sitemap et `noindex`) s'affiche seule, sans l'habillage du site :
-d'abord un écran de connexion Google, puis les chiffres clés, les visites par jour, les
-origines, les pages et les clics sur 7, 30 ou 90 jours. N'importe quel compte Google
+d'abord un écran de connexion Google, puis les chiffres clés comparés à la période précédente,
+les visites par jour, les origines avec ce qu'elles rapportent, les pages, les clics,
+les appareils et les langues sur 7, 30 ou 90 jours, et un générateur de liens suivis. N'importe quel compte Google
 peut tenter sa chance, mais seules les règles Firestore décident : elles ne laissent
 lire que l'UID du compte admin (`firestore.rules`). Un autre compte est aussitôt supprimé
 de Firebase Auth et renvoyé à l'écran de connexion (`ADMIN_UID` dans
