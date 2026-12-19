@@ -6,11 +6,12 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Seul ce compte Google, à l'adresse vérifiée, lit les statistiques.
+    // Seul le compte Google admin lit les statistiques. L'UID est fixe et
+    // propre au compte, contrairement à l'adresse qu'un autre fournisseur de
+    // connexion pourrait présenter.
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == 'lecomte.digitalsolutions@gmail.com'
-        && request.auth.token.email_verified == true;
+        && request.auth.uid == 'edOKVzAdgyU8eSFGstLKWG3qucu1';
     }
 
     // Seuls les jours autour d'aujourd'hui s'écrivent : pas de réécriture du passé.
