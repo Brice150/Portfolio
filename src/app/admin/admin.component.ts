@@ -8,14 +8,14 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import {
   ANALYTICS_BACKEND,
+  AdminUser,
   AnalyticsDay,
   analyticsDay,
 } from '../core/analytics/analytics-backend';
+import { RouterLink } from '@angular/router';
+import { environment } from '../../environments/environment';
 import { IconName } from '../core/interfaces/icon';
 import { fromLocales } from '../core/i18n/localize';
 import { AnalyticsService } from '../core/services/analytics.service';
@@ -24,13 +24,7 @@ import { IconComponent } from '../shared/components/icon/icon.component';
 import { clickLabel, pageLabel, sourceLabel } from './admin-labels';
 
 type AdminState =
-  | 'checking'
-  | 'disabled'
-  | 'signed-out'
-  | 'loading'
-  | 'ready'
-  | 'denied'
-  | 'error';
+  'checking' | 'disabled' | 'signed-out' | 'loading' | 'ready' | 'error';
 
 export const PERIODS = [7, 30, 90] as const;
 export type Period = (typeof PERIODS)[number];
@@ -58,6 +52,9 @@ export interface DayBar {
 }
 
 const DAY_MS = 86_400_000;
+
+const errorCode = (error: unknown): string =>
+  (error as { code?: string } | null)?.code ?? '';
 
 const sumInto = (
   target: Record<string, number>,
@@ -92,13 +89,7 @@ const toRows = (
  */
 @Component({
   selector: 'app-admin',
-  imports: [
-    DecimalPipe,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    IconComponent,
-  ],
+  imports: [DecimalPipe, RouterLink, IconComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -107,22 +98,23 @@ export class AdminComponent implements OnInit {
   private readonly backend = inject(ANALYTICS_BACKEND);
   private readonly analyticsService = inject(AnalyticsService);
   private readonly seoService = inject(SeoService);
-  private readonly formBuilder = inject(FormBuilder);
 
   readonly periods = PERIODS;
+  readonly imagePath = environment.imagePath;
 
   readonly state = signal<AdminState>('checking');
-  readonly uid = signal<string | null>(null);
+  readonly user = signal<AdminUser | null>(null);
   readonly period = signal<Period>(30);
   readonly days = signal<AnalyticsDay[]>([]);
   readonly signingIn = signal(false);
-  readonly signInError = signal(false);
+  /** Message affiché sur l'écran de connexion après un échec. */
+  readonly signInError = signal<string | null>(null);
   readonly optedOut = signal(false);
 
-  readonly form = this.formBuilder.nonNullable.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', Validators.required],
-  });
+  /** Tant que l'accès n'est pas établi, seul l'écran de connexion s'affiche. */
+  readonly onLoginScreen = computed(() =>
+    ['checking', 'disabled', 'signed-out'].includes(this.state()),
+  );
 
   private readonly totals = computed(() => {
     const pages: Record<string, number> = {};
@@ -211,23 +203,19 @@ export class AdminComponent implements OnInit {
   }
 
   async signIn(): Promise<void> {
-    if (this.form.invalid || this.signingIn()) {
-      this.form.markAllAsTouched();
-      return;
-    }
+    if (this.signingIn()) return;
 
-    const { email, password } = this.form.getRawValue();
     this.signingIn.set(true);
-    this.signInError.set(false);
+    this.signInError.set(null);
 
     try {
-      this.uid.set(await this.backend.signIn(email, password));
-      this.form.reset();
-      // Le propriétaire ne fausse pas ses propres statistiques.
-      this.setOptOut(true);
-      await this.load();
-    } catch {
-      this.signInError.set(true);
+      this.user.set(await this.backend.signInWithGoogle());
+      await this.load({ fromSignIn: true });
+    } catch (error) {
+      // Fenêtre fermée par l'utilisateur : rien à signaler.
+      if (!errorCode(error).includes('popup-closed')) {
+        this.signInError.set('La connexion avec Google a échoué.');
+      }
     } finally {
       this.signingIn.set(false);
     }
@@ -235,7 +223,7 @@ export class AdminComponent implements OnInit {
 
   async signOut(): Promise<void> {
     await this.backend.signOut();
-    this.uid.set(null);
+    this.user.set(null);
     this.days.set([]);
     this.state.set('signed-out');
   }
@@ -251,7 +239,7 @@ export class AdminComponent implements OnInit {
     this.optedOut.set(this.analyticsService.isOptedOut());
   }
 
-  async load(): Promise<void> {
+  async load(options: { fromSignIn?: boolean } = {}): Promise<void> {
     this.state.set('loading');
     const period = this.period();
     const now = Date.now();
@@ -263,10 +251,24 @@ export class AdminComponent implements OnInit {
       );
       this.days.set(days);
       this.state.set('ready');
+      // Le propriétaire ne fausse pas ses propres statistiques.
+      if (options.fromSignIn) this.setOptOut(true);
     } catch (error) {
-      const code = (error as { code?: string } | null)?.code ?? '';
-      this.state.set(code.includes('permission-denied') ? 'denied' : 'error');
+      if (errorCode(error).includes('permission-denied')) {
+        await this.refuse();
+      } else {
+        this.state.set('error');
+      }
     }
+  }
+
+  /** Les règles Firestore refusent ce compte : retour à l'écran de connexion. */
+  private async refuse(): Promise<void> {
+    const email = this.user()?.email ?? 'utilisé';
+    await this.backend.signOut();
+    this.user.set(null);
+    this.signInError.set(`Le compte ${email} n’a pas accès à cet espace.`);
+    this.state.set('signed-out');
   }
 
   private async start(): Promise<void> {
@@ -278,10 +280,10 @@ export class AdminComponent implements OnInit {
     }
 
     try {
-      const uid = await this.backend.currentUser();
-      this.uid.set(uid);
+      const user = await this.backend.currentUser();
+      this.user.set(user);
 
-      if (uid) await this.load();
+      if (user) await this.load();
       else this.state.set('signed-out');
     } catch {
       this.state.set('error');

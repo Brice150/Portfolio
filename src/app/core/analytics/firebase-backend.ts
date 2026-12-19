@@ -1,5 +1,6 @@
 import type { FirebaseApp } from 'firebase/app';
 import type {
+  AdminUser,
   AnalyticsBackend,
   AnalyticsDay,
   AnalyticsHit,
@@ -83,22 +84,22 @@ export const createFirebaseBackend = (
       });
     },
 
-    async currentUser(): Promise<string | null> {
+    async currentUser(): Promise<AdminUser | null> {
       const { auth: instance } = await auth();
       await instance.authStateReady();
+      const user = instance.currentUser;
 
-      return instance.currentUser?.uid ?? null;
+      return user ? { uid: user.uid, email: user.email } : null;
     },
 
-    async signIn(email: string, password: string): Promise<string> {
+    async signInWithGoogle(): Promise<AdminUser> {
       const { module, auth: instance } = await auth();
-      const credential = await module.signInWithEmailAndPassword(
-        instance,
-        email,
-        password,
-      );
+      const provider = new module.GoogleAuthProvider();
+      // Toujours proposer le choix du compte : on peut en avoir plusieurs.
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const { user } = await module.signInWithPopup(instance, provider);
 
-      return credential.user.uid;
+      return { uid: user.uid, email: user.email };
     },
 
     async signOut(): Promise<void> {

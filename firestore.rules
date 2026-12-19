@@ -6,9 +6,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // UID du compte admin (console Firebase > Authentication > Utilisateurs).
+    // Seul ce compte Google, à l'adresse vérifiée, lit les statistiques.
     function isAdmin() {
-      return request.auth != null && request.auth.uid == 'REMPLACER_PAR_UID_ADMIN';
+      return request.auth != null
+        && request.auth.token.email == 'lecomte.digitalsolutions@gmail.com'
+        && request.auth.token.email_verified == true;
     }
 
     // Seuls les jours autour d'aujourd'hui s'écrivent : pas de réécriture du passé.

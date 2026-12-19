@@ -20,6 +20,12 @@ export interface AnalyticsDay {
   clicks: Record<string, number>;
 }
 
+/** Compte connecté sur la page admin. */
+export interface AdminUser {
+  uid: string;
+  email: string | null;
+}
+
 /**
  * Accès aux compteurs et à la connexion admin. L'implémentation Firebase est
  * chargée à la demande : le SDK ne pèse ni sur le premier affichage ni sur
@@ -30,9 +36,10 @@ export interface AnalyticsBackend {
   readonly enabled: boolean;
   record(day: string, hit: AnalyticsHit): Promise<void>;
   load(from: string, to: string): Promise<AnalyticsDay[]>;
-  /** Identifiant de la session admin restaurée, ou null. */
-  currentUser(): Promise<string | null>;
-  signIn(email: string, password: string): Promise<string>;
+  /** Session admin restaurée, ou null. */
+  currentUser(): Promise<AdminUser | null>;
+  /** Fenêtre de connexion Google ; seules les règles Firestore décident de l'accès. */
+  signInWithGoogle(): Promise<AdminUser>;
   signOut(): Promise<void>;
 }
 

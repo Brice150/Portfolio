@@ -69,18 +69,20 @@ Le SDK Firebase (Firestore « lite » et Auth) n'est chargé qu'à la demande : 
 le bundle initial. En local, pour un navigateur automatisé ou sur l'appareil de
 l'admin, rien n'est compté.
 
-La page `/admin` (connexion email / mot de passe, hors sitemap et `noindex`) affiche
-les chiffres clés, les visites par jour, les origines, les pages et les clics sur
-7, 30 ou 90 jours.
+La page `/admin` (hors sitemap et `noindex`) s'affiche seule, sans l'habillage du site :
+d'abord un écran de connexion Google, puis les chiffres clés, les visites par jour, les
+origines, les pages et les clics sur 7, 30 ou 90 jours. N'importe quel compte Google
+peut tenter sa chance, mais seules les règles Firestore décident : elles ne laissent
+lire que l'adresse admin (`firestore.rules`). Un autre compte est déconnecté et
+renvoyé à l'écran de connexion.
 
 Mise en route, une fois :
 
-1. Console Firebase : activer Firestore et Authentication (email / mot de passe), créer
-   le compte admin, puis une application Web.
-2. Reporter sa configuration dans `src/app/core/analytics/firebase.config.ts` (tant
-   que `apiKey` est vide, le suivi est coupé).
-3. Remplacer `REMPLACER_PAR_UID_ADMIN` par l'UID du compte dans `firestore.rules`,
-   puis `firebase deploy --only firestore:rules`.
+1. Console Firebase : activer Firestore et le fournisseur Google dans Authentication.
+2. Reporter la configuration de l'application Web dans
+   `src/app/core/analytics/firebase.config.ts` (tant que `apiKey` est vide, le suivi
+   est coupé).
+3. Déployer les règles : `firebase deploy --only firestore:rules`.
 
 ## Structure
 
