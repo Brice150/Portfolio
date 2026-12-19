@@ -2,6 +2,8 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { ANALYTICS_BACKEND, analyticsDay } from './analytics-backend';
+import { createFirebaseBackend } from './firebase-backend';
+import { firebaseConfig } from './firebase.config';
 
 describe('analyticsDay', () => {
   it('donne la date au fuseau de Paris', () => {
@@ -11,11 +13,17 @@ describe('analyticsDay', () => {
 });
 
 describe('ANALYTICS_BACKEND', () => {
-  it('reste désactivé tant que la configuration Firebase est vide', () => {
+  it('s’active avec la configuration du projet', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
 
-    expect(TestBed.inject(ANALYTICS_BACKEND).enabled).toBe(false);
+    expect(TestBed.inject(ANALYTICS_BACKEND).enabled).toBe(true);
+  });
+
+  it('reste désactivé tant que la configuration Firebase est vide', () => {
+    expect(
+      createFirebaseBackend({ ...firebaseConfig, apiKey: '' }).enabled,
+    ).toBe(false);
   });
 });
