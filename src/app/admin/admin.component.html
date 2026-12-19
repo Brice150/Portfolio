@@ -114,14 +114,30 @@
           }
         </div>
 
-        <label class="optout">
-          <input
-            type="checkbox"
-            [checked]="optedOut()"
-            (change)="setOptOut($any($event.target).checked)"
-          />
-          Ne pas compter mes visites sur cet appareil
-        </label>
+        <button
+          type="button"
+          role="switch"
+          class="optout surface"
+          [class.on]="optedOut()"
+          [attr.aria-checked]="optedOut()"
+          aria-describedby="optout-hint"
+          (click)="setOptOut(!optedOut())"
+        >
+          <span class="optout-icon" aria-hidden="true">
+            <app-icon [name]="optedOut() ? 'shield' : 'monitor'" size="1.1em" />
+          </span>
+          <span class="optout-text">
+            <span class="optout-label">Exclure cet appareil</span>
+            <span id="optout-hint" class="optout-hint">
+              {{
+                optedOut()
+                  ? 'Vos visites depuis ce navigateur ne sont pas comptées.'
+                  : 'Vos visites depuis ce navigateur faussent les statistiques.'
+              }}
+            </span>
+          </span>
+          <span class="switch" aria-hidden="true"><span></span></span>
+        </button>
       </div>
 
       <div class="content" [attr.aria-busy]="state() === 'loading'">

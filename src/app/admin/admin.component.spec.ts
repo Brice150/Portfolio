@@ -282,14 +282,19 @@ describe('AdminComponent', () => {
 
   it('active ou coupe l’exclusion de l’appareil', async () => {
     const fixture = await open(backend());
-    const checkbox = (
+    const toggle = (
       fixture.nativeElement as HTMLElement
-    ).querySelector<HTMLInputElement>('.optout input')!;
+    ).querySelector<HTMLButtonElement>('[role="switch"]')!;
 
-    checkbox.click();
+    toggle.click();
+    fixture.detectChanges();
     expect(fixture.componentInstance.optedOut()).toBe(true);
+    expect(toggle.getAttribute('aria-checked')).toBe('true');
+    expect(toggle.textContent).toContain('ne sont pas comptées');
 
-    checkbox.click();
+    toggle.click();
+    fixture.detectChanges();
     expect(fixture.componentInstance.optedOut()).toBe(false);
+    expect(toggle.textContent).toContain('faussent');
   });
 });
