@@ -1,10 +1,33 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { describe, expect, it, vi } from 'vitest';
 import { AnalyticsService } from './core/services/analytics.service';
 import { PointerEffectsService } from './core/services/pointer-effects.service';
 import { mount } from '../testing/mount';
 import { AppComponent } from './app.component';
 
+@Component({ template: '', changeDetection: ChangeDetectionStrategy.OnPush })
+class BlankComponent {}
+
 describe('AppComponent', () => {
+  it('affiche l’espace admin seul, sans l’habillage du site', async () => {
+    const fixture = await mount(AppComponent, {
+      routes: [{ path: '**', component: BlankComponent }],
+    });
+    const host = fixture.nativeElement as HTMLElement;
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/admin?x=1');
+    fixture.detectChanges();
+    expect(host.querySelector('app-header')).toBeNull();
+    expect(host.querySelector('app-footer')).toBeNull();
+
+    await router.navigateByUrl('/administration');
+    fixture.detectChanges();
+    expect(host.querySelector('app-header')).toBeTruthy();
+  });
+
   it('assemble l’entête, la zone de routage et le pied de page', async () => {
     const fixture = await mount(AppComponent);
     const host = fixture.nativeElement as HTMLElement;

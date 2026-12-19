@@ -8,7 +8,9 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { LanguageService } from './core/services/language.service';
 import { PointerEffectsService } from './core/services/pointer-effects.service';
 import { CommandPaletteComponent } from './shared/components/command-palette/command-palette.component';
@@ -32,6 +34,17 @@ import { ToastHostComponent } from './shared/components/toast-host/toast-host.co
 export class AppComponent {
   readonly t = inject(LanguageService).t;
 
+  private readonly router = inject(Router);
+
+  /** L'espace admin s'affiche seul, sans l'entête ni le pied de page du site. */
+  readonly bare = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => isAdminUrl(event.urlAfterRedirects)),
+    ),
+    { initialValue: isAdminUrl(this.router.url) },
+  );
+
   private readonly ambience =
     viewChild.required<ElementRef<HTMLElement>>('ambience');
 
@@ -53,3 +66,5 @@ export class AppComponent {
     });
   }
 }
+
+const isAdminUrl = (url: string): boolean => /^\/admin(?:[/?#]|$)/.test(url);

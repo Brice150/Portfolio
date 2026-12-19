@@ -34,22 +34,91 @@ code {
   margin: 0;
 }
 
-.login {
+.login-screen {
   display: grid;
-  gap: 0.5rem;
-  width: min(100%, 26rem);
-  padding: 1.75rem;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--gutter);
 }
 
-.login h2 {
+.login {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: min(100%, 24rem);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.login h1 {
   margin: 0 0 0.75rem;
+}
+
+.login .eyebrow {
+  margin: 0.5rem 0 0;
+}
+
+.login-logo {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+}
+
+.google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    translate var(--dur-fast) var(--ease);
+}
+
+.google:hover:not(:disabled) {
+  border-color: var(--accent);
+  translate: 0 -2px;
+}
+
+.google:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .alert {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.5rem;
+  margin: 0;
+  text-align: left;
   color: var(--danger);
 }
 

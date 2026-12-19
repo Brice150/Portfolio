@@ -12,6 +12,8 @@ import { AdminComponent } from './admin.component';
 
 const today = analyticsDay();
 
+const admin = { uid: 'uid-admin', email: 'admin@exemple.fr' };
+
 const sample: AnalyticsDay[] = [
   {
     day: today,
@@ -34,9 +36,11 @@ const backend = (overrides: Partial<AnalyticsBackend> = {}) => ({
   record: vi.fn(() => Promise.resolve()),
   load: vi.fn<AnalyticsBackend['load']>(() => Promise.resolve(sample)),
   currentUser: vi.fn<AnalyticsBackend['currentUser']>(() =>
-    Promise.resolve('uid-admin'),
+    Promise.resolve(admin),
   ),
-  signIn: vi.fn<AnalyticsBackend['signIn']>(() => Promise.resolve('uid-admin')),
+  signInWithGoogle: vi.fn<AnalyticsBackend['signInWithGoogle']>(() =>
+    Promise.resolve(admin),
+  ),
   signOut: vi.fn(() => Promise.resolve()),
   ...overrides,
 });
@@ -123,71 +127,109 @@ describe('AdminComponent', () => {
     expect(textOf(fixture)).toContain('Rien sur la période');
   });
 
-  it('connecte l’admin et l’exclut du suivi', async () => {
+  it('n’affiche que l’écran de connexion sans session', async () => {
+    const fixture = await open(
+      backend({ currentUser: () => Promise.resolve(null) }),
+    );
+
+    expect(fixture.componentInstance.onLoginScreen()).toBe(true);
+    expect(textOf(fixture)).toContain('Se connecter avec Google');
+    expect(textOf(fixture)).not.toContain('Visites');
+  });
+
+  it('connecte l’admin avec Google et l’exclut du suivi', async () => {
     const fake = backend({ currentUser: () => Promise.resolve(null) });
     const fixture = await open(fake);
-    const admin = fixture.componentInstance;
+    const page = fixture.componentInstance;
 
-    expect(admin.state()).toBe('signed-out');
-
-    await admin.signIn();
-    expect(fake.signIn).not.toHaveBeenCalled();
-
-    admin.form.setValue({ email: 'admin@exemple.fr', password: 'secret' });
     (fixture.nativeElement as HTMLElement)
-      .querySelector('form')!
-      .dispatchEvent(new Event('submit'));
+      .querySelector<HTMLButtonElement>('.google')!
+      .click();
     await settle(fixture);
 
-    expect(fake.signIn).toHaveBeenCalledWith('admin@exemple.fr', 'secret');
-    expect(admin.state()).toBe('ready');
-    expect(admin.optedOut()).toBe(true);
+    expect(fake.signInWithGoogle).toHaveBeenCalledTimes(1);
+    expect(page.state()).toBe('ready');
+    expect(page.optedOut()).toBe(true);
     expect(localStorage.getItem(OPT_OUT_KEY)).toBe('1');
   });
 
-  it('ignore un second envoi pendant la connexion', async () => {
-    let resolve!: (uid: string) => void;
+  it('ignore un second clic pendant la connexion', async () => {
+    let resolve!: (user: typeof admin) => void;
     const fake = backend({
       currentUser: () => Promise.resolve(null),
-      signIn: vi.fn(() => new Promise<string>((done) => (resolve = done))),
+      signInWithGoogle: vi.fn(
+        () => new Promise<typeof admin>((done) => (resolve = done)),
+      ),
     });
     const fixture = await open(fake);
-    const admin = fixture.componentInstance;
-    admin.form.setValue({ email: 'admin@exemple.fr', password: 'secret' });
+    const page = fixture.componentInstance;
 
-    const first = admin.signIn();
-    await admin.signIn();
-    resolve('uid-admin');
+    const first = page.signIn();
+    await page.signIn();
+    resolve(admin);
     await first;
 
-    expect(fake.signIn).toHaveBeenCalledTimes(1);
+    expect(fake.signInWithGoogle).toHaveBeenCalledTimes(1);
   });
 
-  it('signale des identifiants refusés', async () => {
+  it('reste silencieux si la fenêtre Google est fermée', async () => {
     const fixture = await open(
       backend({
         currentUser: () => Promise.resolve(null),
-        signIn: () => Promise.reject(new Error('auth/invalid-credential')),
+        signInWithGoogle: () =>
+          Promise.reject({ code: 'auth/popup-closed-by-user' }),
       }),
     );
-    const admin = fixture.componentInstance;
-    admin.form.setValue({ email: 'admin@exemple.fr', password: 'faux' });
 
-    await admin.signIn();
-    fixture.detectChanges();
+    await fixture.componentInstance.signIn();
 
-    expect(admin.signInError()).toBe(true);
-    expect(admin.signingIn()).toBe(false);
-    expect(textOf(fixture)).toContain('Identifiants refusés');
+    expect(fixture.componentInstance.signInError()).toBeNull();
+    expect(fixture.componentInstance.signingIn()).toBe(false);
   });
 
-  it('donne l’UID à autoriser quand les règles refusent la lecture', async () => {
+  it('signale un échec de connexion', async () => {
     const fixture = await open(
-      backend({ load: () => Promise.reject({ code: 'permission-denied' }) }),
+      backend({
+        currentUser: () => Promise.resolve(null),
+        signInWithGoogle: () => Promise.reject(new Error('réseau')),
+      }),
     );
 
-    expect(fixture.componentInstance.state()).toBe('denied');
-    expect(textOf(fixture)).toContain('uid-admin');
+    await fixture.componentInstance.signIn();
+    fixture.detectChanges();
+
+    expect(textOf(fixture)).toContain('La connexion avec Google a échoué');
+  });
+
+  it('déconnecte un compte que les règles refusent', async () => {
+    const fake = backend({
+      currentUser: () => Promise.resolve(null),
+      signInWithGoogle: () =>
+        Promise.resolve({ uid: 'autre', email: 'intrus@exemple.fr' }),
+      load: () => Promise.reject({ code: 'permission-denied' }),
+    });
+    const fixture = await open(fake);
+
+    await fixture.componentInstance.signIn();
+    fixture.detectChanges();
+
+    expect(fake.signOut).toHaveBeenCalled();
+    expect(fixture.componentInstance.state()).toBe('signed-out');
+    expect(fixture.componentInstance.optedOut()).toBe(false);
+    expect(textOf(fixture)).toContain(
+      'Le compte intrus@exemple.fr n’a pas accès',
+    );
+  });
+
+  it('refuse aussi une session restaurée sans adresse', async () => {
+    const fixture = await open(
+      backend({
+        currentUser: () => Promise.resolve({ uid: 'x', email: null }),
+        load: () => Promise.reject({ code: 'permission-denied' }),
+      }),
+    );
+
+    expect(textOf(fixture)).toContain('Le compte utilisé n’a pas accès');
   });
 
   it('propose de réessayer après une erreur de chargement', async () => {
@@ -218,7 +260,7 @@ describe('AdminComponent', () => {
     const fixture = await open(fake);
 
     (fixture.nativeElement as HTMLElement)
-      .querySelector<HTMLButtonElement>('.admin-head .btn')!
+      .querySelector<HTMLButtonElement>('.admin-actions button')!
       .click();
     await settle(fixture);
 

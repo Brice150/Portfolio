@@ -26,7 +26,7 @@ const backend = (enabled = true) => ({
   record: vi.fn<AnalyticsBackend['record']>(() => Promise.resolve()),
   load: vi.fn(),
   currentUser: vi.fn(),
-  signIn: vi.fn(),
+  signInWithGoogle: vi.fn(),
   signOut: vi.fn(),
 });
 
