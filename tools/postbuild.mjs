@@ -3,6 +3,9 @@ import { join } from 'node:path';
 
 const SITE_URL = 'https://portfolio-brice.web.app';
 
+/** Pages prérendues mais hors index : la 404 et l'espace admin. */
+const EXCLUDED_ROUTES = new Set(['/not-found', '/admin']);
+
 const distDir = join(process.cwd(), 'dist', 'portfolio');
 const browserDir = join(distDir, 'browser');
 
@@ -44,7 +47,7 @@ async function generateSitemap() {
     const { routes } = JSON.parse(await readFile(manifest, 'utf8'));
 
     const entries = Object.keys(routes)
-      .filter((route) => route !== '/not-found')
+      .filter((route) => !EXCLUDED_ROUTES.has(route))
       .sort()
       .map((route) => {
         const loc = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`;
