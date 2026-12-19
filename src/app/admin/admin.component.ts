@@ -109,6 +109,7 @@ export class AdminComponent implements OnInit {
   readonly signingIn = signal(false);
   /** Message affiché sur l'écran de connexion après un échec. */
   readonly signInError = signal<string | null>(null);
+  readonly loadError = signal('');
   readonly optedOut = signal(false);
 
   /** Tant que l'accès n'est pas établi, seul l'écran de connexion s'affiche. */
@@ -209,8 +210,7 @@ export class AdminComponent implements OnInit {
     this.signInError.set(null);
 
     try {
-      this.user.set(await this.backend.signInWithGoogle());
-      await this.load({ fromSignIn: true });
+      await this.admit(await this.backend.signInWithGoogle(), true);
     } catch (error) {
       // Fenêtre fermée par l'utilisateur : rien à signaler.
       if (!errorCode(error).includes('popup-closed')) {
@@ -254,20 +254,42 @@ export class AdminComponent implements OnInit {
       // Le propriétaire ne fausse pas ses propres statistiques.
       if (options.fromSignIn) this.setOptOut(true);
     } catch (error) {
-      if (errorCode(error).includes('permission-denied')) {
-        await this.refuse();
-      } else {
-        this.state.set('error');
-      }
+      // Compte admin refusé : les règles déployées ne sont pas à jour.
+      this.loadError.set(
+        errorCode(error).includes('permission-denied')
+          ? 'Firestore refuse la lecture : les règles déployées ne reconnaissent pas ce compte.'
+          : 'Impossible de charger les statistiques.',
+      );
+      this.state.set('error');
     }
   }
 
-  /** Les règles Firestore refusent ce compte : retour à l'écran de connexion. */
-  private async refuse(): Promise<void> {
-    const email = this.user()?.email ?? 'utilisé';
-    await this.backend.signOut();
+  /** Seul le compte admin entre ; tout autre compte est supprimé aussitôt. */
+  private async admit(user: AdminUser, fromSignIn = false): Promise<void> {
+    if (user.uid !== this.backend.adminUid) {
+      await this.reject(user);
+      return;
+    }
+
+    this.user.set(user);
+    await this.load({ fromSignIn });
+  }
+
+  /**
+   * Firebase crée le compte dès la connexion Google : on le supprime pour ne
+   * pas garder d'utilisateurs inconnus. À défaut, on se contente de déconnecter.
+   */
+  private async reject(user: AdminUser): Promise<void> {
+    try {
+      await this.backend.deleteCurrentUser();
+    } catch {
+      await this.backend.signOut();
+    }
+
     this.user.set(null);
-    this.signInError.set(`Le compte ${email} n’a pas accès à cet espace.`);
+    this.signInError.set(
+      `Le compte ${user.email ?? 'utilisé'} n’a pas accès à cet espace.`,
+    );
     this.state.set('signed-out');
   }
 
@@ -281,11 +303,11 @@ export class AdminComponent implements OnInit {
 
     try {
       const user = await this.backend.currentUser();
-      this.user.set(user);
 
-      if (user) await this.load();
+      if (user) await this.admit(user);
       else this.state.set('signed-out');
     } catch {
+      this.loadError.set('Impossible de vérifier la session.');
       this.state.set('error');
     }
   }

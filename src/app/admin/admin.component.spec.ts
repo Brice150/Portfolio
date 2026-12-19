@@ -33,6 +33,7 @@ const sample: AnalyticsDay[] = [
 
 const backend = (overrides: Partial<AnalyticsBackend> = {}) => ({
   enabled: true,
+  adminUid: 'uid-admin',
   record: vi.fn(() => Promise.resolve()),
   load: vi.fn<AnalyticsBackend['load']>(() => Promise.resolve(sample)),
   currentUser: vi.fn<AnalyticsBackend['currentUser']>(() =>
@@ -42,6 +43,7 @@ const backend = (overrides: Partial<AnalyticsBackend> = {}) => ({
     Promise.resolve(admin),
   ),
   signOut: vi.fn(() => Promise.resolve()),
+  deleteCurrentUser: vi.fn(() => Promise.resolve()),
   ...overrides,
 });
 
@@ -201,19 +203,19 @@ describe('AdminComponent', () => {
     expect(textOf(fixture)).toContain('La connexion avec Google a échoué');
   });
 
-  it('déconnecte un compte que les règles refusent', async () => {
+  it('supprime aussitôt un compte qui n’est pas l’admin', async () => {
     const fake = backend({
       currentUser: () => Promise.resolve(null),
       signInWithGoogle: () =>
         Promise.resolve({ uid: 'autre', email: 'intrus@exemple.fr' }),
-      load: () => Promise.reject({ code: 'permission-denied' }),
     });
     const fixture = await open(fake);
 
     await fixture.componentInstance.signIn();
     fixture.detectChanges();
 
-    expect(fake.signOut).toHaveBeenCalled();
+    expect(fake.deleteCurrentUser).toHaveBeenCalled();
+    expect(fake.load).not.toHaveBeenCalled();
     expect(fixture.componentInstance.state()).toBe('signed-out');
     expect(fixture.componentInstance.optedOut()).toBe(false);
     expect(textOf(fixture)).toContain(
@@ -221,15 +223,24 @@ describe('AdminComponent', () => {
     );
   });
 
-  it('refuse aussi une session restaurée sans adresse', async () => {
+  it('déconnecte un intrus dont le compte ne peut être supprimé', async () => {
+    const fake = backend({
+      currentUser: () => Promise.resolve({ uid: 'x', email: null }),
+      deleteCurrentUser: vi.fn(() => Promise.reject(new Error('réseau'))),
+    });
+    const fixture = await open(fake);
+
+    expect(fake.signOut).toHaveBeenCalled();
+    expect(textOf(fixture)).toContain('Le compte utilisé n’a pas accès');
+  });
+
+  it('signale des règles Firestore qui refusent l’admin', async () => {
     const fixture = await open(
-      backend({
-        currentUser: () => Promise.resolve({ uid: 'x', email: null }),
-        load: () => Promise.reject({ code: 'permission-denied' }),
-      }),
+      backend({ load: () => Promise.reject({ code: 'permission-denied' }) }),
     );
 
-    expect(textOf(fixture)).toContain('Le compte utilisé n’a pas accès');
+    expect(fixture.componentInstance.state()).toBe('error');
+    expect(textOf(fixture)).toContain('les règles déployées');
   });
 
   it('propose de réessayer après une erreur de chargement', async () => {

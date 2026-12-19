@@ -73,8 +73,9 @@ La page `/admin` (hors sitemap et `noindex`) s'affiche seule, sans l'habillage d
 d'abord un écran de connexion Google, puis les chiffres clés, les visites par jour, les
 origines, les pages et les clics sur 7, 30 ou 90 jours. N'importe quel compte Google
 peut tenter sa chance, mais seules les règles Firestore décident : elles ne laissent
-lire que l'UID du compte admin (`firestore.rules`). Un autre compte est déconnecté et
-renvoyé à l'écran de connexion.
+lire que l'UID du compte admin (`firestore.rules`). Un autre compte est aussitôt supprimé
+de Firebase Auth et renvoyé à l'écran de connexion (`ADMIN_UID` dans
+`firebase.config.ts`, identique à celui des règles).
 
 Mise en route, une fois :
 
@@ -82,7 +83,9 @@ Mise en route, une fois :
 2. Reporter la configuration de l'application Web dans
    `src/app/core/analytics/firebase.config.ts` (tant que `apiKey` est vide, le suivi
    est coupé).
-3. Déployer les règles : `firebase deploy --only firestore:rules`.
+3. Donner au compte de service de la CI (`FIREBASE_SERVICE_ACCOUNT`) le rôle
+   « Administrateur Firebase Rules » : le déploiement sur `main` publie aussi
+   `firestore.rules`.
 
 ## Structure
 

@@ -130,3 +130,13 @@ jobs:
           --only hosting
           --non-interactive
           --force
+
+      # À part : un échec des règles (droit manquant du compte de service)
+      # n'empêche pas la mise en ligne du site.
+      - name: Deploy Firestore rules
+        run: >
+          npx --yes firebase-tools@14 deploy
+          --project portfolio-brice
+          --only firestore:rules
+          --non-interactive
+          --force

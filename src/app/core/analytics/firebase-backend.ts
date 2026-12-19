@@ -19,6 +19,7 @@ const counters = (value: unknown): Record<string, number> =>
  */
 export const createFirebaseBackend = (
   config: FirebaseConfig,
+  adminUid: string,
 ): AnalyticsBackend => {
   let app: Promise<FirebaseApp> | undefined;
 
@@ -47,6 +48,7 @@ export const createFirebaseBackend = (
 
   return {
     enabled: config.apiKey.length > 0,
+    adminUid,
 
     async record(day: string, hit: AnalyticsHit): Promise<void> {
       const { lite, db } = await firestore();
@@ -100,6 +102,16 @@ export const createFirebaseBackend = (
       const { user } = await module.signInWithPopup(instance, provider);
 
       return { uid: user.uid, email: user.email };
+    },
+
+    async deleteCurrentUser(): Promise<void> {
+      const { module, auth: instance } = await auth();
+      const user = instance.currentUser;
+
+      if (!user) return;
+      if (user.uid === adminUid) throw new Error('admin-protected');
+
+      await module.deleteUser(user);
     },
 
     async signOut(): Promise<void> {

@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import { createFirebaseBackend } from './firebase-backend';
-import { firebaseConfig } from './firebase.config';
+import { ADMIN_UID, firebaseConfig } from './firebase.config';
 
 /** Ce qu'une action du visiteur ajoute aux compteurs du jour. */
 export interface AnalyticsHit {
@@ -34,6 +34,8 @@ export interface AdminUser {
 export interface AnalyticsBackend {
   /** Faux tant que la configuration Firebase n'est pas renseignée. */
   readonly enabled: boolean;
+  /** Seul compte admis sur la page admin (le même que dans `firestore.rules`). */
+  readonly adminUid: string;
   record(day: string, hit: AnalyticsHit): Promise<void>;
   load(from: string, to: string): Promise<AnalyticsDay[]>;
   /** Session admin restaurée, ou null. */
@@ -41,13 +43,15 @@ export interface AnalyticsBackend {
   /** Fenêtre de connexion Google ; seules les règles Firestore décident de l'accès. */
   signInWithGoogle(): Promise<AdminUser>;
   signOut(): Promise<void>;
+  /** Supprime le compte connecté, créé par Firebase à la première connexion. */
+  deleteCurrentUser(): Promise<void>;
 }
 
 export const ANALYTICS_BACKEND = new InjectionToken<AnalyticsBackend>(
   'ANALYTICS_BACKEND',
   {
     providedIn: 'root',
-    factory: () => createFirebaseBackend(firebaseConfig),
+    factory: () => createFirebaseBackend(firebaseConfig, ADMIN_UID),
   },
 );
 
