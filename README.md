@@ -73,7 +73,7 @@ La page `/admin` (hors sitemap et `noindex`) s'affiche seule, sans l'habillage d
 d'abord un écran de connexion Google, puis les chiffres clés, les visites par jour, les
 origines, les pages et les clics sur 7, 30 ou 90 jours. N'importe quel compte Google
 peut tenter sa chance, mais seules les règles Firestore décident : elles ne laissent
-lire que l'adresse admin (`firestore.rules`). Un autre compte est déconnecté et
+lire que l'UID du compte admin (`firestore.rules`). Un autre compte est déconnecté et
 renvoyé à l'écran de connexion.
 
 Mise en route, une fois :
