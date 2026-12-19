@@ -53,13 +53,43 @@ rendu pour éviter tout clignotement :
 - 4 couleurs d'accent (azur, violet, émeraude, ambre),
 - animations activées ou réduites.
 
+## Mesure d'audience et espace admin
+
+Une mesure d'audience anonyme, sans cookie ni identifiant ni adresse IP : seuls des
+compteurs par jour sont stockés dans Firestore (`analytics/AAAA-MM-JJ`).
+
+- **Visites et origines** : une visite par onglet, classée d'après `utm_source` puis le
+  `referrer` (Google, LinkedIn, GitHub, assistant IA, un de mes projets…). Un lien
+  `?utm_source=cv` dans le CV apparaît tel quel.
+- **Pages vues** : une clé par route, fiches projet comprises.
+- **Clics** : tout élément portant `data-track="clé"` (CV, LinkedIn, GitHub, email,
+  démo et code de chaque projet, palette) et l'envoi réussi du formulaire.
+
+Le SDK Firebase (Firestore « lite » et Auth) n'est chargé qu'à la demande : rien dans
+le bundle initial. En local, pour un navigateur automatisé ou sur l'appareil de
+l'admin, rien n'est compté.
+
+La page `/admin` (connexion email / mot de passe, hors sitemap et `noindex`) affiche
+les chiffres clés, les visites par jour, les origines, les pages et les clics sur
+7, 30 ou 90 jours.
+
+Mise en route, une fois :
+
+1. Console Firebase : activer Firestore et Authentication (email / mot de passe), créer
+   le compte admin, puis une application Web.
+2. Reporter sa configuration dans `src/app/core/analytics/firebase.config.ts` (tant
+   que `apiKey` est vide, le suivi est coupé).
+3. Remplacer `REMPLACER_PAR_UID_ADMIN` par l'UID du compte dans `firestore.rules`,
+   puis `firebase deploy --only firestore:rules`.
+
 ## Structure
 
 ```
 src/app/
 ├── core/
+│   ├── analytics/    # compteurs Firestore, origines des visites
 │   ├── interfaces/   # contrats de données partagés
-│   └── services/     # SEO, préférences d’affichage
+│   └── services/     # SEO, préférences d’affichage, mesure d’audience
 ├── shared/
 │   ├── components/   # entête, pied de page, réglages, icône, timeline,
 │   │                 # maquettes d’appareils, entêtes de page et de section
@@ -67,6 +97,7 @@ src/app/
 │   └── directives/   # révélation au défilement, copie presse-papier
 ├── home/             # hero, chiffres clés, bandeau tech, profil, projets phares
 ├── skills/  journey/  expertise/  contact/  not-found/
+├── admin/            # statistiques de visite (privé)
 └── projects/         # liste, carte projet, fiche détaillée
 ```
 

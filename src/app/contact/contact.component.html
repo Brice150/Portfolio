@@ -18,6 +18,7 @@
           type="button"
           class="channel card-hover"
           [appCopyText]="profile.email"
+          data-track="email"
           [appCopyLabel]="t().common.emailCopied"
           #copyMail="appCopyText"
           [attr.title]="
@@ -50,6 +51,7 @@
         <li>
           <a
             [href]="channel.href"
+            [attr.data-track]="channel.label.toLowerCase()"
             [attr.target]="channel.href.startsWith('http') ? '_blank' : null"
             [attr.rel]="channel.href.startsWith('http') ? 'noopener' : null"
             class="channel card-hover"

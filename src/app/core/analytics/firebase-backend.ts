@@ -1,0 +1,109 @@
+import type { FirebaseApp } from 'firebase/app';
+import type {
+  AnalyticsBackend,
+  AnalyticsDay,
+  AnalyticsHit,
+} from './analytics-backend';
+import type { FirebaseConfig } from './firebase.config';
+
+const COLLECTION = 'analytics';
+
+const counters = (value: unknown): Record<string, number> =>
+  value && typeof value === 'object' ? (value as Record<string, number>) : {};
+
+/**
+ * Adaptateur fin autour du SDK Firebase, chargé par import dynamique : rien
+ * n'entre dans le bundle initial. Firestore « lite » (sans cache ni temps
+ * réel) suffit pour incrémenter et relire des compteurs.
+ */
+export const createFirebaseBackend = (
+  config: FirebaseConfig,
+): AnalyticsBackend => {
+  let app: Promise<FirebaseApp> | undefined;
+
+  const firebaseApp = (): Promise<FirebaseApp> =>
+    (app ??= import('firebase/app').then(
+      ({ getApps, initializeApp }) => getApps()[0] ?? initializeApp(config),
+    ));
+
+  const firestore = async () => {
+    const [lite, instance] = await Promise.all([
+      import('firebase/firestore/lite'),
+      firebaseApp(),
+    ]);
+
+    return { lite, db: lite.getFirestore(instance) };
+  };
+
+  const auth = async () => {
+    const [module, instance] = await Promise.all([
+      import('firebase/auth'),
+      firebaseApp(),
+    ]);
+
+    return { module, auth: module.getAuth(instance) };
+  };
+
+  return {
+    enabled: config.apiKey.length > 0,
+
+    async record(day: string, hit: AnalyticsHit): Promise<void> {
+      const { lite, db } = await firestore();
+      const one = lite.increment(1);
+      const data: Record<string, unknown> = {};
+
+      if (hit.visit) data['visits'] = one;
+      if (hit.source) data['sources'] = { [hit.source]: one };
+      if (hit.page) data['pages'] = { [hit.page]: one };
+      if (hit.click) data['clicks'] = { [hit.click]: one };
+
+      await lite.setDoc(lite.doc(db, COLLECTION, day), data, { merge: true });
+    },
+
+    async load(from: string, to: string): Promise<AnalyticsDay[]> {
+      const { lite, db } = await firestore();
+      const snapshot = await lite.getDocs(
+        lite.query(
+          lite.collection(db, COLLECTION),
+          lite.where(lite.documentId(), '>=', from),
+          lite.where(lite.documentId(), '<=', to),
+        ),
+      );
+
+      return snapshot.docs.map((document) => {
+        const data = document.data();
+
+        return {
+          day: document.id,
+          visits: typeof data['visits'] === 'number' ? data['visits'] : 0,
+          pages: counters(data['pages']),
+          sources: counters(data['sources']),
+          clicks: counters(data['clicks']),
+        };
+      });
+    },
+
+    async currentUser(): Promise<string | null> {
+      const { auth: instance } = await auth();
+      await instance.authStateReady();
+
+      return instance.currentUser?.uid ?? null;
+    },
+
+    async signIn(email: string, password: string): Promise<string> {
+      const { module, auth: instance } = await auth();
+      const credential = await module.signInWithEmailAndPassword(
+        instance,
+        email,
+        password,
+      );
+
+      return credential.user.uid;
+    },
+
+    async signOut(): Promise<void> {
+      const { module, auth: instance } = await auth();
+      await module.signOut(instance);
+    },
+  };
+};

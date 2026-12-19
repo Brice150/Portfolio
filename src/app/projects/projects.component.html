@@ -64,6 +64,7 @@
           @if (project.links.live) {
             <a
               [href]="project.links.live"
+              [attr.data-track]="'demo_' + project.slug"
               target="_blank"
               rel="noopener"
               class="btn btn-ghost"
@@ -74,6 +75,7 @@
           } @else if (project.links.github) {
             <a
               [href]="project.links.github"
+              [attr.data-track]="'code_' + project.slug"
               target="_blank"
               rel="noopener"
               class="btn btn-ghost"

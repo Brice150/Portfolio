@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  Injector,
   afterNextRender,
   inject,
   viewChild,
@@ -37,8 +38,13 @@ export class AppComponent {
   constructor() {
     const pointerEffects = inject(PointerEffectsService);
     const destroyRef = inject(DestroyRef);
+    const injector = inject(Injector);
 
     afterNextRender(() => {
+      // Mesure d'audience hors du bundle initial : chargée une fois la page affichée.
+      void import('./core/services/analytics.service').then(
+        ({ AnalyticsService }) => injector.get(AnalyticsService).init(),
+      );
       const detach = pointerEffects.attach(this.ambience().nativeElement);
       destroyRef.onDestroy(detach);
     });

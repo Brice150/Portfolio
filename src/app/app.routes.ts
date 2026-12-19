@@ -39,6 +39,11 @@ export const routes: Routes = [
       import('./contact/contact.component').then((m) => m.ContactComponent),
   },
   {
+    path: 'admin',
+    loadComponent: () =>
+      import('./admin/admin.component').then((m) => m.AdminComponent),
+  },
+  {
     path: 'not-found',
     loadComponent: () =>
       import('./not-found/not-found.component').then(

@@ -29,6 +29,7 @@
           @if (current.links.live) {
             <a
               [href]="current.links.live"
+              [attr.data-track]="'demo_' + current.slug"
               target="_blank"
               rel="noopener"
               class="btn"
@@ -40,6 +41,7 @@
           @if (current.links.github) {
             <a
               [href]="current.links.github"
+              [attr.data-track]="'code_' + current.slug"
               target="_blank"
               rel="noopener"
               class="btn btn-ghost"

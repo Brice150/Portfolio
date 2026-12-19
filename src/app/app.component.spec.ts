@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { AnalyticsService } from './core/services/analytics.service';
 import { PointerEffectsService } from './core/services/pointer-effects.service';
 import { mount } from '../testing/mount';
 import { AppComponent } from './app.component';
@@ -29,5 +30,17 @@ describe('AppComponent', () => {
     fixture.destroy();
     expect(detach).toHaveBeenCalled();
     attach.mockRestore();
+  });
+
+  it('démarre la mesure d’audience après le premier affichage', async () => {
+    const init = vi
+      .spyOn(AnalyticsService.prototype, 'init')
+      .mockImplementation(() => undefined);
+
+    const fixture = await mount(AppComponent);
+    await fixture.whenStable();
+    await vi.waitFor(() => expect(init).toHaveBeenCalled());
+
+    init.mockRestore();
   });
 });

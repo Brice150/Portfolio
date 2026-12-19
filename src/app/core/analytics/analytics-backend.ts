@@ -1,0 +1,54 @@
+import { InjectionToken } from '@angular/core';
+import { createFirebaseBackend } from './firebase-backend';
+import { firebaseConfig } from './firebase.config';
+
+/** Ce qu'une action du visiteur ajoute aux compteurs du jour. */
+export interface AnalyticsHit {
+  /** Première page de la session : compte une visite. */
+  visit?: boolean;
+  source?: string;
+  page?: string;
+  click?: string;
+}
+
+/** Compteurs d'une journée, tels que stockés dans `analytics/{AAAA-MM-JJ}`. */
+export interface AnalyticsDay {
+  day: string;
+  visits: number;
+  pages: Record<string, number>;
+  sources: Record<string, number>;
+  clicks: Record<string, number>;
+}
+
+/**
+ * Accès aux compteurs et à la connexion admin. L'implémentation Firebase est
+ * chargée à la demande : le SDK ne pèse ni sur le premier affichage ni sur
+ * les tests.
+ */
+export interface AnalyticsBackend {
+  /** Faux tant que la configuration Firebase n'est pas renseignée. */
+  readonly enabled: boolean;
+  record(day: string, hit: AnalyticsHit): Promise<void>;
+  load(from: string, to: string): Promise<AnalyticsDay[]>;
+  /** Identifiant de la session admin restaurée, ou null. */
+  currentUser(): Promise<string | null>;
+  signIn(email: string, password: string): Promise<string>;
+  signOut(): Promise<void>;
+}
+
+export const ANALYTICS_BACKEND = new InjectionToken<AnalyticsBackend>(
+  'ANALYTICS_BACKEND',
+  {
+    providedIn: 'root',
+    factory: () => createFirebaseBackend(firebaseConfig),
+  },
+);
+
+/** Jour au fuseau de Paris (AAAA-MM-JJ), qui sert d'identifiant de document. */
+export const analyticsDay = (date: Date = new Date()): string =>
+  new Intl.DateTimeFormat('fr-CA', {
+    timeZone: 'Europe/Paris',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);

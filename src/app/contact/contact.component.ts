@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 import { profile } from '../shared/data/profile';
 import { IconName } from '../core/interfaces/icon';
 import { fromDictionary } from '../core/i18n/localize';
+import { AnalyticsService } from '../core/services/analytics.service';
 import { LanguageService } from '../core/services/language.service';
 import { SeoService } from '../core/services/seo.service';
 import { ToastService } from '../core/services/toast.service';
@@ -57,6 +58,7 @@ export class ContactComponent implements OnInit {
   private readonly seoService = inject(SeoService);
   private readonly document = inject(DOCUMENT);
   private readonly languageService = inject(LanguageService);
+  private readonly analyticsService = inject(AnalyticsService);
 
   readonly t = this.languageService.t;
   readonly format = this.languageService.format;
@@ -165,6 +167,7 @@ export class ContactComponent implements OnInit {
         next: () => {
           this.status.set('sent');
           this.form.reset();
+          this.analyticsService.track('contact_sent');
           this.toastService.success(this.t().toast.messageSent);
         },
         error: (error: HttpErrorResponse) => {
