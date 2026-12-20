@@ -259,7 +259,10 @@ export const projects: Project[] = [
     ),
     links: {
       live: 'https://game-time-64133.web.app/',
-      github: 'https://github.com/Brice150/GAMETIME',
+      sourceRestricted: l(
+        'Game Time a des joueurs réels, des classements et des médailles qui ne valent que si personne ne triche. Ouvrir les sources reviendrait à publier le détail de l’arbitrage côté serveur et des règles Firestore, donc le mode d’emploi pour les contourner. Le code reste donc privé.',
+        'Game Time has real players, leaderboards and medals that only mean something if nobody cheats. Opening the source would publish the details of the server-side arbitration and the Firestore rules, and with them a manual for getting around them. The code therefore stays private.',
+      ),
     },
   },
   {
