@@ -36,14 +36,15 @@
 
 ## Compétences principales
 
-- Frontend : Angular, TypeScript, RxJS, signals, Angular Material & CDK, DSFR, RGAA
+- Frontend : Angular, TypeScript, RxJS, signals, Angular Material & CDK, DSFR, RGAA,
+  conception de design system (Socle UI, Storybook)
 - Backend : Java, Spring Boot, API REST, Hibernate/JPA, JUnit
 - Données : PostgreSQL, Oracle, Firebase/Firestore, Talend
 - Outils : Git (GitHub, GitLab), IntelliJ IDEA, VS Code, GitLab CI
 - IA : conception et usage d'agents IA (développement, relecture, merge request) connectés
   à Jira, Confluence et GitLab, sous validation humaine ; usage quotidien et maîtrisé de
   l'IA générative (GitHub Copilot en mission, Claude Code en personnel)
-- Domaines : applications métier réglementées, accessibilité numérique (RGAA),
+- Domaines : applications métier réglementées, accessibilité numérique (RGAA), design systems,
   performance web, rendu côté serveur et prerendering
 
 ## Pages
@@ -52,25 +53,34 @@
 - [Parcours](https://portfolio-brice.web.app/parcours) : missions détaillées, reconversion, formation, certifications, façon de travailler
 - [Compétences](https://portfolio-brice.web.app/competences) : la stack détaillée, domaines d'intervention, limites assumées
 - [IA appliquée](https://portfolio-brice.web.app/ia) : les 3 agents IA conçus chez Open, leurs sources, leurs livrables et leurs garde-fous
-- [Projets](https://portfolio-brice.web.app/projets) : 5 applications avec fiches détaillées
+- [Projets](https://portfolio-brice.web.app/projets) : 6 projets avec fiches détaillées
 - [Contact](https://portfolio-brice.web.app/contact) : formulaire, e-mail, LinkedIn
 
 ## Projets personnels
 
-Cinq applications menées seul de bout en bout : conception, développement,
+Six projets menés seul de bout en bout : conception, développement,
 déploiement et maintenance.
 
-- [Life Rise](https://portfolio-brice.web.app/projets/life-rise) (2025-2026, en ligne) :
-  19 espaces de gestion du quotidien reliés par un assistant conversationnel et
-  partageables entre les profils d'un même foyer. Angular, Firebase, Firestore,
-  IndexedDB, IA générative, Stripe. Site : https://life-rise.web.app/
 - [Ce portfolio](https://portfolio-brice.web.app/projets/portfolio) (2026, en ligne) :
   vitrine technique autant que CV, pages prérendues, détection de changement sans
   Zone.js, accessibilité traitée dès la conception. Angular 21, Firebase Hosting.
   Code : https://github.com/Brice150/Portfolio
-- [Game Time](https://portfolio-brice.web.app/projets/gametime) (2024, en ligne) :
-  3 jeux de réflexion jouables à plusieurs en temps réel, avec salons, décompte
-  synchronisé et classement en direct. Site : https://game-time-64133.web.app/
+- [Socle UI](https://portfolio-brice.web.app/projets/socle-ui) (2026, en ligne) :
+  design system Angular de 66 composants et 9 directives accessibles (RGAA), thèmes
+  clair et sombre (light-dark()), jetons en trois couches, un point d'entrée par
+  composant, 521 tests, documenté sous Storybook et publié en paquet versionné
+  `@brice150/socle-ui`. Partagé par Life Rise et Game Time.
+  Storybook : https://brice150.github.io/Socle-UI/
+  Code : https://github.com/Brice150/Socle-UI
+- [Life Rise](https://portfolio-brice.web.app/projets/life-rise) (2025-2026, en ligne) :
+  19 espaces de gestion du quotidien reliés par un assistant conversationnel et
+  partageables entre les profils d'un même foyer. Interface bâtie sur Socle UI.
+  Angular, Firebase, Firestore, IndexedDB, IA générative, Stripe.
+  Site : https://life-rise.web.app/
+- [Game Time](https://portfolio-brice.web.app/projets/gametime) (2023-2026, en ligne) :
+  6 jeux de déduction sur un moteur commun, joués à plusieurs en temps réel dans un
+  salon à code, avec chronomètre partagé, classement en direct et manches arbitrées
+  côté serveur. Interface bâtie sur Socle UI. Site : https://game-time-64133.web.app/
 - [Pick Me](https://portfolio-brice.web.app/projets/pickme) (2023-2024, archivé) :
   application de rencontre construite de zéro, profils, correspondance réciproque et
   messagerie, sur une API Java/Spring Boot et une base relationnelle.
