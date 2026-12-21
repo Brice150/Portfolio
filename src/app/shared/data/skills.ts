@@ -44,19 +44,30 @@ export const skillGroups: SkillGroup[] = [
         ),
       },
       {
+        name: l(
+          'Design system & bibliothèque de composants',
+          'Design system & component library',
+        ),
+        level: 85,
+        note: l(
+          'Socle UI : 66 composants Angular accessibles, jetons en trois couches, thèmes clair et sombre avec light-dark(), un point d’entrée par composant, Storybook et versionnement sémantique. Partagé par Life Rise et Game Time.',
+          'Socle UI: 66 accessible Angular components, three layers of tokens, light and dark themes with light-dark(), one entry point per component, Storybook and semantic versioning. Shared by Life Rise and Game Time.',
+        ),
+      },
+      {
         name: l('Angular Material & CDK', 'Angular Material & CDK'),
         level: 88,
         note: l(
-          'Adapté à la charte du projet, jamais pris tel quel. Personnalisation du thème et des composants : formulaires, dialogs, menus, tableaux.',
-          'Adapted to the project’s design guidelines, never taken as is. Theme and component customisation: forms, dialogs, menus, tables.',
+          'Adapté à la charte du projet, jamais pris tel quel. Personnalisation du thème et des composants : formulaires, dialogs, menus, tableaux. Le CDK sert de fondation à mes propres composants (overlays, focus, accessibilité).',
+          'Adapted to the project’s design guidelines, never taken as is. Theme and component customisation: forms, dialogs, menus, tables. The CDK is the foundation of my own components (overlays, focus, accessibility).',
         ),
       },
       {
         name: l('Accessibilité (RGAA / WCAG)', 'Accessibility (RGAA / WCAG)'),
-        level: 78,
+        level: 82,
         note: l(
-          'Obligatoire sur les projets publics. Parcours clavier complet, rôles ARIA là où le HTML ne suffit pas, contrastes vérifiés, prefers-reduced-motion respecté.',
-          'Mandatory on public-sector projects. Full keyboard journeys, ARIA roles where HTML is not enough, verified contrast, prefers-reduced-motion honoured.',
+          'Obligatoire sur les projets publics. Parcours clavier complet, rôles ARIA là où le HTML ne suffit pas, contrastes vérifiés, prefers-reduced-motion respecté. Appliqué jusqu’au niveau de la bibliothèque de composants, avec un audit axe-core sur chaque story.',
+          'Mandatory on public-sector projects. Full keyboard journeys, ARIA roles where HTML is not enough, verified contrast, prefers-reduced-motion honoured. Applied down to the component library level, with an axe-core audit on every story.',
         ),
       },
       {
@@ -261,6 +272,25 @@ export const practices: Practice[] = [
     description: l(
       'Interfaces partagées, formulaires réactifs typés, templates vérifiés strictement. Les erreurs se voient à la compilation, pas en production.',
       'Shared interfaces, typed reactive forms, strictly checked templates. Errors show up at compile time, not in production.',
+    ),
+  },
+  {
+    icon: 'layers',
+    title: l(
+      'Des composants partagés, pas recopiés',
+      'Shared components, not copied ones',
+    ),
+    description: l(
+      'Ce qui sert à plusieurs applications sort dans une bibliothèque versionnée : jetons de thème, composants accessibles, documentation Storybook. Une correction profite à toutes les applications, et chacune garde son identité.',
+      'Whatever several applications need moves into a versioned library: theme tokens, accessible components, Storybook documentation. A fix benefits every application, and each one keeps its identity.',
+    ),
+  },
+  {
+    icon: 'check',
+    title: l('Une CI qui fait foi', 'CI as the referee'),
+    description: l(
+      'Format, lint, tests et build rejoués à chaque push, un plancher de couverture que la CI refuse de voir baisser, puis un déploiement automatique. Ce qui n’est pas vérifié par la machine finit par casser.',
+      'Formatting, linting, tests and build replayed on every push, a coverage floor CI refuses to see drop, then an automatic deployment. Whatever the machine does not check ends up breaking.',
     ),
   },
 ];

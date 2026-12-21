@@ -34,7 +34,11 @@
               rel="noopener"
               class="btn"
             >
-              <span>{{ t().common.viewSite }}</span>
+              <span>{{
+                current.links.liveLabel
+                  ? tr(current.links.liveLabel)
+                  : t().common.viewSite
+              }}</span>
               <app-icon name="arrow-up-right" size="1.05em" />
             </a>
           }

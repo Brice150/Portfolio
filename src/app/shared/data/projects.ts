@@ -24,7 +24,7 @@ export const projects: Project[] = [
       'Angular',
       'TypeScript',
       'RxJS',
-      'Angular Material',
+      'Socle UI',
       'Firebase',
       'Firestore',
       'IndexedDB',
@@ -91,6 +91,16 @@ export const projects: Project[] = [
       },
       {
         title: l(
+          'Une interface bâtie sur mon propre design system',
+          'An interface built on my own design system',
+        ),
+        body: l(
+          'Les écrans de Life Rise ne contiennent plus de composants d’interface maison : champs, volets, tableaux de données, filtres, graphiques et palette de commandes viennent de Socle UI, la bibliothèque que j’ai extraite de l’application puis publiée en paquet versionné. Life Rise n’y déclare que sa marque et ses branchements (l’assistant Bob, la confirmation avant perte de saisie). L’accessibilité, les thèmes clair et sombre et les états de chargement sont hérités, testés une fois pour toutes, et partagés avec Game Time.',
+          'Life Rise’s screens no longer hold home-grown UI components: fields, panels, data tables, filters, charts and the command palette come from Socle UI, the library I extracted from the application and then published as a versioned package. Life Rise only declares its brand and its hooks (the Bob assistant, the confirmation before losing input). Accessibility, light and dark themes and loading states are inherited, tested once and for all, and shared with Game Time.',
+        ),
+      },
+      {
+        title: l(
           'Utilisable même sans réseau',
           'Usable even without a network',
         ),
@@ -116,6 +126,7 @@ export const projects: Project[] = [
         'Finances strictement personnelles à chaque profil',
         'Messagerie temps réel avec réactions',
         'Cache local IndexedDB : consultation et navigation possibles hors ligne',
+        'Interface entièrement bâtie sur Socle UI, mon design system accessible clair et sombre',
         'Pages publiques prérendues au build, pour un premier affichage immédiat',
         'Données hébergées en Europe et conformité RGPD',
         'Tests, lint et build rejoués par la CI à chaque push, puis déploiement automatique sur Firebase',
@@ -128,6 +139,7 @@ export const projects: Project[] = [
         'Finances kept strictly private to each profile',
         'Real-time messaging with reactions',
         'Local IndexedDB cache: browsing and navigation possible offline',
+        'Interface built entirely on Socle UI, my accessible light and dark design system',
         'Public pages prerendered at build time, for an instant first paint',
         'Data hosted in Europe and GDPR compliance',
         'Tests, linting and build replayed by CI on every push, then an automatic deployment to Firebase',
@@ -163,7 +175,7 @@ export const projects: Project[] = [
       'Angular',
       'TypeScript',
       'RxJS',
-      'Angular Material',
+      'Socle UI',
       'Firebase',
       'IndexedDB',
     ],
@@ -226,6 +238,16 @@ export const projects: Project[] = [
         ),
       },
       {
+        title: l(
+          'Les composants de Life Rise, l’identité de Game Time',
+          'Life Rise’s components, Game Time’s identity',
+        ),
+        body: l(
+          'Game Time partage avec Life Rise la même bibliothèque, Socle UI : modales, menus, onglets, champs, tableaux de classement et graphiques de statistiques sont les mêmes composants, avec la même accessibilité au clavier et aux lecteurs d’écran. L’application ne redéclare que quelques jetons (couleurs ambre, boutons plus arrondis, cartes plus douces) pour retrouver son identité de jeu. Une correction faite dans la bibliothèque profite aux deux applications à la version suivante.',
+          'Game Time shares the same library as Life Rise, Socle UI: modals, menus, tabs, fields, leaderboard tables and statistics charts are the same components, with the same keyboard and screen-reader accessibility. The application only redeclares a few tokens (amber colours, rounder buttons, softer cards) to recover its game identity. A fix made in the library benefits both applications at the next version.',
+        ),
+      },
+      {
         title: l('Zoneless, jusqu’au bout', 'Zoneless, all the way'),
         body: l(
           'L’application tourne sans Zone.js : aucune détection de changement implicite, des signaux pour l’état, OnPush sur tous les composants. Le reste suit : routes en chargement différé, préchargement conditionné à la qualité réseau mesurée, page d’accueil prérendue au build, cache Firestore persistant en IndexedDB. La mise à jour du service worker, elle, attend la navigation suivante : jamais en pleine manche.',
@@ -243,6 +265,7 @@ export const projects: Project[] = [
         'Médailles par jeu, succès et classement entre amis ou général',
         'Connexion Google, GitHub ou invité, liable ensuite sans perte',
         'Application installable et invitations poussées en temps réel',
+        'Interface sur Socle UI, habillée aux couleurs du jeu par quelques jetons',
         'Tests, lint et build rejoués par la CI à chaque push, puis déploiement automatique sur Firebase',
       ],
       [
@@ -254,6 +277,7 @@ export const projects: Project[] = [
         'Medals per game, achievements and a friends or global leaderboard',
         'Google, GitHub or guest sign-in, linkable later without loss',
         'Installable application and invitations pushed in real time',
+        'Interface on Socle UI, dressed in the game’s colours with a few tokens',
         'Tests, linting and build replayed by CI on every push, then an automatic deployment to Firebase',
       ],
     ),
@@ -532,6 +556,134 @@ export const projects: Project[] = [
     ),
     links: {
       github: 'https://github.com/Brice150/Portfolio',
+    },
+  },
+  {
+    slug: 'socle-ui',
+    name: l('Socle UI', 'Socle UI'),
+    tagline: l(
+      'Le design system accessible qui fait tourner mes applications',
+      'The accessible design system my applications run on',
+    ),
+    summary: l(
+      'Une bibliothèque Angular de 66 composants conformes au RGAA, thèmes clair et sombre, publiée en paquet versionné et partagée par Life Rise et Game Time.',
+      'An Angular library of 66 RGAA-compliant components, light and dark themes, published as a versioned package and shared by Life Rise and Game Time.',
+    ),
+    year: '2026',
+    startYear: 2026,
+    status: 'live',
+    shots: {
+      desktop: 'projects/socle-ui-desktop.webp',
+      mobile: 'projects/socle-ui-mobile.webp',
+    },
+    stack: [
+      'Angular',
+      'TypeScript',
+      'Angular CDK',
+      'CSS moderne',
+      'Storybook',
+      'Vitest',
+      'ng-packagr',
+    ],
+    facts: [
+      {
+        label: l('Composants', 'Components'),
+        value: l('66 + 9 directives', '66 + 9 directives'),
+      },
+      { label: l('Tests', 'Tests'), value: l('521', '521') },
+      { label: l('Référentiel', 'Standard'), value: l('RGAA', 'RGAA') },
+      {
+        label: l('Thèmes', 'Themes'),
+        value: l('Clair et sombre', 'Light and dark'),
+      },
+      {
+        label: l('Applications', 'Applications'),
+        value: l('Life Rise, Game Time', 'Life Rise, Game Time'),
+      },
+    ],
+    context: l(
+      'Life Rise et Game Time avaient chacune leurs boutons, leurs champs, leurs modales et leurs graphiques, écrits deux fois, testés deux fois et corrigés deux fois. Chaque amélioration d’accessibilité faite d’un côté manquait de l’autre. Socle UI sort ces briques des applications pour en faire un produit à part entière : une bibliothèque versionnée, documentée, testée, que chaque application installe puis habille à ses couleurs. C’est le passage du développeur qui construit des écrans à celui qui outille ceux qui les construisent.',
+      'Life Rise and Game Time each had their own buttons, fields, modals and charts, written twice, tested twice and fixed twice. Every accessibility improvement made on one side was missing on the other. Socle UI pulls those building blocks out of the applications and turns them into a product in its own right: a versioned, documented, tested library that each application installs and then dresses in its own colours. It is the step from building screens to equipping the people who build them.',
+    ),
+    sections: [
+      {
+        title: l(
+          'Une API pensée pour ceux qui l’utilisent',
+          'An API designed for the people who use it',
+        ),
+        body: l(
+          'Une bibliothèque se juge à la facilité avec laquelle on s’en sert sans relire son code. Tous les champs de formulaire héritent d’un même socle : mêmes entrées (libellé, aide, erreur, désactivé), même branchement aux formulaires réactifs, mêmes états. Les composants qui dépendent de l’application (assistant, confirmation avant perte de saisie, fond de carte) ne l’importent jamais : ils déclarent des jetons d’injection que l’application fournit. Chaque composant a son propre point d’entrée, et une page ne charge que ce qu’elle utilise.',
+          'A library is judged by how easily it can be used without reading its code. Every form field inherits from the same foundation: the same inputs (label, hint, error, disabled), the same wiring to reactive forms, the same states. Components that depend on the application (assistant, confirmation before losing input, map data) never import it: they declare injection tokens that the application provides. Every component has its own entry point, and a page only loads what it uses.',
+        ),
+      },
+      {
+        title: l(
+          'L’accessibilité construite une fois, héritée partout',
+          'Accessibility built once, inherited everywhere',
+        ),
+        body: l(
+          'C’est le vrai gain d’un design system : un piège à focus correct dans la modale, et toutes les modales de toutes les applications le sont. Dialogues avec focus piégé puis rendu, menus et onglets au clavier selon les motifs ARIA, info-bulles survolables et fermées par Échap, graphiques doublés d’une alternative textuelle, tableaux avec vrais en-têtes, messages annoncés aux lecteurs d’écran, cible tactile de 44 px et animations coupées avec prefers-reduced-motion. Chaque story passe un audit axe-core dans Storybook.',
+          'That is the real payoff of a design system: get the focus trap right in the modal once, and every modal in every application is right. Dialogs that trap and then restore focus, keyboard-operable menus and tabs following the ARIA patterns, hoverable tooltips closed with Escape, charts backed by a text alternative, tables with real headers, messages announced to screen readers, a 44 px touch target and animations cut off with prefers-reduced-motion. Every story goes through an axe-core audit in Storybook.',
+        ),
+      },
+      {
+        title: l(
+          'Un thème, trois couches de jetons',
+          'One theme, three layers of tokens',
+        ),
+        body: l(
+          'Chaque couleur est déclarée une seule fois avec light-dark() : le mode sombre n’est pas une seconde feuille de style à maintenir. Les jetons se lisent en trois couches : la marque (couleur principale, police), que chaque application redéclare ; les jetons sémantiques (surfaces, textes, états), seuls lus par les composants ; et des jetons de composant facultatifs pour un ajustement ciblé. La couleur d’accent est dérivée de la couleur principale avec une luminosité bornée, pour garantir un contraste de 4,5:1 dans les deux thèmes quelle que soit la marque choisie. Life Rise et Game Time partagent les mêmes composants, mais pas la même identité.',
+          'Every colour is declared once with light-dark(): dark mode is not a second stylesheet to maintain. Tokens come in three layers: the brand (primary colour, font), which each application redeclares; semantic tokens (surfaces, text, states), the only ones components read; and optional component tokens for targeted adjustments. The accent colour is derived from the primary colour with a bounded lightness, guaranteeing a 4.5:1 contrast in both themes whatever brand is chosen. Life Rise and Game Time share the same components, but not the same identity.',
+        ),
+      },
+      {
+        title: l(
+          'Documenté, testé, versionné',
+          'Documented, tested, versioned',
+        ),
+        body: l(
+          'Storybook sert à la fois de catalogue et de contrat : chaque composant montre ses états sous les mêmes noms (avec aide, avec erreur, désactivé, vide, chargement), dans les deux thèmes, avec ses options documentées depuis le code. La CI rejoue format, lint, 521 tests, build du paquet et build de Storybook sur chaque pull request, puis publie la documentation à chaque fusion. Les évolutions suivent le versionnement sémantique, avec un journal des changements et un guide de migration quand une API change de nom.',
+          'Storybook is both the catalogue and the contract: every component shows its states under the same names (with hint, with error, disabled, empty, loading), in both themes, with its options documented from the code. CI replays formatting, linting, 521 tests, the package build and the Storybook build on every pull request, then publishes the documentation on every merge. Changes follow semantic versioning, with a changelog and a migration guide whenever an API is renamed.',
+        ),
+      },
+      {
+        title: l('Ce que le projet a apporté', 'What the project brought'),
+        body: l(
+          'Concevoir pour d’autres développeurs change la façon de coder : une entrée mal nommée ou un comportement implicite ne se corrige plus dans un seul écran, il se paie dans chaque application qui l’utilise. C’est le même travail que celui d’un référent frontend en mission (poser des conventions, factoriser, rendre les bons choix faciles et les mauvais difficiles), mené ici jusqu’au paquet publié.',
+          'Designing for other developers changes the way you code: a badly named input or an implicit behaviour is no longer fixed in a single screen, it is paid for in every application that uses it. It is the same work as a frontend referent on assignment (setting conventions, factoring out, making the right choices easy and the wrong ones hard), taken here all the way to a published package.',
+        ),
+      },
+    ],
+    features: ll(
+      [
+        '66 composants et 9 directives : saisie, navigation, retours, volets, tableaux, graphiques, carte du monde',
+        'Champs de formulaire sur un socle commun, branchés aux formulaires réactifs',
+        'Accessibilité RGAA : motifs ARIA, focus maîtrisé, annonces aux lecteurs d’écran',
+        'Thèmes clair et sombre déclarés une seule fois avec light-dark()',
+        'Jetons de marque, sémantiques et de composant pour habiller chaque application',
+        'Contraste de 4,5:1 garanti sur la couleur d’accent, quelle que soit la marque',
+        'Un point d’entrée par composant : une page ne charge que ce qu’elle utilise',
+        'Storybook avec audit axe-core sur chaque story et bascule de thème',
+        'Paquet versionné @brice150/socle-ui, journal des changements et guides de migration',
+        'Format, lint, tests et builds rejoués par la CI sur chaque pull request, Storybook publié à chaque fusion',
+      ],
+      [
+        '66 components and 9 directives: inputs, navigation, feedback, panels, tables, charts, world map',
+        'Form fields on a shared foundation, wired to reactive forms',
+        'RGAA accessibility: ARIA patterns, managed focus, screen-reader announcements',
+        'Light and dark themes declared once with light-dark()',
+        'Brand, semantic and component tokens to dress each application',
+        'A 4.5:1 contrast guaranteed on the accent colour, whatever the brand',
+        'One entry point per component: a page only loads what it uses',
+        'Storybook with an axe-core audit on every story and a theme switch',
+        'Versioned @brice150/socle-ui package, changelog and migration guides',
+        'Formatting, linting, tests and builds replayed by CI on every pull request, Storybook published on every merge',
+      ],
+    ),
+    links: {
+      live: 'https://brice150.github.io/Socle-UI/',
+      liveLabel: l('Voir le Storybook', 'Open the Storybook'),
+      github: 'https://github.com/Brice150/Socle-UI',
     },
   },
 ];

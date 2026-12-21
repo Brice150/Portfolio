@@ -69,7 +69,11 @@
               rel="noopener"
               class="btn btn-ghost"
             >
-              <span>{{ t().common.viewSite }}</span>
+              <span>{{
+                project.links.liveLabel
+                  ? tr(project.links.liveLabel)
+                  : t().common.viewSite
+              }}</span>
               <app-icon name="arrow-up-right" size="1.05em" />
             </a>
           } @else if (project.links.github) {

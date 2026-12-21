@@ -4,6 +4,8 @@ export type ProjectStatus = 'live' | 'archive' | 'wip';
 
 export interface ProjectLink {
   live?: string;
+  /** Libellé du lien en ligne quand « Voir le site » ne convient pas. */
+  liveLabel?: Localized;
   github?: string;
   sourceRestricted?: Localized;
 }

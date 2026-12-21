@@ -55,4 +55,20 @@ describe('ProjectDetailComponent', () => {
       ordered[ordered.length - 2].slug,
     );
   });
+
+  it('affiche le libellé propre au lien en ligne quand le projet en a un', async () => {
+    const fixture = await mount(ProjectDetailComponent, {
+      inputs: { slug: 'socle-ui' },
+    });
+
+    const { liveLabel } = fixture.componentInstance.project()!.links;
+
+    expect(textOf(fixture)).toContain(fixture.componentInstance.tr(liveLabel!));
+  });
+
+  it('classe Socle UI entre le portfolio et Life Rise', () => {
+    const slugs = projectsByDate().map((project) => project.slug);
+
+    expect(slugs.slice(0, 3)).toEqual(['portfolio', 'socle-ui', 'life-rise']);
+  });
 });

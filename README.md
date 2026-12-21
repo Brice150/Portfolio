@@ -144,6 +144,10 @@ Sans argument, l'outil recapture tous les projets. On peut aussi cibler un slug
 (`node tools/capture-shots.mjs life-rise`). La capture du portfolio lui-même suppose
 que `npm start` tourne.
 
+Socle UI fait exception : c'est une bibliothèque, pas un site. Sa maquette desktop est
+une capture du Storybook (`npm run build-storybook` dans le dépôt Socle-UI, servi en
+local), et sa maquette mobile assemble des stories réelles rendues en thème sombre.
+
 ## Qualité
 
 ```bash
@@ -155,7 +159,7 @@ npm run test:ci
 ESLint impose notamment `OnPush` sur tous les composants, l'absence de `any` et les
 règles d'accessibilité des templates Angular.
 
-Les tests tournent sous Vitest, sur jsdom : 138 tests, sans navigateur à installer.
+Les tests tournent sous Vitest, sur jsdom : 243 tests, sans navigateur à installer.
 La couverture est verrouillée par un seuil que la CI refuse de voir baisser — 99 %
 des instructions, des branches, des fonctions et des lignes. Les gabarits compilés
 et le bootstrap en sont exclus : ce n'est pas du code qu'on teste, et les compter

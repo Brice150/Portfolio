@@ -111,11 +111,11 @@ export const highlights: Highlight[] = [
   },
   {
     icon: 'rocket',
-    value: l('5', '5'),
+    value: l('6', '6'),
     label: l('projets personnels aboutis', 'personal projects completed'),
     detail: l(
-      'Menés de bout en bout : conception, développement, déploiement et maintenance. 4 sont en ligne aujourd’hui.',
-      'Taken end to end: design, development, deployment and maintenance. 4 of them are online today.',
+      'Menés de bout en bout : conception, développement, déploiement et maintenance. 5 sont en ligne aujourd’hui, dont un design system partagé par deux applications.',
+      'Taken end to end: design, development, deployment and maintenance. 5 of them are online today, including a design system shared by two applications.',
     ),
   },
   {
@@ -186,8 +186,8 @@ export const principles: WorkPrinciple[] = [
       'Passing it on is part of the job',
     ),
     description: l(
-      'Un stagiaire, un alternant et plusieurs développeurs juniors accompagnés. Expliquer un choix technique oblige à le clarifier : l’équipe y gagne, et celui qui explique aussi.',
-      'An intern, an apprentice and several junior developers mentored. Explaining a technical choice forces you to clarify it: the team gains, and so does whoever explains.',
+      'Un stagiaire, un alternant et plusieurs développeurs juniors accompagnés. Expliquer un choix technique oblige à le clarifier : l’équipe y gagne, et celui qui explique aussi. C’est le même réflexe qui m’a fait extraire un design system partagé plutôt que de laisser chaque application réinventer ses composants.',
+      'An intern, an apprentice and several junior developers mentored. Explaining a technical choice forces you to clarify it: the team gains, and so does whoever explains. The same reflex led me to extract a shared design system rather than let each application reinvent its components.',
     ),
   },
 ];
