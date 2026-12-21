@@ -95,8 +95,8 @@ export const projects: Project[] = [
           'An interface built on my own design system',
         ),
         body: l(
-          'Les écrans de Life Rise ne contiennent plus de composants d’interface maison : champs, volets, tableaux de données, filtres, graphiques et palette de commandes viennent de Socle UI, la bibliothèque que j’ai extraite de l’application puis publiée en paquet versionné. Life Rise n’y déclare que sa marque et ses branchements (l’assistant Bob, la confirmation avant perte de saisie). L’accessibilité, les thèmes clair et sombre et les états de chargement sont hérités, testés une fois pour toutes, et partagés avec Game Time.',
-          'Life Rise’s screens no longer hold home-grown UI components: fields, panels, data tables, filters, charts and the command palette come from Socle UI, the library I extracted from the application and then published as a versioned package. Life Rise only declares its brand and its hooks (the Bob assistant, the confirmation before losing input). Accessibility, light and dark themes and loading states are inherited, tested once and for all, and shared with Game Time.',
+          'Les écrans de Life Rise ne contiennent plus de composants d’interface maison : champs, volets, tableaux de données, filtres, graphiques et palette de commandes viennent de Socle UI, la bibliothèque que j’ai extraite de l’application puis publiée sur npm. Life Rise n’y déclare que sa marque et ses branchements (l’assistant Bob, la confirmation avant perte de saisie). L’accessibilité, les thèmes clair et sombre et les états de chargement sont hérités, testés une fois pour toutes, et partagés avec Game Time.',
+          'Life Rise’s screens no longer hold home-grown UI components: fields, panels, data tables, filters, charts and the command palette come from Socle UI, the library I extracted from the application and then published on npm. Life Rise only declares its brand and its hooks (the Bob assistant, the confirmation before losing input). Accessibility, light and dark themes and loading states are inherited, tested once and for all, and shared with Game Time.',
         ),
       },
       {
@@ -566,8 +566,8 @@ export const projects: Project[] = [
       'The accessible design system my applications run on',
     ),
     summary: l(
-      'Une bibliothèque Angular de 66 composants conformes au RGAA, thèmes clair et sombre, publiée en paquet versionné et partagée par Life Rise et Game Time.',
-      'An Angular library of 66 RGAA-compliant components, light and dark themes, published as a versioned package and shared by Life Rise and Game Time.',
+      'Une bibliothèque Angular de 66 composants conformes au RGAA, thèmes clair et sombre, publiée sur npm et partagée par Life Rise et Game Time.',
+      'An Angular library of 66 RGAA-compliant components, light and dark themes, published on npm and shared by Life Rise and Game Time.',
     ),
     year: '2026',
     startYear: 2026,
@@ -584,6 +584,7 @@ export const projects: Project[] = [
       'Storybook',
       'Vitest',
       'ng-packagr',
+      'npm',
     ],
     facts: [
       {
@@ -600,10 +601,11 @@ export const projects: Project[] = [
         label: l('Applications', 'Applications'),
         value: l('Life Rise, Game Time', 'Life Rise, Game Time'),
       },
+      { label: l('Distribution', 'Distribution'), value: l('npm', 'npm') },
     ],
     context: l(
-      'Life Rise et Game Time avaient chacune leurs boutons, leurs champs, leurs modales et leurs graphiques, écrits deux fois, testés deux fois et corrigés deux fois. Chaque amélioration d’accessibilité faite d’un côté manquait de l’autre. Socle UI sort ces briques des applications pour en faire un produit à part entière : une bibliothèque versionnée, documentée, testée, que chaque application installe puis habille à ses couleurs. C’est le passage du développeur qui construit des écrans à celui qui outille ceux qui les construisent.',
-      'Life Rise and Game Time each had their own buttons, fields, modals and charts, written twice, tested twice and fixed twice. Every accessibility improvement made on one side was missing on the other. Socle UI pulls those building blocks out of the applications and turns them into a product in its own right: a versioned, documented, tested library that each application installs and then dresses in its own colours. It is the step from building screens to equipping the people who build them.',
+      'Life Rise et Game Time avaient chacune leurs boutons, leurs champs, leurs modales et leurs graphiques, écrits deux fois, testés deux fois et corrigés deux fois. Chaque amélioration d’accessibilité faite d’un côté manquait de l’autre. Socle UI sort ces briques des applications pour en faire un produit à part entière : une bibliothèque publiée sur npm, versionnée, documentée et testée, que chaque application installe d’une commande puis habille à ses couleurs. C’est le passage du développeur qui construit des écrans à celui qui outille ceux qui les construisent.',
+      'Life Rise and Game Time each had their own buttons, fields, modals and charts, written twice, tested twice and fixed twice. Every accessibility improvement made on one side was missing on the other. Socle UI pulls those building blocks out of the applications and turns them into a product in its own right: a versioned, documented, tested library published on npm, which each application installs with one command and then dresses in its own colours. It is the step from building screens to equipping the people who build them.',
     ),
     sections: [
       {
@@ -642,15 +644,15 @@ export const projects: Project[] = [
           'Documented, tested, versioned',
         ),
         body: l(
-          'Storybook sert à la fois de catalogue et de contrat : chaque composant montre ses états sous les mêmes noms (avec aide, avec erreur, désactivé, vide, chargement), dans les deux thèmes, avec ses options documentées depuis le code. La CI rejoue format, lint, 521 tests, build du paquet et build de Storybook sur chaque pull request, puis publie la documentation à chaque fusion. Les évolutions suivent le versionnement sémantique, avec un journal des changements et un guide de migration quand une API change de nom.',
-          'Storybook is both the catalogue and the contract: every component shows its states under the same names (with hint, with error, disabled, empty, loading), in both themes, with its options documented from the code. CI replays formatting, linting, 521 tests, the package build and the Storybook build on every pull request, then publishes the documentation on every merge. Changes follow semantic versioning, with a changelog and a migration guide whenever an API is renamed.',
+          'Storybook sert à la fois de catalogue et de contrat : chaque composant montre ses états sous les mêmes noms (avec aide, avec erreur, désactivé, vide, chargement), dans les deux thèmes, avec ses options documentées depuis le code. La CI rejoue format, lint, 521 tests, build du paquet et build de Storybook sur chaque pull request, puis publie la documentation à chaque fusion. Chaque version part sur npm sous le nom @brice150/socle-ui, et les applications la reçoivent par une simple mise à jour de dépendance. Les évolutions suivent le versionnement sémantique, avec un journal des changements et un guide de migration quand une API change de nom.',
+          'Storybook is both the catalogue and the contract: every component shows its states under the same names (with hint, with error, disabled, empty, loading), in both themes, with its options documented from the code. CI replays formatting, linting, 521 tests, the package build and the Storybook build on every pull request, then publishes the documentation on every merge. Every release goes out on npm as @brice150/socle-ui, and the applications receive it through a plain dependency update. Changes follow semantic versioning, with a changelog and a migration guide whenever an API is renamed.',
         ),
       },
       {
         title: l('Ce que le projet a apporté', 'What the project brought'),
         body: l(
-          'Concevoir pour d’autres développeurs change la façon de coder : une entrée mal nommée ou un comportement implicite ne se corrige plus dans un seul écran, il se paie dans chaque application qui l’utilise. C’est le même travail que celui d’un référent frontend en mission (poser des conventions, factoriser, rendre les bons choix faciles et les mauvais difficiles), mené ici jusqu’au paquet publié.',
-          'Designing for other developers changes the way you code: a badly named input or an implicit behaviour is no longer fixed in a single screen, it is paid for in every application that uses it. It is the same work as a frontend referent on assignment (setting conventions, factoring out, making the right choices easy and the wrong ones hard), taken here all the way to a published package.',
+          'Concevoir pour d’autres développeurs change la façon de coder : une entrée mal nommée ou un comportement implicite ne se corrige plus dans un seul écran, il se paie dans chaque application qui l’utilise. C’est le même travail que celui d’un référent frontend en mission (poser des conventions, factoriser, rendre les bons choix faciles et les mauvais difficiles), mené ici jusqu’au paquet publié sur npm.',
+          'Designing for other developers changes the way you code: a badly named input or an implicit behaviour is no longer fixed in a single screen, it is paid for in every application that uses it. It is the same work as a frontend referent on assignment (setting conventions, factoring out, making the right choices easy and the wrong ones hard), taken here all the way to a package published on npm.',
         ),
       },
     ],
@@ -664,7 +666,7 @@ export const projects: Project[] = [
         'Contraste de 4,5:1 garanti sur la couleur d’accent, quelle que soit la marque',
         'Un point d’entrée par composant : une page ne charge que ce qu’elle utilise',
         'Storybook avec audit axe-core sur chaque story et bascule de thème',
-        'Paquet versionné @brice150/socle-ui, journal des changements et guides de migration',
+        'Publié sur npm (@brice150/socle-ui), avec journal des changements et guides de migration',
         'Format, lint, tests et builds rejoués par la CI sur chaque pull request, Storybook publié à chaque fusion',
       ],
       [
@@ -676,7 +678,7 @@ export const projects: Project[] = [
         'A 4.5:1 contrast guaranteed on the accent colour, whatever the brand',
         'One entry point per component: a page only loads what it uses',
         'Storybook with an axe-core audit on every story and a theme switch',
-        'Versioned @brice150/socle-ui package, changelog and migration guides',
+        'Published on npm (@brice150/socle-ui), with a changelog and migration guides',
         'Formatting, linting, tests and builds replayed by CI on every pull request, Storybook published on every merge',
       ],
     ),
@@ -684,6 +686,7 @@ export const projects: Project[] = [
       live: 'https://brice150.github.io/Socle-UI/',
       liveLabel: l('Voir le Storybook', 'Open the Storybook'),
       github: 'https://github.com/Brice150/Socle-UI',
+      npm: 'https://www.npmjs.com/package/@brice150/socle-ui',
     },
   },
 ];

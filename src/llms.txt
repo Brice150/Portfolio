@@ -68,10 +68,11 @@ déploiement et maintenance.
 - [Socle UI](https://portfolio-brice.web.app/projets/socle-ui) (2026, en ligne) :
   design system Angular de 66 composants et 9 directives accessibles (RGAA), thèmes
   clair et sombre (light-dark()), jetons en trois couches, un point d'entrée par
-  composant, 521 tests, documenté sous Storybook et publié en paquet versionné
-  `@brice150/socle-ui`. Partagé par Life Rise et Game Time.
+  composant, 521 tests, documenté sous Storybook et publié sur npm
+  (`@brice150/socle-ui`). Partagé par Life Rise et Game Time.
   Storybook : https://brice150.github.io/Socle-UI/
   Code : https://github.com/Brice150/Socle-UI
+  npm : https://www.npmjs.com/package/@brice150/socle-ui
 - [Life Rise](https://portfolio-brice.web.app/projets/life-rise) (2025-2026, en ligne) :
   19 espaces de gestion du quotidien reliés par un assistant conversationnel et
   partageables entre les profils d'un même foyer. Interface bâtie sur Socle UI.

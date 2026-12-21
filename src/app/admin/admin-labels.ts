@@ -35,6 +35,9 @@ export const clickLabel = (key: string): string => {
   if (key.startsWith('demo_')) {
     return `Site en ligne · ${projectName(key.slice('demo_'.length))}`;
   }
+  if (key.startsWith('npm_')) {
+    return `Paquet npm · ${projectName(key.slice('npm_'.length))}`;
+  }
   if (key.startsWith('code_')) {
     return `Code source · ${projectName(key.slice('code_'.length))}`;
   }
