@@ -71,4 +71,17 @@ describe('ProjectDetailComponent', () => {
 
     expect(slugs.slice(0, 3)).toEqual(['portfolio', 'socle-ui', 'life-rise']);
   });
+
+  it('propose le paquet npm d’une bibliothèque', async () => {
+    const fixture = await mount(ProjectDetailComponent, {
+      inputs: { slug: 'socle-ui' },
+    });
+    const link = (fixture.nativeElement as HTMLElement).querySelector(
+      'a[data-track="npm_socle-ui"]',
+    );
+
+    expect(link?.getAttribute('href')).toBe(
+      'https://www.npmjs.com/package/@brice150/socle-ui',
+    );
+  });
 });

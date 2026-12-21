@@ -7,6 +7,8 @@ export interface ProjectLink {
   /** Libellé du lien en ligne quand « Voir le site » ne convient pas. */
   liveLabel?: Localized;
   github?: string;
+  /** Page du paquet sur le registre npm, pour une bibliothèque. */
+  npm?: string;
   sourceRestricted?: Localized;
 }
 

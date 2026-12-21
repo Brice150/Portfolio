@@ -64,6 +64,18 @@
               <app-icon name="shield" size="1.05em" />
             </button>
           }
+          @if (current.links.npm) {
+            <a
+              [href]="current.links.npm"
+              [attr.data-track]="'npm_' + current.slug"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-ghost"
+            >
+              <span>{{ t().common.npmPackage }}</span>
+              <app-icon name="arrow-up-right" size="1.05em" />
+            </a>
+          }
         </div>
 
         @if (current.links.sourceRestricted; as restricted) {

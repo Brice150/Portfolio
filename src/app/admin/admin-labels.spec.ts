@@ -19,6 +19,7 @@ describe('libellés admin', () => {
     expect(clickLabel('cv')).toBe('Téléchargement du CV');
     expect(clickLabel('demo_gametime')).toBe('Site en ligne · Game Time');
     expect(clickLabel('code_life-rise')).toBe('Code source · Life Rise');
+    expect(clickLabel('npm_socle-ui')).toBe('Paquet npm · Socle UI');
     expect(clickLabel('inconnu')).toBe('inconnu');
   });
 
