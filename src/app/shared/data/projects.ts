@@ -10,8 +10,8 @@ export const projects: Project[] = [
       'All of daily life brought together in a single application',
     ),
     summary: l(
-      '19 espaces de gestion — repas, sport, finances, tâches, inventaire, voyages — reliés par un assistant conversationnel et partageables entre profils.',
-      '19 management spaces — meals, fitness, finances, tasks, inventory, travel — tied together by a conversational assistant and shareable between profiles.',
+      '22 espaces de gestion — repas, sport, finances, tâches, inventaire, voyages — reliés par un assistant conversationnel et partageables entre profils.',
+      '22 management spaces — meals, fitness, finances, tasks, inventory, travel — tied together by a conversational assistant and shareable between profiles.',
     ),
     year: '2025 - 2026',
     startYear: 2025,
@@ -36,7 +36,7 @@ export const projects: Project[] = [
         label: l('Durée (temps libre)', 'Duration (spare time)'),
         value: l('1 an', '1 year'),
       },
-      { label: l('Espaces', 'Spaces'), value: l('19', '19') },
+      { label: l('Espaces', 'Spaces'), value: l('22', '22') },
       {
         label: l('Profils', 'Profiles'),
         value: l('6 par compte', '6 per account'),
@@ -61,8 +61,8 @@ export const projects: Project[] = [
     sections: [
       {
         title: l(
-          'Une base commune, 19 espaces',
-          'One shared foundation, 19 spaces',
+          'Une base commune, 22 espaces',
+          'One shared foundation, 22 spaces',
         ),
         body: l(
           'Chaque domaine (nourriture, fitness, finance, organisation, inventaire, voyages, prévisions) est une feature Angular chargée en lazy loading, avec son propre modèle et ses propres services. Le noyau applicatif porte l’authentification, l’accès Firebase, le thème et les composants partagés. Ce découpage permet d’ajouter un espace sans toucher aux autres, et de garder un bundle initial léger malgré l’étendue fonctionnelle.',
@@ -119,30 +119,36 @@ export const projects: Project[] = [
     ],
     features: ll(
       [
-        '19 espaces de gestion, du tableau de bord aux prévisions',
+        '22 espaces de gestion, du tableau de bord aux prévisions',
         'Assistant conversationnel capable de créer, modifier et supprimer après confirmation',
         'Complétion automatique des formulaires à partir du contexte',
         'Jusqu’à 6 profils par compte, avec partage d’éléments entre profils',
         'Finances strictement personnelles à chaque profil',
         'Messagerie temps réel avec réactions',
+        'Dessin de schémas directement dans les notes',
+        'Palette de commandes avec recherche dans tous les contenus, filtres à choix multiples',
         'Cache local IndexedDB : consultation et navigation possibles hors ligne',
         'Interface entièrement bâtie sur Socle UI, mon design system accessible clair et sombre',
         'Pages publiques prérendues au build, pour un premier affichage immédiat',
         'Données hébergées en Europe et conformité RGPD',
-        'Tests, lint et build rejoués par la CI à chaque push, puis déploiement automatique sur Firebase',
+        'Règles Firestore testées sur émulateur et App Check exigé sur les fonctions',
+        'Format, lint et build rejoués par la CI sur chaque pull request, puis déploiement automatique sur Firebase',
       ],
       [
-        '19 management spaces, from the dashboard to forecasts',
+        '22 management spaces, from the dashboard to forecasts',
         'A conversational assistant able to create, edit and delete after confirmation',
         'Automatic form completion from context',
         'Up to 6 profiles per account, with item sharing between profiles',
         'Finances kept strictly private to each profile',
         'Real-time messaging with reactions',
+        'Diagrams drawn straight into notes',
+        'Command palette searching all content, multi-choice filters',
         'Local IndexedDB cache: browsing and navigation possible offline',
         'Interface built entirely on Socle UI, my accessible light and dark design system',
         'Public pages prerendered at build time, for an instant first paint',
         'Data hosted in Europe and GDPR compliance',
-        'Tests, linting and build replayed by CI on every push, then an automatic deployment to Firebase',
+        'Firestore rules tested on the emulator and App Check required on functions',
+        'Formatting, linting and build replayed by CI on every pull request, then an automatic deployment to Firebase',
       ],
     ),
     links: {
@@ -157,12 +163,12 @@ export const projects: Project[] = [
     slug: 'gametime',
     name: l('Game Time', 'Game Time'),
     tagline: l(
-      'Six jeux de déduction, à plusieurs et en temps réel',
-      'Six deduction games, played together in real time',
+      'Onze jeux à deviner, dessiner ou bluffer, en temps réel',
+      'Eleven games to guess, draw or bluff, in real time',
     ),
     summary: l(
-      'Six jeux bâtis sur un moteur commun, joués dans un salon à code : chronomètre partagé, classement en direct et résultats arbitrés côté serveur.',
-      'Six games built on one shared engine, played in a code-protected room: shared timer, live leaderboard and results arbitrated server-side.',
+      'Onze jeux multijoueur en quatre familles, joués dans un salon à code : devinettes, imposteur, dessin et mots, avec des réponses arbitrées côté serveur.',
+      'Eleven multiplayer games in four families, played in a code-protected room: guessing, impostor, drawing and word games, with answers arbitrated server-side.',
     ),
     year: '2023 - 2026',
     startYear: 2023,
@@ -184,7 +190,7 @@ export const projects: Project[] = [
         label: l('Durée (temps libre)', 'Duration (spare time)'),
         value: l('1 an', '1 year'),
       },
-      { label: l('Jeux', 'Games'), value: l('6', '6') },
+      { label: l('Jeux', 'Games'), value: l('11', '11') },
       {
         label: l('Détection', 'Detection'),
         value: l('Zoneless + OnPush', 'Zoneless + OnPush'),
@@ -199,15 +205,18 @@ export const projects: Project[] = [
       },
     ],
     context: l(
-      'Game Time est né en 2023 comme un Motus en ligne à deux joueurs. La refonte de 2025-2026 en a fait autre chose : un catalogue de six jeux sur un moteur unique, une partie dont l’issue ne dépend plus de ce que le navigateur déclare, et une application installable qui se met à jour sans interrompre une manche.',
-      'Game Time started in 2023 as an online word game for two players. The 2025-2026 rewrite turned it into something else: a catalogue of six games on a single engine, a session whose outcome no longer depends on the browser, and an installable application that updates without interrupting a round.',
+      'Game Time est né en 2023 comme un Motus en ligne à deux joueurs. La refonte de 2025-2026 en a fait un jeu de soirée : onze jeux dans quatre familles, des parties dont l’issue ne dépend plus de ce que le navigateur déclare, et une application installable qui se met à jour sans interrompre une manche.',
+      'Game Time started in 2023 as an online word game for two players. The 2025-2026 rewrite turned it into a party game: eleven games in four families, sessions whose outcome no longer depends on the browser, and an installable application that updates without interrupting a round.',
     ),
     sections: [
       {
-        title: l('Un catalogue, pas six jeux', 'A catalogue, not six games'),
+        title: l(
+          'Quatre familles, des briques communes',
+          'Four families, shared building blocks',
+        ),
         body: l(
-          'Motus, Anagrammes, Drapeaux, Capitales, Marques et Éléments ne sont pas six écrans : ce sont six entrées d’un catalogue déclaratif. Un jeu s’y résume à un libellé, une catégorie, ses filtres et une fonction de tirage ; salon, manches, six essais, indices, chronomètre et classement sont communs. Ajouter un jeu tient en quelques dizaines de lignes, et le joueur n’apprend la règle qu’une fois.',
-          'Word guessing, Anagrams, Flags, Capitals, Brands and Elements are not six screens: they are six entries in a declarative catalogue. A game boils down to a label, a category, its filters and a draw function; room, rounds, six attempts, hints, timer and leaderboard are shared. Adding a game takes a few dozen lines, and players learn the rule only once.',
+          'Devinettes (Motus, Anagrammes, Drapeaux, Capitales), Imposteur (L’Imposteur, La question piégée), Dessin (Pictionary, Concours de dessin) et Mots (Le Bluff, Phrase à trous, Petit bac). Une famille partage son écran et ses règles, chaque jeu n’en est qu’une variante : salon, présence, points, médailles et classement sont communs. Des pouvoirs en option, redistribués à chaque manche, relancent quatre de ces jeux.',
+          'Guessing (word guessing, anagrams, flags, capitals), Impostor (two social deduction games), Drawing (Pictionary, drawing contest) and Words (bluffing, fill-in-the-blank, categories). A family shares its screen and rules, each game is only a variant: room, presence, points, medals and leaderboard are common. Optional powers, redealt every round, liven up four of these games.',
         ),
       },
       {
@@ -216,15 +225,15 @@ export const projects: Project[] = [
           'No longer trusting the client',
         ),
         body: l(
-          'Au départ, le navigateur annonçait lui-même s’il avait gagné : il suffisait d’appeler la fonction avec « gagné » pour remplir son compteur sans jouer. Il envoie désormais le mot saisi, pas un verdict. Une Cloud Function le compare à la réponse dans une transaction, vérifie que la manche soumise est bien la suivante, et écrit seule les médailles. Les règles Firestore ferment au joueur ses statistiques, ses amis et son rôle.',
-          'At first the browser announced its own win: calling the function with “won” was enough to fill your counter without playing. It now sends the word typed, not a verdict. A Cloud Function compares it to the answer inside a transaction, checks that the submitted round really is the next one, and is alone in writing medals. Firestore rules close off a player’s own statistics, friends and role.',
+          'Au départ, le navigateur annonçait lui-même s’il avait gagné : il suffisait d’appeler la fonction avec « gagné » pour remplir son compteur sans jouer. Il envoie désormais le mot saisi, pas un verdict. Une Cloud Function le compare à la réponse dans une transaction, et écrit seule les médailles. Aux jeux à plusieurs, chaque joueur ne lit que sa propre carte. Les règles Firestore, testées sur émulateur, ferment au joueur ses statistiques, ses amis et son rôle, et App Check réserve les fonctions à l’application.',
+          'At first the browser announced its own win: calling the function with “won” was enough to fill your counter without playing. It now sends the word typed, not a verdict. A Cloud Function compares it to the answer inside a transaction, and is alone in writing medals. In group games, each player only reads their own card. Firestore rules, tested on the emulator, close off a player’s own statistics, friends and role, and App Check reserves the functions for the application.',
         ),
       },
       {
         title: l('Le difficile, c’est le temps', 'The hard part is time'),
         body: l(
-          'Tout le monde joue la même manche au même moment : chronomètre partagé, classement qui bouge à chaque lettre trouvée, enchaînement automatique des manches. Un retardataire entre en cours de partie ; s’il arrive une fois la partie finie, il est classé dernier et marqué spectateur plutôt que de rejouer seul. À la fin, un vote désigne le jeu suivant, avec un bulletin « peu importe » pour les indécis.',
-          'Everyone plays the same round at the same moment: a shared timer, a leaderboard that moves with every letter found, rounds chaining automatically. A latecomer joins mid-game; arriving once it is over, they are ranked last and flagged as a spectator rather than replaying alone. At the end, a vote picks the next game, with a “no preference” ballot for the undecided.',
+          'Tout le monde joue la même manche au même moment. Aux jeux à plusieurs, on réfléchit et on vote sans limite, mais l’hôte peut clore une phase qui s’éternise, et chacun le peut s’il est hors ligne : une partie ne reste jamais bloquée. Un retardataire entre en spectateur. À la fin, les trois premiers montent sur le podium et un vote désigne le jeu suivant.',
+          'Everyone plays the same round at the same moment. In group games there is no limit for thinking and voting, but the host can close a phase that drags on, and anyone can if the host is offline: a game never stays stuck. A latecomer joins as a spectator. At the end, the top three step onto the podium and a vote picks the next game.',
         ),
       },
       {
@@ -257,28 +266,30 @@ export const projects: Project[] = [
     ],
     features: ll(
       [
-        'Six jeux sur un moteur commun, répartis en trois univers',
+        'Onze jeux multijoueur répartis en quatre familles',
         'Salon privé à code, rejoignable par lien ou QR code',
-        'Chronomètre partagé et classement mis à jour en direct',
-        'Manches arbitrées par une Cloud Function, pas par le navigateur',
-        'Vote de fin de partie pour désigner le jeu suivant',
+        'Règles affichées à la première partie et pouvoirs en option',
+        'Réponses et cartes secrètes gardées côté serveur',
+        'Dessin en direct au Pictionary et vote anonyme au concours',
+        'Podium de fin de partie et vote pour le jeu suivant',
         'Médailles par jeu, succès et classement entre amis ou général',
-        'Connexion Google, GitHub ou invité, liable ensuite sans perte',
+        'Connexion par email, Google ou en invité, liable ensuite sans perte',
         'Application installable et invitations poussées en temps réel',
         'Interface sur Socle UI, habillée aux couleurs du jeu par quelques jetons',
-        'Tests, lint et build rejoués par la CI à chaque push, puis déploiement automatique sur Firebase',
+        'Format, lint, tests ciblés et build rejoués par la CI, puis déploiement automatique sur Firebase',
       ],
       [
-        'Six games on a shared engine, spread across three worlds',
+        'Eleven multiplayer games spread across four families',
         'Private room with a code, joinable by link or QR code',
-        'Shared timer and a leaderboard updated live',
-        'Rounds arbitrated by a Cloud Function, not by the browser',
-        'End-of-game vote to pick the next game',
+        'Rules shown on first play and optional powers',
+        'Answers and secret cards kept server-side',
+        'Live drawing in Pictionary and anonymous voting in the contest',
+        'End-of-game podium and a vote for the next game',
         'Medals per game, achievements and a friends or global leaderboard',
-        'Google, GitHub or guest sign-in, linkable later without loss',
+        'Email, Google or guest sign-in, linkable later without loss',
         'Installable application and invitations pushed in real time',
         'Interface on Socle UI, dressed in the game’s colours with a few tokens',
-        'Tests, linting and build replayed by CI on every push, then an automatic deployment to Firebase',
+        'Formatting, linting, targeted tests and build replayed by CI, then an automatic deployment to Firebase',
       ],
     ),
     links: {
@@ -591,7 +602,7 @@ export const projects: Project[] = [
         label: l('Composants', 'Components'),
         value: l('66 + 9 directives', '66 + 9 directives'),
       },
-      { label: l('Tests', 'Tests'), value: l('521', '521') },
+      { label: l('Tests', 'Tests'), value: l('598', '598') },
       { label: l('Référentiel', 'Standard'), value: l('RGAA', 'RGAA') },
       {
         label: l('Thèmes', 'Themes'),
@@ -644,8 +655,8 @@ export const projects: Project[] = [
           'Documented, tested, versioned',
         ),
         body: l(
-          'Storybook sert à la fois de catalogue et de contrat : chaque composant montre ses états sous les mêmes noms (avec aide, avec erreur, désactivé, vide, chargement), dans les deux thèmes, avec ses options documentées depuis le code. La CI rejoue format, lint, 521 tests, build du paquet et build de Storybook sur chaque pull request, puis publie la documentation à chaque fusion. Chaque version part sur npm sous le nom @brice150/socle-ui, et les applications la reçoivent par une simple mise à jour de dépendance. Les évolutions suivent le versionnement sémantique, avec un journal des changements et un guide de migration quand une API change de nom.',
-          'Storybook is both the catalogue and the contract: every component shows its states under the same names (with hint, with error, disabled, empty, loading), in both themes, with its options documented from the code. CI replays formatting, linting, 521 tests, the package build and the Storybook build on every pull request, then publishes the documentation on every merge. Every release goes out on npm as @brice150/socle-ui, and the applications receive it through a plain dependency update. Changes follow semantic versioning, with a changelog and a migration guide whenever an API is renamed.',
+          'Storybook sert à la fois de catalogue et de contrat : chaque composant montre ses états sous les mêmes noms (avec aide, avec erreur, désactivé, vide, chargement), dans les deux thèmes, avec ses options documentées depuis le code. La CI rejoue format, lint, 598 tests, build du paquet et build de Storybook sur chaque pull request, puis publie la documentation à chaque fusion. Chaque version part sur npm sous le nom @brice150/socle-ui, et les applications la reçoivent par une simple mise à jour de dépendance. Les évolutions suivent le versionnement sémantique, avec un journal des changements et un guide de migration quand une API change de nom.',
+          'Storybook is both the catalogue and the contract: every component shows its states under the same names (with hint, with error, disabled, empty, loading), in both themes, with its options documented from the code. CI replays formatting, linting, 598 tests, the package build and the Storybook build on every pull request, then publishes the documentation on every merge. Every release goes out on npm as @brice150/socle-ui, and the applications receive it through a plain dependency update. Changes follow semantic versioning, with a changelog and a migration guide whenever an API is renamed.',
         ),
       },
       {
@@ -660,6 +671,7 @@ export const projects: Project[] = [
       [
         '66 composants et 9 directives : saisie, navigation, retours, volets, tableaux, graphiques, carte du monde',
         'Champs de formulaire sur un socle commun, branchés aux formulaires réactifs',
+        'Limites de saisie (longueur, bornes, e-mail, adresse web) qui valent comme validateurs',
         'Accessibilité RGAA : motifs ARIA, focus maîtrisé, annonces aux lecteurs d’écran',
         'Thèmes clair et sombre déclarés une seule fois avec light-dark()',
         'Jetons de marque, sémantiques et de composant pour habiller chaque application',
@@ -672,6 +684,7 @@ export const projects: Project[] = [
       [
         '66 components and 9 directives: inputs, navigation, feedback, panels, tables, charts, world map',
         'Form fields on a shared foundation, wired to reactive forms',
+        'Input limits (length, range, email, web address) that act as validators',
         'RGAA accessibility: ARIA patterns, managed focus, screen-reader announcements',
         'Light and dark themes declared once with light-dark()',
         'Brand, semantic and component tokens to dress each application',
