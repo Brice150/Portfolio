@@ -68,20 +68,21 @@ déploiement et maintenance.
 - [Socle UI](https://portfolio-brice.web.app/projets/socle-ui) (2026, en ligne) :
   design system Angular de 66 composants et 9 directives accessibles (RGAA), thèmes
   clair et sombre (light-dark()), jetons en trois couches, un point d'entrée par
-  composant, 521 tests, documenté sous Storybook et publié sur npm
+  composant, 598 tests, documenté sous Storybook et publié sur npm
   (`@brice150/socle-ui`). Partagé par Life Rise et Game Time.
   Storybook : https://brice150.github.io/Socle-UI/
   Code : https://github.com/Brice150/Socle-UI
   npm : https://www.npmjs.com/package/@brice150/socle-ui
 - [Life Rise](https://portfolio-brice.web.app/projets/life-rise) (2025-2026, en ligne) :
-  19 espaces de gestion du quotidien reliés par un assistant conversationnel et
+  22 espaces de gestion du quotidien reliés par un assistant conversationnel et
   partageables entre les profils d'un même foyer. Interface bâtie sur Socle UI.
   Angular, Firebase, Firestore, IndexedDB, IA générative, Stripe.
   Site : https://life-rise.web.app/
 - [Game Time](https://portfolio-brice.web.app/projets/gametime) (2023-2026, en ligne) :
-  6 jeux de déduction sur un moteur commun, joués à plusieurs en temps réel dans un
-  salon à code, avec chronomètre partagé, classement en direct et manches arbitrées
-  côté serveur. Interface bâtie sur Socle UI. Site : https://game-time-64133.web.app/
+  11 jeux multijoueur en quatre familles (devinettes, imposteur, dessin, mots),
+  joués en temps réel dans un salon à code, avec podium de fin de partie et réponses
+  arbitrées côté serveur. Interface bâtie sur Socle UI.
+  Site : https://game-time-64133.web.app/
 - [Pick Me](https://portfolio-brice.web.app/projets/pickme) (2023-2024, archivé) :
   application de rencontre construite de zéro, profils, correspondance réciproque et
   messagerie, sur une API Java/Spring Boot et une base relationnelle.
