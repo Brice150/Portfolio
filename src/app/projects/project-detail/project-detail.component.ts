@@ -1,3 +1,4 @@
+import { ButtonComponent } from '@brice150/socle-ui/button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -23,6 +24,7 @@ import { ProjectSceneComponent } from '../project-scene/project-scene.component'
 @Component({
   selector: 'app-project-detail',
   imports: [
+    ButtonComponent,
     RouterLink,
     DeviceShowcaseComponent,
     IconComponent,

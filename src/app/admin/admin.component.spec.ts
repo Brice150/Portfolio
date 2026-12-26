@@ -319,7 +319,7 @@ describe('AdminComponent', () => {
     expect(fixture.componentInstance.state()).toBe('error');
 
     (fixture.nativeElement as HTMLElement)
-      .querySelector<HTMLButtonElement>('.status .btn')!
+      .querySelector<HTMLButtonElement>('.status .ui-btn')!
       .click();
     await settle(fixture);
 

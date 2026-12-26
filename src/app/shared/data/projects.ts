@@ -515,7 +515,7 @@ export const projects: Project[] = [
       desktop: 'projects/portfolio-desktop.webp',
       mobile: 'projects/portfolio-mobile.webp',
     },
-    stack: ['Angular', 'TypeScript', 'Angular Material'],
+    stack: ['Angular', 'TypeScript', 'Socle UI'],
     facts: [
       {
         label: l('Durée (temps libre)', 'Duration (spare time)'),

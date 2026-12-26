@@ -13,7 +13,7 @@ updates:
     open-pull-requests-limit: 3
     # A major Angular release is migrated with `ng update`, which runs the schematics rewriting
     # the code that changed. Dependabot only edits the manifest, so it opens pull requests that
-    # cannot install: Material and the CDK follow the major of the framework, and a bump of one
+    # cannot install: Socle UI and the CDK follow the major of the framework, and a bump of one
     # alone contradicts the peer dependency of the other.
     ignore:
       - dependency-name: '@angular/*'

@@ -32,7 +32,8 @@
               [attr.data-track]="'demo_' + current.slug"
               target="_blank"
               rel="noopener"
-              class="btn"
+              uiButton
+              variant="primary"
             >
               <span>{{
                 current.links.liveLabel
@@ -48,7 +49,7 @@
               [attr.data-track]="'code_' + current.slug"
               target="_blank"
               rel="noopener"
-              class="btn btn-ghost"
+              uiButton
             >
               <span>{{ t().common.sourceCode }}</span>
               <app-icon name="arrow-up-right" size="1.05em" />
@@ -56,7 +57,8 @@
           } @else if (current.links.sourceRestricted) {
             <button
               type="button"
-              class="btn btn-ghost is-locked"
+              uiButton
+              class="is-locked"
               disabled
               aria-describedby="source-restreint"
             >
@@ -70,7 +72,7 @@
               [attr.data-track]="'npm_' + current.slug"
               target="_blank"
               rel="noopener"
-              class="btn btn-ghost"
+              uiButton
             >
               <span>{{ t().common.npmPackage }}</span>
               <app-icon name="arrow-up-right" size="1.05em" />

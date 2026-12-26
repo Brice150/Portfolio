@@ -1,32 +1,8 @@
-@use '@angular/material' as mat;
+/* Le socle (@brice150/socle-ui) fournit jetons et primitives, chargés avant
+   cette feuille : ce qui suit leur donne l'identité du portfolio. */
 
 html {
   color-scheme: light dark;
-
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$cyan-palette,
-      ),
-      typography: (
-        plain-family: (
-          Inter,
-          system-ui,
-          -apple-system,
-          'Segoe UI',
-          sans-serif,
-        ),
-        brand-family: (
-          'Space Grotesk',
-          Inter,
-          system-ui,
-          sans-serif,
-        ),
-      ),
-      density: 0,
-    )
-  );
 }
 
 :root {
@@ -133,17 +109,17 @@ html[data-accent='amber'] {
 }
 
 :root {
-  --mat-sys-primary: var(--accent);
-  --mat-sys-on-primary: var(--accent-contrast);
-  --mat-sys-tertiary: var(--accent-2);
-  --mat-sys-surface: var(--surface);
-  --mat-sys-on-surface: var(--text);
-  --mat-sys-on-surface-variant: var(--text-muted);
-  --mat-sys-outline: var(--border-strong);
-  --mat-sys-outline-variant: var(--border);
-  --mat-sys-error: var(--danger);
-  --mat-sys-body-large-font: var(--font-body);
-  --mat-sys-body-medium-font: var(--font-body);
+  --font-sans: var(--font-body);
+  --surface-sunken: var(--bg);
+  --surface-muted: var(--surface-2);
+  --surface-track: var(--surface-2);
+  --text-subtle: var(--text-faint);
+  --text-on-accent: var(--accent-contrast);
+  --success-strong: var(--success);
+  --warning-strong: var(--warning);
+  --danger-strong: var(--danger);
+  --radius-control: var(--r-sm);
+  --radius-card: var(--r-md);
 }
 
 *,
@@ -409,7 +385,7 @@ ol {
     translate: 0 0;
   }
 }
-.chip {
+.chip:not(.ui-chip) {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -428,7 +404,7 @@ ol {
     translate var(--dur-fast) var(--ease);
 }
 
-.chip:hover {
+.chip:not(.ui-chip):hover {
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   background: var(--accent-soft);
   color: var(--text);
@@ -436,81 +412,118 @@ ol {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chip:hover {
+  .chip:not(.ui-chip):hover {
     translate: 0 0;
   }
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Boutons du socle (`uiButton`), en pastilles. */
+.ui-btn {
   gap: 0.6rem;
+  height: auto;
   padding: 0.8rem 1.5rem;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-strong);
   border-radius: var(--r-full);
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-family: var(--font-body);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
   font-size: var(--step-0);
   font-weight: 600;
-  cursor: pointer;
+  line-height: 1.65;
+  letter-spacing: normal;
   transition:
     background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
     translate var(--dur-fast) var(--ease),
     box-shadow var(--dur) var(--ease);
 }
 
-.btn:hover {
-  background: var(--accent-deep);
+.ui-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: none;
+  transform: none;
   translate: 0 -2px;
-  box-shadow: 0 8px 22px -14px var(--accent-ring);
 }
 
-.btn:active {
+.ui-btn:active {
+  box-shadow: none;
   translate: 0 0;
 }
 
-.btn-ghost {
-  background: transparent;
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.btn-ghost:hover {
-  background: var(--surface-2);
-  border-color: var(--accent);
-  color: var(--text);
+.ui-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
   box-shadow: none;
 }
 
-.mat-mdc-form-field {
-  width: 100%;
+.ui-btn-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
-.mat-mdc-form-field {
-  --mat-form-field-outlined-container-shape: 14px;
-  --mdc-outlined-text-field-outline-color: var(--border-strong);
-  --mdc-outlined-text-field-hover-outline-color: var(--accent);
-  --mdc-outlined-text-field-focus-outline-width: 2px;
-
-  /* En erreur, le survol doit rester rouge et non repasser au blanc. */
-  --mdc-outlined-text-field-error-outline-color: var(--danger);
-  --mdc-outlined-text-field-error-hover-outline-color: var(--danger);
-  --mdc-outlined-text-field-error-focus-outline-color: var(--danger);
-  --mdc-outlined-text-field-error-label-text-color: var(--danger);
-  --mdc-outlined-text-field-error-hover-label-text-color: var(--danger);
-  --mdc-outlined-text-field-error-focus-label-text-color: var(--danger);
-  --mdc-outlined-text-field-error-caret-color: var(--danger);
+.ui-btn-primary:hover {
+  border-color: transparent;
+  background: var(--accent-deep);
+  box-shadow: 0 8px 22px -14px var(--accent-ring);
 }
 
-/* Un message d’erreur ne doit pas coller au champ suivant. */
-.mat-mdc-form-field-subscript-wrapper {
-  padding-top: 0.35rem;
+.ui-btn.is-loading {
+  opacity: 0.7;
 }
 
-.mat-mdc-form-field-error {
-  line-height: 1.45;
+/* Champs du socle (`ui-input`, `ui-textarea`). */
+.ui-field {
+  --font-size-meta: 0.82rem;
+  --font-size-body: 1rem;
+  --ui-control-height: 3.25rem;
+  --ui-control-radius: 14px;
+  --ui-control-bg: transparent;
+  --ui-control-border: 1px solid var(--border-strong);
+  --ui-control-shadow: none;
+}
+
+.ui-control:hover {
+  border-color: var(--accent);
+}
+
+.ui-control:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.ui-control.is-invalid,
+.ui-control.is-invalid:hover {
+  border-color: var(--danger);
+}
+
+.ui-control.is-invalid:focus-within {
+  box-shadow: 0 0 0 1px var(--danger);
+}
+
+.ui-control-multiline textarea {
+  min-height: 9.5rem;
+}
+
+/* Les icônes Boxicons du socle ne sont pas chargées. */
+.ui-error i,
+.ui-hint i {
+  display: none;
+}
+
+/* Puces cliquables : les filtres et les choix de l'administration. */
+button.ui-chip {
+  height: auto;
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+button.ui-chip.is-active,
+button.ui-chip.active {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+  color: var(--accent-contrast);
 }
 
 @supports (scrollbar-color: auto) {

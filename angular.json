@@ -28,7 +28,11 @@
               "src/manifest.webmanifest",
               "src/llms.txt"
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "node_modules/@brice150/socle-ui/styles/tokens.css",
+              "node_modules/@brice150/socle-ui/styles/primitives.css",
+              "src/styles.css"
+            ],
             "scripts": []
           },
           "configurations": {

@@ -1,3 +1,4 @@
+import { ButtonComponent } from '@brice150/socle-ui/button';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { profile, profileFacts } from '../../shared/data/profile';
@@ -10,6 +11,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 @Component({
   selector: 'app-profile-intro',
   imports: [
+    ButtonComponent,
     RouterLink,
     IconComponent,
     SectionHeaderComponent,

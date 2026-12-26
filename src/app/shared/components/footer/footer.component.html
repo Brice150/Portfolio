@@ -7,7 +7,7 @@
         <p class="lead">{{ t().footer.ctaLead }}</p>
       </div>
       <div class="cta-actions">
-        <a routerLink="/contact" class="btn">
+        <a routerLink="/contact" uiButton variant="primary">
           <app-icon name="send" size="1.05em" />
           <span>{{ t().footer.write }}</span>
         </a>
@@ -16,7 +16,7 @@
           [download]="tr(profile.cvFileName)"
           data-track="cv"
           (click)="onCvDownload()"
-          class="btn btn-ghost"
+          uiButton
           [title]="t().common.downloadCvTitle"
         >
           <app-icon name="download" size="1.05em" />

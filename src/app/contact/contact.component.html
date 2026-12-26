@@ -88,7 +88,7 @@
           </span>
           <h2>{{ t().contact.sentHeading }}</h2>
           <p>{{ t().contact.sentBody }}</p>
-          <button type="button" class="btn btn-ghost" (click)="reset()">
+          <button type="button" uiButton (click)="reset()">
             <app-icon name="send" size="1.05em" />
             <span>{{ t().contact.sentAgain }}</span>
           </button>
@@ -115,62 +115,29 @@
           }
 
           <div class="row">
-            <mat-form-field appearance="outline">
-              <mat-label>{{ t().contact.nameLabel }}</mat-label>
-              <input matInput formControlName="name" autocomplete="name" />
-              @if (form.controls.name.touched && form.controls.name.invalid) {
-                <mat-error>
-                  @if (form.controls.name.hasError('required')) {
-                    {{ t().contact.nameRequired }}
-                  } @else if (form.controls.name.hasError('minlength')) {
-                    {{ t().contact.nameTooShort }}
-                  } @else {
-                    {{ t().contact.nameTooLong }}
-                  }
-                </mat-error>
-              }
-            </mat-form-field>
+            <ui-input
+              formControlName="name"
+              autocomplete="name"
+              [label]="t().contact.nameLabel + ' *'"
+              [error]="nameError()"
+            />
 
-            <mat-form-field appearance="outline">
-              <mat-label>{{ t().contact.emailFieldLabel }}</mat-label>
-              <input
-                matInput
-                type="email"
-                formControlName="email"
-                autocomplete="email"
-              />
-              @if (form.controls.email.touched && form.controls.email.invalid) {
-                <mat-error>
-                  @if (form.controls.email.hasError('required')) {
-                    {{ t().contact.emailRequired }}
-                  } @else {
-                    {{ t().contact.emailInvalid }}
-                  }
-                </mat-error>
-              }
-            </mat-form-field>
+            <ui-input
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              [label]="t().contact.emailFieldLabel + ' *'"
+              [error]="emailError()"
+            />
           </div>
 
-          <mat-form-field appearance="outline" class="message-field">
-            <mat-label>{{ t().contact.messageLabel }}</mat-label>
-            <textarea
-              matInput
-              formControlName="message"
-              rows="7"
-              [attr.maxlength]="messageMaxLength"
-            ></textarea>
-            @if (
-              form.controls.message.touched && form.controls.message.invalid
-            ) {
-              <mat-error>
-                @if (form.controls.message.hasError('required')) {
-                  {{ t().contact.messageRequired }}
-                } @else {
-                  {{ t().contact.messageTooShort }}
-                }
-              </mat-error>
-            }
-          </mat-form-field>
+          <ui-textarea
+            class="message-field"
+            formControlName="message"
+            [label]="t().contact.messageLabel + ' *'"
+            [maxLength]="messageMaxLength"
+            [error]="messageError()"
+          />
 
           <div class="honeypot" aria-hidden="true">
             <label for="website">{{ t().contact.honeypot }}</label>
@@ -184,9 +151,13 @@
           </div>
 
           <div class="submit-row">
-            <button type="submit" class="btn" [disabled]="isSending()">
+            <button
+              type="submit"
+              uiButton
+              variant="primary"
+              [loading]="isSending()"
+            >
               @if (isSending()) {
-                <span class="spinner" aria-hidden="true"></span>
                 <span>{{ t().contact.sending }}</span>
               } @else {
                 <app-icon name="send" size="1.05em" />

@@ -152,12 +152,13 @@ h2 {
 
 .row {
   display: grid;
-  gap: 0 1rem;
+  gap: 1rem;
   grid-template-columns: 1fr;
 }
 
 .message-field {
-  margin-top: 0.25rem;
+  display: block;
+  margin-top: 1rem;
 }
 
 .alert {
@@ -215,26 +216,6 @@ h2 {
   margin-top: 1.25rem;
 }
 
-.btn[disabled] {
-  opacity: 0.7;
-  cursor: progress;
-}
-
-.spinner {
-  width: 1.05em;
-  height: 1.05em;
-  border: 2px solid color-mix(in srgb, currentcolor 35%, transparent);
-  border-top-color: currentcolor;
-  border-radius: var(--r-full);
-  animation: spin 0.75s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
 .privacy {
   flex: 1;
   min-width: 15rem;
@@ -277,7 +258,7 @@ h2 {
   color: var(--text-muted);
 }
 
-.state .btn {
+.state .ui-btn {
   margin-top: 0.5rem;
 }
 

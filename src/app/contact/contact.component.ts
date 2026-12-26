@@ -1,3 +1,4 @@
+import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DOCUMENT } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
@@ -9,8 +10,8 @@ import {
   signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
+import { InputComponent } from '@brice150/socle-ui/input';
+import { TextareaComponent } from '@brice150/socle-ui/textarea';
 import { profile } from '../shared/data/profile';
 import { IconName } from '../core/interfaces/icon';
 import { fromDictionary } from '../core/i18n/localize';
@@ -39,9 +40,10 @@ interface ContactChannel {
 @Component({
   selector: 'app-contact',
   imports: [
+    ButtonComponent,
     ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
+    InputComponent,
+    TextareaComponent,
     PageHeroComponent,
     IconComponent,
     RevealDirective,
@@ -124,6 +126,41 @@ export class ContactComponent implements OnInit {
       },
     ];
   });
+
+  /* Des méthodes et non des signaux calculés : l'état d'un champ (touché,
+     erreurs) n'est pas un signal. */
+  nameError(): string | undefined {
+    const control = this.form.controls.name;
+    const contact = this.t().contact;
+
+    if (!control.touched || control.valid) return undefined;
+    if (control.hasError('required')) return contact.nameRequired;
+    if (control.hasError('minlength')) return contact.nameTooShort;
+
+    return contact.nameTooLong;
+  }
+
+  emailError(): string | undefined {
+    const control = this.form.controls.email;
+    const contact = this.t().contact;
+
+    if (!control.touched || control.valid) return undefined;
+
+    return control.hasError('required')
+      ? contact.emailRequired
+      : contact.emailInvalid;
+  }
+
+  messageError(): string | undefined {
+    const control = this.form.controls.message;
+    const contact = this.t().contact;
+
+    if (!control.touched || control.valid) return undefined;
+
+    return control.hasError('required')
+      ? contact.messageRequired
+      : contact.messageTooShort;
+  }
 
   ngOnInit(): void {
     this.seoService.setPage({
