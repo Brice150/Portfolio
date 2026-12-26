@@ -55,7 +55,7 @@ export const skillGroups: SkillGroup[] = [
         ),
       },
       {
-        name: l('Angular Material & CDK', 'Angular Material & CDK'),
+        name: l('Angular CDK', 'Angular CDK'),
         level: 88,
         note: l(
           'Adapté à la charte du projet, jamais pris tel quel. Personnalisation du thème et des composants : formulaires, dialogs, menus, tableaux. Le CDK sert de fondation à mes propres composants (overlays, focus, accessibilité).',

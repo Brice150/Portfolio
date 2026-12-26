@@ -36,7 +36,7 @@
 
 ## Compétences principales
 
-- Frontend : Angular, TypeScript, RxJS, signals, Angular Material & CDK, DSFR, RGAA,
+- Frontend : Angular, TypeScript, RxJS, signals, Angular CDK, DSFR, RGAA,
   conception de design system (Socle UI, Storybook)
 - Backend : Java, Spring Boot, API REST, Hibernate/JPA, JUnit
 - Données : PostgreSQL, Oracle, Firebase/Firestore, Talend
