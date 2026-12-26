@@ -22,10 +22,10 @@ interface Position {
 
 /** Qui construit quoi, et à partir de quand (ms). */
 const PLAN: readonly { at: number; by: Builder; target: string }[] = [
-  { at: 100, by: 'development', target: '.eyebrow' },
-  { at: 500, by: 'review', target: '.lead' },
-  { at: 1000, by: 'development', target: 'h1' },
-  { at: 1400, by: 'mergeRequest', target: '.gain' },
+  { at: 100, by: 'development', target: 'h1' },
+  { at: 400, by: 'review', target: '.lead' },
+  { at: 900, by: 'mergeRequest', target: '.gain' },
+  { at: 1100, by: 'development', target: '.eyebrow' },
   { at: 2100, by: 'mergeRequest', target: '.meta' },
 ];
 
