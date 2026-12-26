@@ -177,7 +177,7 @@ export const projects: Project[] = [
       'Treize jeux multijoueur en cinq familles, joués dans un salon à code : devinettes, imposteur, dessin, mots et jeux en vrai, avec des réponses arbitrées côté serveur.',
       'Thirteen multiplayer games in five families, played in a code-protected room: guessing, impostor, drawing, word and in-person games, with answers arbitrated server-side.',
     ),
-    year: '2023 - 2026',
+    year: '2023 - 2024',
     startYear: 2023,
     status: 'live',
     shots: {
@@ -463,7 +463,7 @@ export const projects: Project[] = [
         ),
       },
       {
-        title: l('La refonte de 2026', 'The 2026 rewrite'),
+        title: l('La refonte', 'The rewrite'),
         body: l(
           'J’ai repris le projet sur trois points. Les photos, auparavant enregistrées en base64, sont devenues des images servies par le serveur, pour alléger les réponses et accélérer l’affichage. L’interface est passée sur Socle UI, ma bibliothèque de composants. Angular a été mis à jour et Angular Material retiré.',
           'I reworked the project on three fronts. Photos, previously stored as base64, are now images served by the server, which lightens responses and speeds up rendering. The interface moved to Socle UI, my component library. Angular was upgraded and Angular Material removed.',
