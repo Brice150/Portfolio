@@ -163,12 +163,12 @@ export const projects: Project[] = [
     slug: 'gametime',
     name: l('Game Time', 'Game Time'),
     tagline: l(
-      'Onze jeux à deviner, dessiner ou bluffer, en temps réel',
-      'Eleven games to guess, draw or bluff, in real time',
+      'Treize jeux à deviner, dessiner, bluffer ou mimer, en temps réel',
+      'Thirteen games to guess, draw, bluff or mime, in real time',
     ),
     summary: l(
-      'Onze jeux multijoueur en quatre familles, joués dans un salon à code : devinettes, imposteur, dessin et mots, avec des réponses arbitrées côté serveur.',
-      'Eleven multiplayer games in four families, played in a code-protected room: guessing, impostor, drawing and word games, with answers arbitrated server-side.',
+      'Treize jeux multijoueur en cinq familles, joués dans un salon à code : devinettes, imposteur, dessin, mots et jeux en vrai, avec des réponses arbitrées côté serveur.',
+      'Thirteen multiplayer games in five families, played in a code-protected room: guessing, impostor, drawing, word and in-person games, with answers arbitrated server-side.',
     ),
     year: '2023 - 2026',
     startYear: 2023,
@@ -190,7 +190,7 @@ export const projects: Project[] = [
         label: l('Durée (temps libre)', 'Duration (spare time)'),
         value: l('1 an', '1 year'),
       },
-      { label: l('Jeux', 'Games'), value: l('11', '11') },
+      { label: l('Jeux', 'Games'), value: l('13', '13') },
       {
         label: l('Détection', 'Detection'),
         value: l('Zoneless + OnPush', 'Zoneless + OnPush'),
@@ -205,18 +205,18 @@ export const projects: Project[] = [
       },
     ],
     context: l(
-      'Game Time est né en 2023 comme un Motus en ligne à deux joueurs. La refonte de 2025-2026 en a fait un jeu de soirée : onze jeux dans quatre familles, des parties dont l’issue ne dépend plus de ce que le navigateur déclare, et une application installable qui se met à jour sans interrompre une manche.',
-      'Game Time started in 2023 as an online word game for two players. The 2025-2026 rewrite turned it into a party game: eleven games in four families, sessions whose outcome no longer depends on the browser, and an installable application that updates without interrupting a round.',
+      'Game Time est né en 2023 comme un Motus en ligne à deux joueurs. La refonte de 2025-2026 en a fait un jeu de soirée : treize jeux dans cinq familles, des parties dont l’issue ne dépend plus de ce que le navigateur déclare, et une application installable qui se met à jour sans interrompre une manche.',
+      'Game Time started in 2023 as an online word game for two players. The 2025-2026 rewrite turned it into a party game: thirteen games in five families, sessions whose outcome no longer depends on the browser, and an installable application that updates without interrupting a round.',
     ),
     sections: [
       {
         title: l(
-          'Quatre familles, des briques communes',
-          'Four families, shared building blocks',
+          'Cinq familles, des briques communes',
+          'Five families, shared building blocks',
         ),
         body: l(
-          'Devinettes (Motus, Anagrammes, Drapeaux, Capitales), Imposteur (L’Imposteur, La question piégée), Dessin (Pictionary, Concours de dessin) et Mots (Le Bluff, Phrase à trous, Petit bac). Une famille partage son écran et ses règles, chaque jeu n’en est qu’une variante : salon, présence, points, médailles et classement sont communs. Des pouvoirs en option, redistribués à chaque manche, relancent quatre de ces jeux.',
-          'Guessing (word guessing, anagrams, flags, capitals), Impostor (two social deduction games), Drawing (Pictionary, drawing contest) and Words (bluffing, fill-in-the-blank, categories). A family shares its screen and rules, each game is only a variant: room, presence, points, medals and leaderboard are common. Optional powers, redealt every round, liven up four of these games.',
+          'Devinettes (Motus, Anagrammes, Drapeaux, Capitales), Imposteur (L’Imposteur, La question piégée), Dessin (Pictionary, Concours de dessin), Mots (Le Bluff, Phrase à trous, Petit bac) et En vrai (Mimes, Bruits, à jouer dans la même pièce). Une famille partage son écran et ses règles, chaque jeu n’en est qu’une variante : salon, présence, points, médailles et classement sont communs. Des pouvoirs en option, redistribués à chaque manche, relancent quatre de ces jeux, et des bots complètent la table quand on n’est pas assez nombreux.',
+          'Guessing (word guessing, anagrams, flags, capitals), Impostor (two social deduction games), Drawing (Pictionary, drawing contest), Words (bluffing, fill-in-the-blank, categories) and In person (miming and sound effects, played in the same room). A family shares its screen and rules, each game is only a variant: room, presence, points, medals and leaderboard are common. Optional powers, redealt every round, liven up four of these games, and bots fill the table when there are not enough players.',
         ),
       },
       {
@@ -242,8 +242,8 @@ export const projects: Project[] = [
           'The details that bring people back',
         ),
         body: l(
-          'Le code de salon fait quatre caractères, dont aucun ne prête à confusion à voix haute : ni O ni I, ni 0 ni 1. On rejoint par ce code, par un lien, par un QR code ou depuis sa liste d’amis. Une invitation déclenche un toast si l’onglet est ouvert, une notification système s’il est en arrière-plan, une push s’il est fermé. Un interrupteur de confidentialité masque ses parties sans rendre injoignable.',
-          'The room code is four characters long, none of which can be confused when read aloud: no O, no I, no 0, no 1. You join with that code, a link, a QR code or from your friends list. An invitation triggers a toast if the tab is open, a system notification if it is in the background, a push if it is closed. A privacy switch hides your games without making you unreachable.',
+          'Le code de salon fait quatre caractères, dont aucun ne prête à confusion à voix haute : ni O ni I, ni 0 ni 1. On rejoint par ce code, par un lien, par un QR code ou depuis sa liste d’amis, et la salle d’attente permet d’ajouter un joueur en ami d’un toucher. Une invitation déclenche un toast si l’onglet est ouvert, une notification système s’il est en arrière-plan, une push s’il est fermé. Un interrupteur de confidentialité masque ses parties sans rendre injoignable.',
+          'The room code is four characters long, none of which can be confused when read aloud: no O, no I, no 0, no 1. You join with that code, a link, a QR code or from your friends list, and the waiting room lets you add a player as a friend in one tap. An invitation triggers a toast if the tab is open, a system notification if it is in the background, a push if it is closed. A privacy switch hides your games without making you unreachable.',
         ),
       },
       {
@@ -259,14 +259,15 @@ export const projects: Project[] = [
       {
         title: l('Zoneless, jusqu’au bout', 'Zoneless, all the way'),
         body: l(
-          'L’application tourne sans Zone.js : aucune détection de changement implicite, des signaux pour l’état, OnPush sur tous les composants. Le reste suit : routes en chargement différé, préchargement conditionné à la qualité réseau mesurée, page d’accueil prérendue au build, cache Firestore persistant en IndexedDB. La mise à jour du service worker, elle, attend la navigation suivante : jamais en pleine manche.',
-          'The application runs without Zone.js: no implicit change detection, signals for state, OnPush on every component. The rest follows: lazy-loaded routes, preloading conditional on measured network quality, a home page prerendered at build time, a persistent Firestore cache in IndexedDB. The service worker update waits for the next navigation: never mid-round.',
+          'L’application tourne sans Zone.js : aucune détection de changement implicite, des signaux pour l’état, OnPush sur tous les composants. Le reste suit : routes en chargement différé, préchargement conditionné à la qualité réseau mesurée, page d’accueil et pages de fonctionnalités prérendues au build, cache Firestore persistant en IndexedDB. La mise à jour du service worker, elle, attend la navigation suivante : jamais en pleine manche.',
+          'The application runs without Zone.js: no implicit change detection, signals for state, OnPush on every component. The rest follows: lazy-loaded routes, preloading conditional on measured network quality, a home page and feature pages prerendered at build time, a persistent Firestore cache in IndexedDB. The service worker update waits for the next navigation: never mid-round.',
         ),
       },
     ],
     features: ll(
       [
-        'Onze jeux multijoueur répartis en quatre familles',
+        'Treize jeux multijoueur répartis en cinq familles',
+        'Page d’accueil animée en motion design, avec un dessin qui se trace en direct, et une page par fonctionnalité',
         'Salon privé à code, rejoignable par lien ou QR code',
         'Règles affichées à la première partie et pouvoirs en option',
         'Réponses et cartes secrètes gardées côté serveur',
@@ -279,7 +280,8 @@ export const projects: Project[] = [
         'Format, lint, tests ciblés et build rejoués par la CI, puis déploiement automatique sur Firebase',
       ],
       [
-        'Eleven multiplayer games spread across four families',
+        'Thirteen multiplayer games spread across five families',
+        'Animated motion-design home page, with a drawing traced live, and one page per feature',
         'Private room with a code, joinable by link or QR code',
         'Rules shown on first play and optional powers',
         'Answers and secret cards kept server-side',
