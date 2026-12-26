@@ -199,7 +199,11 @@
     "scene": {
       "life": "Life Rise : demander à Bob de créer un événement, puis déplacer une tâche",
       "game": "Game Time : le dessin en direct, puis les jeux de lettres",
-      "socle": "Socle UI : la palette de commandes bascule le thème"
+      "socle": "Socle UI : la palette de commandes bascule le thème",
+      "simulator": "Simulateur : deux réponses sur le foyer, et l’estimation des aides s’affiche",
+      "portfolio": "Portfolio : des agents IA construisent la page, puis le visiteur choisit sa couleur et sa langue",
+      "rewrite": "Refonte en cours",
+      "rewriteNote": "La démonstration animée de Pick Me arrivera avec sa nouvelle version."
     },
     "breadcrumb": "Fil d’Ariane",
     "preview": "Aperçu de l’interface",

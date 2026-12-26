@@ -108,11 +108,9 @@
       />
     </section>
 
-    @if (['life-rise', 'gametime', 'socle-ui'].includes(current.slug)) {
-      <div class="section shell">
-        <app-project-scene [slug]="current.slug" />
-      </div>
-    }
+    <div class="section shell">
+      <app-project-scene [slug]="current.slug" />
+    </div>
 
     <div class="section shell body">
       <div class="content">

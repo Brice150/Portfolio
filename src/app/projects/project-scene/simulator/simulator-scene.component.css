@@ -1,0 +1,106 @@
+/* Couleurs reprises du simulateur, identiques dans les deux thèmes. */
+.app {
+  --green: #729b79;
+
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0.9rem;
+  box-sizing: border-box;
+  background: #f3f2e9;
+  color: #1d1d1b;
+  text-align: center;
+}
+
+.form,
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.label {
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+.stepper,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.square,
+.select,
+.choice,
+.button {
+  border: 2px solid var(--green);
+  border-radius: 10px;
+}
+
+.square {
+  width: 1.7rem;
+  line-height: 1.5rem;
+}
+
+.select {
+  padding: 0.3rem 0.6rem;
+  color: #4f7a57;
+}
+
+.choice {
+  padding: 0.3rem 0.7rem;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+
+.is-selected,
+.button {
+  background: var(--green);
+  color: #fff;
+}
+
+.amount {
+  color: #4f7a57;
+  font-size: 2rem;
+  font-weight: 700;
+  animation: arrive 0.4s var(--ease-out);
+}
+
+.button {
+  padding: 0.35rem 0.8rem;
+  font-weight: 700;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@media (width < 480px) {
+  .app {
+    gap: 0.35rem;
+    padding: 0.45rem;
+    font-size: 0.7rem;
+  }
+
+  .form,
+  .result {
+    padding: 0.4rem;
+  }
+
+  .amount {
+    font-size: 1.5rem;
+  }
+}

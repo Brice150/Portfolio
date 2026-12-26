@@ -1,0 +1,53 @@
+<app-scene-window url="brice150.github.io/Simulator">
+  <div class="app" aria-hidden="true">
+    <div class="form">
+      <strong>Estimez votre prime</strong>
+
+      <span class="label">Personnes dans le logement</span>
+      <span class="stepper">
+        <span class="square">−</span>
+        <b>{{ habitants() }}</b>
+        <span class="square" data-plus>+</span>
+      </span>
+
+      <span class="label">Revenu fiscal du foyer</span>
+      <span class="select" data-revenue>{{ revenueLabel() }} ▾</span>
+
+      <span class="label">Votre projet</span>
+      <span class="choices">
+        <span class="choice" [class.is-selected]="mode() === 'global'"
+          >Rénovation globale</span
+        >
+        <span
+          class="choice"
+          data-single
+          [class.is-selected]="mode() === 'single'"
+          >Par geste</span
+        >
+      </span>
+
+      @if (mode() === 'single') {
+        <span class="select" data-work>{{ workLabel() }} ▾</span>
+      }
+    </div>
+
+    <div class="result">
+      <strong>Estimation</strong>
+      @for (value of [estimate()]; track value) {
+        <span class="amount">{{ value || '…' }}</span>
+      }
+      @if (estimate()) {
+        <span class="note">
+          {{
+            mode() === 'global'
+              ? 'du montant HT des travaux'
+              : 'MaPrimeRénov’ et primes CEE'
+          }}
+        </span>
+        <span class="button">
+          {{ mode() === 'global' ? 'Contactez-nous' : 'Je fais ma demande' }}
+        </span>
+      }
+    </div>
+  </div>
+</app-scene-window>
