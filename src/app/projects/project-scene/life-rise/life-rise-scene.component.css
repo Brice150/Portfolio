@@ -1,0 +1,236 @@
+/* Couleurs et fenêtre reprises de Life Rise. */
+:host {
+  --lr-primary: #0088ff;
+  --lr-surface: light-dark(#ffffff, #16191d);
+  --lr-sunken: light-dark(#f5f6f8, #0e1013);
+  --lr-border: light-dark(#e7e8ec, #262a31);
+  --lr-text: light-dark(#16181d, #e9ecf1);
+  --lr-subtle: light-dark(#6b717c, #8c939e);
+  --lr-success: light-dark(#16a34a, #4ade80);
+
+  display: block;
+  color: var(--lr-text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.window {
+  overflow: hidden;
+  border: 1px solid var(--lr-border);
+  border-radius: 18px;
+  background: var(--lr-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--lr-border);
+  background: var(--lr-sunken);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.dots i:last-child {
+  background: #28c840;
+}
+
+.url {
+  flex: 1;
+  border-radius: 999px;
+  background: var(--lr-surface);
+  color: var(--lr-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+
+.screen {
+  position: relative;
+  height: 19rem;
+  padding: 0.9rem;
+  overflow: hidden;
+  background: var(--lr-sunken);
+}
+
+.menu {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.menu span {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--lr-surface);
+}
+
+.menu .is-active {
+  background: var(--lr-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.column,
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--lr-border);
+  border-radius: 12px;
+  background: var(--lr-surface);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.head span {
+  color: var(--lr-subtle);
+}
+
+.task {
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--lr-border);
+  border-left: 3px solid var(--lr-primary);
+  border-radius: 8px;
+  background: var(--lr-surface);
+  overflow-wrap: anywhere;
+}
+
+.is-dragged {
+  position: relative;
+  z-index: 2;
+  rotate: 1.5deg;
+  box-shadow: var(--shadow-lg);
+  transition: translate 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.drop {
+  height: 0;
+}
+
+.progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--lr-border);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lr-primary);
+  transition: width 0.5s var(--ease-out);
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.time {
+  color: var(--lr-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  flex: 1;
+}
+
+.is-done .name {
+  color: var(--lr-subtle);
+  text-decoration: line-through;
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1px solid var(--lr-border);
+  border-radius: 6px;
+  color: #fff;
+}
+
+.is-done .check {
+  border-color: var(--lr-success);
+  background: var(--lr-success);
+}
+
+.cursor {
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.25s ease;
+}
+
+.cursor.is-shown {
+  opacity: 1;
+}
+
+.cursor svg {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgb(16 18 24 / 35%));
+  transition: scale 0.13s ease;
+}
+
+.cursor.is-pressed svg {
+  scale: 0.8;
+}
+
+.cursor path {
+  fill: #16181d;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+/* Sur téléphone, les trois colonnes ne doivent pas couper les mots. */
+@media (width < 480px) {
+  .screen {
+    padding: 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .column {
+    padding: 0.4rem;
+  }
+
+  .task {
+    padding: 0.45rem 0.35rem;
+    overflow-wrap: normal;
+  }
+}

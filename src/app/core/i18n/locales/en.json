@@ -197,8 +197,7 @@
   },
   "projectDetail": {
     "scene": {
-      "dashboard": "Life Rise: dashboard and calendar",
-      "organization": "Life Rise: tasks and notes",
+      "life": "Life Rise: move a task, then tick off an activity of the day",
       "grid": "Game Time: word games",
       "drawing": "Game Time: live drawing"
     },

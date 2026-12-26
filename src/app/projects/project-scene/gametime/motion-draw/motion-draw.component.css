@@ -1,0 +1,120 @@
+:host {
+  height: 360px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-bright);
+}
+
+.canvas {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-md);
+  background: var(--surface-solid);
+}
+
+.stroke {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset linear,
+    opacity 0s;
+}
+
+.stroke.is-drawn {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.ink {
+  stroke: var(--text-1);
+}
+
+.accent {
+  stroke: var(--accent);
+}
+
+.sun {
+  stroke: var(--gold);
+}
+
+.sea {
+  stroke: #3b82c4;
+}
+
+.pen {
+  fill: var(--accent);
+  stroke: var(--surface-solid);
+  stroke-width: 2;
+  offset-rotate: 0deg;
+  animation: draw-pen linear forwards;
+}
+
+@keyframes draw-pen {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Hauteur reservee : le dessin ne bouge pas quand les reponses arrivent. */
+.guesses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 62px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guess {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-pill);
+  background: var(--surface-solid);
+  font-size: 13px;
+  animation: stage-pop 0.35s var(--ease) backwards;
+}
+
+.guess.is-found {
+  border-color: var(--success-border);
+  background: var(--success-soft);
+  color: var(--success);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke {
+    transition: none !important;
+  }
+}

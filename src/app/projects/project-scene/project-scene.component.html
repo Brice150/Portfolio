@@ -1,20 +1,26 @@
-<div class="scenes">
-  @for (scene of scenes(); track scene.file) {
+@if (slug() === 'gametime') {
+  <div class="game">
     <figure>
-      <video
-        #video
-        controls
-        loop
-        muted
-        playsinline
-        preload="none"
-        [poster]="'assets/videos/' + scene.file + '.jpg'"
-        [src]="'assets/videos/' + scene.file + '.mp4'"
-        [attr.aria-label]="t().projectDetail.scene[scene.label]"
-        (pause)="onPause(video)"
-        (play)="onPlay(video)"
-      ></video>
-      <figcaption>{{ t().projectDetail.scene[scene.label] }}</figcaption>
+      <app-motion-grid
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.grid"
+      />
+      <figcaption>{{ t().projectDetail.scene.grid }}</figcaption>
     </figure>
-  }
-</div>
+    <figure>
+      <app-motion-draw
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.drawing"
+      />
+      <figcaption>{{ t().projectDetail.scene.drawing }}</figcaption>
+    </figure>
+  </div>
+} @else if (slug() === 'life-rise') {
+  <figure class="life">
+    <app-life-rise-scene
+      role="img"
+      [attr.aria-label]="t().projectDetail.scene.life"
+    />
+    <figcaption>{{ t().projectDetail.scene.life }}</figcaption>
+  </figure>
+}
