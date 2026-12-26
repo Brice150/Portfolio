@@ -211,3 +211,8 @@
   line-height: 1.7;
   color: var(--text-muted);
 }
+
+app-pipeline-scene {
+  display: block;
+  margin-bottom: 2.5rem;
+}
