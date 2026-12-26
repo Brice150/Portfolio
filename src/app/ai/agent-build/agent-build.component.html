@@ -1,0 +1,14 @@
+@for (cursor of cursors(); track cursor.id) {
+  <div
+    class="cursor"
+    [class]="cursor.id"
+    [style.translate]="cursor.x + 'px ' + cursor.y + 'px'"
+  >
+    <span class="dot"></span>
+    <span class="name">{{ t().ai.build[cursor.id] }}</span>
+  </div>
+}
+
+@if (ready()) {
+  <p class="ready">✓ {{ t().ai.build.ready }}</p>
+}
