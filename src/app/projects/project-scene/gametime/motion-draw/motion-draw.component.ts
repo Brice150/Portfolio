@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -68,8 +74,20 @@ export class MotionDrawComponent implements MotionScript {
   readonly guesses = signal<Guess[]>([]);
   readonly seconds = signal(DRAWING_SECONDS);
 
+  /** La scène cède la place à la suivante une fois jouée. */
+  readonly alternate = input(false);
+  readonly over = output<void>();
+
   constructor() {
     startMotion(this);
+  }
+
+  finished(): boolean {
+    if (this.alternate()) {
+      this.over.emit();
+    }
+
+    return this.alternate();
   }
 
   reset(): void {

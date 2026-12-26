@@ -1,26 +1,39 @@
-@if (slug() === 'gametime') {
-  <div class="game">
+@switch (slug()) {
+  @case ('gametime') {
     <figure>
-      <app-motion-grid
+      <app-scene-window
+        url="game-time"
         role="img"
-        [attr.aria-label]="t().projectDetail.scene.grid"
-      />
-      <figcaption>{{ t().projectDetail.scene.grid }}</figcaption>
+        [attr.aria-label]="t().projectDetail.scene.game"
+      >
+        <div class="game">
+          <div [hidden]="drawing()">
+            <app-motion-grid [alternate]="true" (over)="drawing.set(true)" />
+          </div>
+          <div [hidden]="!drawing()">
+            <app-motion-draw [alternate]="true" (over)="drawing.set(false)" />
+          </div>
+        </div>
+      </app-scene-window>
+      <figcaption>{{ t().projectDetail.scene.game }}</figcaption>
     </figure>
+  }
+  @case ('life-rise') {
     <figure>
-      <app-motion-draw
+      <app-life-rise-scene
         role="img"
-        [attr.aria-label]="t().projectDetail.scene.drawing"
+        [attr.aria-label]="t().projectDetail.scene.life"
       />
-      <figcaption>{{ t().projectDetail.scene.drawing }}</figcaption>
+      <figcaption>{{ t().projectDetail.scene.life }}</figcaption>
     </figure>
-  </div>
-} @else if (slug() === 'life-rise') {
-  <figure class="life">
-    <app-life-rise-scene
-      role="img"
-      [attr.aria-label]="t().projectDetail.scene.life"
-    />
-    <figcaption>{{ t().projectDetail.scene.life }}</figcaption>
-  </figure>
+  }
+  @case ('socle-ui') {
+    <figure>
+      <app-socle-ui-scene
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.socle"
+      />
+      <figcaption>{{ t().projectDetail.scene.socle }}</figcaption>
+    </figure>
+  }
 }

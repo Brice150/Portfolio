@@ -1,7 +1,3 @@
-:host {
-  height: 360px;
-}
-
 .head {
   display: flex;
   justify-content: space-between;

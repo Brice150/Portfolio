@@ -1,9 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   computed,
-  inject,
   signal,
   viewChild,
 } from '@angular/core';
@@ -12,6 +10,10 @@ import {
   type MotionScript,
   type MotionStep,
 } from '../motion-player';
+import {
+  SceneWindowComponent,
+  TRAVEL,
+} from '../scene-window/scene-window.component';
 
 const MOVED = 'Accrocher les cadres';
 const COLUMNS = ['À Faire', 'En Cours', 'Terminées'];
@@ -21,31 +23,28 @@ const TASKS = [
   { name: 'Poncer le parquet', column: 1 },
   { name: 'Choisir la peinture', column: 2 },
 ];
-const DAY = [
-  { time: '08:00', name: 'Porridge protéiné', done: true },
-  { time: '14:00', name: 'Point client', done: true },
-  { time: '18:30', name: 'Haut du corps A', done: false },
-  { time: '19:00', name: 'Salade de quinoa', done: false },
-];
-const CHECKED = 2;
-const TRAVEL = 800;
+export const REQUEST = 'Ajoute une soirée crêpes samedi avec Julien';
+const TYPING = 40;
+
+export type BobPhase = 'typing' | 'thinking' | 'asking' | 'done';
 
 /**
  * Version courte de la démonstration de Life Rise : une tâche change de
- * colonne, puis une activité est cochée sur le tableau de bord.
+ * colonne, puis Bob, l'assistant, crée un événement après confirmation.
  */
 @Component({
   selector: 'app-life-rise-scene',
+  imports: [SceneWindowComponent],
   templateUrl: './life-rise-scene.component.html',
   styleUrl: './life-rise-scene.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LifeRiseSceneComponent implements MotionScript {
-  readonly page = signal<'tasks' | 'dashboard'>('tasks');
+  readonly page = signal<'tasks' | 'bob'>('tasks');
   readonly tasks = signal(TASKS);
-  readonly day = signal(DAY);
-  readonly cursor = signal({ x: 0, y: 0, shown: false, pressed: false });
   readonly drag = signal<{ x: number; y: number } | null>(null);
+  readonly typed = signal('');
+  readonly phase = signal<BobPhase>('typing');
 
   readonly columns = computed(() =>
     COLUMNS.map((title, index) => ({
@@ -53,14 +52,9 @@ export class LifeRiseSceneComponent implements MotionScript {
       tasks: this.tasks().filter((task) => task.column === index),
     })),
   );
-  readonly doneCount = computed(
-    () => this.day().filter((entry) => entry.done).length,
-  );
   readonly moved = MOVED;
 
-  private readonly screen =
-    viewChild.required<ElementRef<HTMLElement>>('screen');
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly window = viewChild.required(SceneWindowComponent);
 
   constructor() {
     startMotion(this);
@@ -69,9 +63,10 @@ export class LifeRiseSceneComponent implements MotionScript {
   reset(): void {
     this.page.set('tasks');
     this.tasks.set(TASKS);
-    this.day.set(DAY);
     this.drag.set(null);
-    this.cursor.set({ x: 0, y: 0, shown: false, pressed: false });
+    this.typed.set('');
+    this.phase.set('typing');
+    this.window().hide();
   }
 
   async play(step: MotionStep): Promise<void> {
@@ -81,11 +76,36 @@ export class LifeRiseSceneComponent implements MotionScript {
       return;
     }
 
-    const card = this.find('[data-moved]');
-    const target = this.find('[data-column="1"] .drop');
+    await this.dragTask(step);
+    await step.wait(900);
 
-    await this.point(card, step);
-    await this.press(step);
+    await this.window().click('[data-link="bob"]', step);
+    this.page.set('bob');
+    await step.wait(500);
+    this.window().hide();
+
+    for (let length = 1; length <= REQUEST.length; length++) {
+      this.typed.set(REQUEST.slice(0, length));
+      await step.wait(TYPING);
+    }
+
+    await this.window().click('[data-send]', step);
+    this.phase.set('thinking');
+    await step.wait(900);
+    this.phase.set('asking');
+    await step.wait(900);
+
+    await this.window().click('[data-confirm]', step);
+    this.phase.set('done');
+    this.window().hide();
+    await step.wait(900);
+  }
+
+  private async dragTask(step: MotionStep): Promise<void> {
+    await this.window().click('[data-moved]', step);
+
+    const card = this.window().find('[data-moved]');
+    const target = this.window().find('[data-column="1"] .drop');
 
     if (card && target) {
       const from = card.getBoundingClientRect();
@@ -94,67 +114,19 @@ export class LifeRiseSceneComponent implements MotionScript {
       const y = to.top - from.top;
 
       this.drag.set({ x, y });
-      this.cursor.update((cursor) => ({
-        ...cursor,
-        x: cursor.x + x,
-        y: cursor.y + y,
-      }));
+      this.window().shift(x, y);
       await step.wait(TRAVEL + 100);
     }
 
     this.move();
-    await step.wait(900);
-
-    await this.point(this.find('[data-link="dashboard"]'), step);
-    await this.press(step);
-    this.page.set('dashboard');
-    await step.wait(600);
-
-    await this.point(this.find('[data-check]'), step);
-    await this.press(step);
-    this.day.update((day) =>
-      day.map((entry, index) =>
-        index === CHECKED ? { ...entry, done: true } : entry,
-      ),
-    );
-    await step.wait(900);
-    this.cursor.update((cursor) => ({ ...cursor, shown: false }));
   }
 
   private move(): void {
     this.drag.set(null);
-    this.tasks.update((tasks) =>
-      tasks.map((task) =>
-        task.name === MOVED ? { ...task, column: 1 } : task,
-      ),
-    );
-  }
-
-  private find(selector: string): HTMLElement | null {
-    return this.host.nativeElement.querySelector<HTMLElement>(selector);
-  }
-
-  private async point(
-    element: HTMLElement | null,
-    step: MotionStep,
-  ): Promise<void> {
-    if (!element) return;
-
-    const box = this.screen().nativeElement.getBoundingClientRect();
-    const rect = element.getBoundingClientRect();
-
-    this.cursor.update((cursor) => ({
-      ...cursor,
-      shown: true,
-      x: rect.left - box.left + Math.min(rect.width / 2, 40),
-      y: rect.top - box.top + rect.height / 2,
-    }));
-    await step.wait(TRAVEL);
-  }
-
-  private async press(step: MotionStep): Promise<void> {
-    this.cursor.update((cursor) => ({ ...cursor, pressed: true }));
-    await step.wait(260);
-    this.cursor.update((cursor) => ({ ...cursor, pressed: false }));
+    // La carte se range en fin de colonne, là où le curseur la lâche.
+    this.tasks.update((tasks) => [
+      ...tasks.filter((task) => task.name !== MOVED),
+      { name: MOVED, column: 1 },
+    ]);
   }
 }

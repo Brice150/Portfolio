@@ -106,7 +106,7 @@
       />
     </section>
 
-    @if (current.slug === 'life-rise' || current.slug === 'gametime') {
+    @if (['life-rise', 'gametime', 'socle-ui'].includes(current.slug)) {
       <div class="section shell">
         <app-project-scene [slug]="current.slug" />
       </div>

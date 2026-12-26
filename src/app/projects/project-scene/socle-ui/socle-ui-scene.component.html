@@ -1,0 +1,47 @@
+<app-scene-window url="brice150.github.io/Socle-UI">
+  <div class="app" aria-hidden="true" [class.is-dark]="dark()">
+    <div class="top">
+      <strong>Socle UI</strong>
+      <span class="trigger" data-trigger>Rechercher <kbd>Ctrl K</kbd></span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="line short"></span><span class="line"></span>
+        <span class="button">Bouton</span>
+      </div>
+      <div class="card">
+        <span class="line short"></span><span class="line"></span>
+        <span class="switch" [class.is-on]="dark()"></span>
+      </div>
+      <div class="card">
+        <span class="line short"></span><span class="line"></span>
+        <span class="tag">Puce</span>
+      </div>
+    </div>
+
+    @if (open()) {
+      <div class="backdrop"></div>
+      <div class="palette">
+        <div class="search">
+          <span class="query">{{ query() || 'Rechercher une commande…' }}</span>
+          <kbd>Échap</kbd>
+        </div>
+        <ul>
+          @for (command of results(); track command.label; let i = $index) {
+            @if (i === 0 || results()[i - 1].group !== command.group) {
+              <li class="group">{{ command.group }}</li>
+            }
+            <li
+              class="result"
+              [class.is-active]="i === 0"
+              [attr.data-result]="i === 0 ? '' : null"
+            >
+              {{ command.label }}
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</app-scene-window>

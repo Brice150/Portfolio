@@ -83,6 +83,16 @@ describe('MotionPlayer', () => {
     expect(motion.steps).toHaveLength(2);
   });
 
+  it('passe la main au lieu de reboucler quand la scene le demande', async () => {
+    const motion = Object.assign(script(), { finished: () => true });
+    new MotionPlayer(document.body, motion).start();
+
+    intersect(true);
+    await vi.advanceTimersByTimeAsync((400 + 100 + MOTION_LOOP_PAUSE) * 3);
+
+    expect(motion.steps).toHaveLength(1);
+  });
+
   it('interrompt la scene quand elle sort de l ecran', async () => {
     const motion = script();
     new MotionPlayer(document.body, motion).start();
@@ -124,6 +134,7 @@ describe('MotionPlayer', () => {
 
     expect(prefersReducedMotion()).toBe(true);
     expect(motion.steps[0].instant).toBe(true);
+    expect(() => motion.steps[0].check()).not.toThrow();
   });
 });
 
