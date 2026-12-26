@@ -197,8 +197,8 @@
   },
   "projectDetail": {
     "scene": {
-      "life": "Life Rise : déplacer une tâche, puis demander à Bob de créer un événement",
-      "game": "Game Time : les jeux de lettres, puis le dessin en direct",
+      "life": "Life Rise : demander à Bob de créer un événement, puis déplacer une tâche",
+      "game": "Game Time : le dessin en direct, puis les jeux de lettres",
       "socle": "Socle UI : la palette de commandes bascule le thème"
     },
     "breadcrumb": "Fil d’Ariane",
