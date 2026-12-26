@@ -72,6 +72,16 @@ describe('ProjectDetailComponent', () => {
     expect(slugs.slice(0, 3)).toEqual(['portfolio', 'socle-ui', 'life-rise']);
   });
 
+  it('garde Pick Me après Game Time et le simulateur à sa suite', () => {
+    const slugs = projectsByDate().map((project) => project.slug);
+
+    expect(slugs.slice(3)).toEqual([
+      'gametime',
+      'pickme',
+      'simulateur-renovation',
+    ]);
+  });
+
   it('propose le paquet npm d’une bibliothèque', async () => {
     const fixture = await mount(ProjectDetailComponent, {
       inputs: { slug: 'socle-ui' },

@@ -2,7 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../testing/mount';
 import { LifeRiseSceneComponent } from './life-rise/life-rise-scene.component';
+import { PickmeSceneComponent } from './pickme/pickme-scene.component';
+import { PortfolioSceneComponent } from './portfolio/portfolio-scene.component';
 import { ProjectSceneComponent } from './project-scene.component';
+import {
+  GLOBAL_ESTIMATE,
+  SimulatorSceneComponent,
+  WORK_ESTIMATE,
+} from './simulator/simulator-scene.component';
 import { SocleUiSceneComponent } from './socle-ui/socle-ui-scene.component';
 
 /** Rend la scène visible dès qu'elle est observée. */
@@ -38,8 +45,23 @@ describe('ProjectSceneComponent', () => {
     expect(element.querySelector('app-socle-ui-scene')).not.toBeNull();
   });
 
-  it('ne montre rien pour un autre projet', async () => {
-    expect((await host('pickme')).querySelector('figure')).toBeNull();
+  it('a une démonstration pour le simulateur et le portfolio', async () => {
+    const simulator = await host('simulateur-renovation');
+    expect(simulator.querySelector('app-simulator-scene')).not.toBeNull();
+
+    TestBed.resetTestingModule();
+    const portfolio = await host('portfolio');
+    expect(portfolio.querySelector('app-portfolio-scene')).not.toBeNull();
+  });
+
+  it('a sa démonstration pour Pick Me', async () => {
+    const element = await host('pickme');
+
+    expect(element.querySelector('app-pickme-scene')).not.toBeNull();
+  });
+
+  it('ne montre rien pour un projet inconnu', async () => {
+    expect((await host('inconnu')).textContent?.trim()).toBe('');
   });
 });
 
@@ -70,6 +92,45 @@ describe('les scènes en mouvement', () => {
 
     await vi.advanceTimersByTimeAsync(5000);
     expect(scene.page()).toBe('bob');
+  });
+
+  it('estime les aides globales, puis celles d’un seul geste', async () => {
+    const fixture = await mount(SimulatorSceneComponent);
+    const scene = fixture.componentInstance;
+    TestBed.tick();
+
+    await vi.advanceTimersByTimeAsync(3500);
+    expect(scene.estimate()).toBe(GLOBAL_ESTIMATE);
+
+    await vi.advanceTimersByTimeAsync(4500);
+    expect(scene.estimate()).toBe(WORK_ESTIMATE);
+  });
+
+  it('construit la page, puis change de couleur et de langue', async () => {
+    const fixture = await mount(PortfolioSceneComponent);
+    const scene = fixture.componentInstance;
+    TestBed.tick();
+    expect(scene.agent('title')).toBe('Développement');
+
+    await vi.advanceTimersByTimeAsync(3500);
+    expect(scene.ready()).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(5600);
+    expect(scene.accent()).toBe('emerald');
+    expect(scene.lang()).toBe('en');
+  });
+
+  it('like, matche, puis échange un message', async () => {
+    const fixture = await mount(PickmeSceneComponent);
+    const scene = fixture.componentInstance;
+    TestBed.tick();
+
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(scene.phase()).toBe('match');
+
+    await vi.advanceTimersByTimeAsync(7000);
+    expect(scene.phase()).toBe('chat');
+    expect(scene.answered()).toBe(true);
   });
 
   it('bascule en thème sombre depuis la palette de Socle UI', async () => {
@@ -138,6 +199,27 @@ describe('LifeRiseSceneComponent sans animation', () => {
 });
 
 describe('les scènes sans animation ni repères', () => {
+  it('montrent directement l’estimation et la page construite', async () => {
+    const step = {
+      instant: true,
+      wait: () => Promise.resolve(),
+      check: () => undefined,
+    };
+    const simulator = (await mount(SimulatorSceneComponent)).componentInstance;
+    await simulator.play(step);
+    expect(simulator.estimate()).toBe(GLOBAL_ESTIMATE);
+
+    TestBed.resetTestingModule();
+    const portfolio = (await mount(PortfolioSceneComponent)).componentInstance;
+    await portfolio.play(step);
+    expect(portfolio.ready()).toBe(true);
+
+    TestBed.resetTestingModule();
+    const pickme = (await mount(PickmeSceneComponent)).componentInstance;
+    await pickme.play(step);
+    expect(pickme.phase()).toBe('match');
+  });
+
   const step = (instant: boolean) => ({
     instant,
     wait: () => Promise.resolve(),

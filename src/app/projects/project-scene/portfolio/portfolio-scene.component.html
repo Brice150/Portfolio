@@ -1,0 +1,48 @@
+<app-scene-window url="portfolio-brice.web.app">
+  <div class="app" aria-hidden="true" [attr.data-color]="accent()">
+    <div class="top">
+      <strong>Brice</strong>
+      <span class="settings">
+        @for (name of accents; track name) {
+          <span
+            class="swatch"
+            [attr.data-accent]="name"
+            [class.is-active]="accent() === name"
+          ></span>
+        }
+        <span class="lang" data-lang>{{ lang() === 'fr' ? 'FR' : 'EN' }}</span>
+      </span>
+    </div>
+
+    <div class="page">
+      <p class="block kicker" [class.is-built]="isBuilt('eyebrow')">
+        <span class="content">{{ copy().eyebrow }}</span>
+        @if (agent('eyebrow'); as name) {
+          <span class="agent">{{ name }}</span>
+        }
+      </p>
+      <p class="block title" [class.is-built]="isBuilt('title')">
+        <span class="content">{{ copy().title }}</span>
+        @if (agent('title'); as name) {
+          <span class="agent">{{ name }}</span>
+        }
+      </p>
+      <p class="block intro" [class.is-built]="isBuilt('lead')">
+        <span class="content">{{ copy().lead }}</span>
+        @if (agent('lead'); as name) {
+          <span class="agent">{{ name }}</span>
+        }
+      </p>
+      <p class="block action" [class.is-built]="isBuilt('cta')">
+        <span class="content cta">{{ copy().cta }}</span>
+        @if (agent('cta'); as name) {
+          <span class="agent">{{ name }}</span>
+        }
+      </p>
+    </div>
+
+    @if (ready()) {
+      <p class="ready">✓ {{ copy().ready }}</p>
+    }
+  </div>
+</app-scene-window>

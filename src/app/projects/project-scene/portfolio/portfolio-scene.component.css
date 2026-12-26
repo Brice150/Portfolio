@@ -1,0 +1,166 @@
+.app {
+  --color: light-dark(#2563eb, #4f8dff);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.9rem;
+  box-sizing: border-box;
+}
+
+.app[data-color='violet'] {
+  --color: light-dark(#7c3aed, #a78bfa);
+}
+
+.app[data-color='emerald'] {
+  --color: light-dark(#047857, #34d399);
+}
+
+.top,
+.settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.swatch {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #4f8dff;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.swatch[data-accent='violet'] {
+  background: #a78bfa;
+}
+
+.swatch[data-accent='emerald'] {
+  background: #34d399;
+}
+
+.swatch[data-accent='amber'] {
+  background: #fbbf24;
+}
+
+.swatch.is-active {
+  outline-color: var(--color);
+}
+
+.lang {
+  margin-left: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--lr-border);
+  border-radius: 999px;
+  background: var(--lr-surface);
+  font-weight: 700;
+}
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+
+/* Un bloc pas encore posé garde sa place, en pointillés. */
+.block {
+  position: relative;
+  min-width: 40%;
+  max-width: 90%;
+  border: 1px dashed var(--lr-border);
+  border-radius: 8px;
+}
+
+.content {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 0.35s ease,
+    translate 0.35s var(--ease-out),
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.is-built {
+  border-color: transparent;
+}
+
+.is-built .content {
+  opacity: 1;
+  translate: none;
+}
+
+.kicker {
+  color: var(--color);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.intro {
+  color: var(--lr-subtle);
+}
+
+.action {
+  border-radius: 999px;
+}
+
+.cta {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: var(--color);
+  color: light-dark(#fff, #0e1013);
+  font-weight: 700;
+}
+
+.agent {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.7rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px 999px 999px 0;
+  background: var(--color);
+  color: light-dark(#fff, #0e1013);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  animation: arrive 0.25s var(--ease-out);
+}
+
+.ready {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.7rem;
+  color: var(--color);
+  font-weight: 700;
+  animation: arrive 0.3s var(--ease-out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: -8px 4px;
+  }
+}
+
+@media (width < 480px) {
+  .title {
+    font-size: 1.15rem;
+  }
+}

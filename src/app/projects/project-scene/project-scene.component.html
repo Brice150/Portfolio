@@ -36,4 +36,31 @@
       <figcaption>{{ t().projectDetail.scene.socle }}</figcaption>
     </figure>
   }
+  @case ('simulateur-renovation') {
+    <figure>
+      <app-simulator-scene
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.simulator"
+      />
+      <figcaption>{{ t().projectDetail.scene.simulator }}</figcaption>
+    </figure>
+  }
+  @case ('portfolio') {
+    <figure>
+      <app-portfolio-scene
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.portfolio"
+      />
+      <figcaption>{{ t().projectDetail.scene.portfolio }}</figcaption>
+    </figure>
+  }
+  @case ('pickme') {
+    <figure>
+      <app-pickme-scene
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.pickme"
+      />
+      <figcaption>{{ t().projectDetail.scene.pickme }}</figcaption>
+    </figure>
+  }
 }
