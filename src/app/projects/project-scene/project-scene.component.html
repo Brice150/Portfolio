@@ -1,0 +1,20 @@
+<div class="scenes">
+  @for (scene of scenes(); track scene.file) {
+    <figure>
+      <video
+        #video
+        controls
+        loop
+        muted
+        playsinline
+        preload="none"
+        [poster]="'assets/videos/' + scene.file + '.jpg'"
+        [src]="'assets/videos/' + scene.file + '.mp4'"
+        [attr.aria-label]="t().projectDetail.scene[scene.label]"
+        (pause)="onPause(video)"
+        (play)="onPlay(video)"
+      ></video>
+      <figcaption>{{ t().projectDetail.scene[scene.label] }}</figcaption>
+    </figure>
+  }
+</div>

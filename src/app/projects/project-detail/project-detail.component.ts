@@ -18,6 +18,7 @@ import { SeoService } from '../../core/services/seo.service';
 import { DeviceShowcaseComponent } from '../../shared/components/device-showcase/device-showcase.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { ProjectSceneComponent } from '../project-scene/project-scene.component';
 
 @Component({
   selector: 'app-project-detail',
@@ -26,6 +27,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
     DeviceShowcaseComponent,
     IconComponent,
     RevealDirective,
+    ProjectSceneComponent,
   ],
   templateUrl: './project-detail.component.html',
   styleUrl: './project-detail.component.css',

@@ -106,6 +106,12 @@
       />
     </section>
 
+    @if (current.slug === 'life-rise' || current.slug === 'gametime') {
+      <div class="section shell">
+        <app-project-scene [slug]="current.slug" />
+      </div>
+    }
+
     <div class="section shell body">
       <div class="content">
         <section class="block" appReveal>

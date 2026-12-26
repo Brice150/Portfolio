@@ -43,3 +43,45 @@
   line-height: 1.6;
   color: var(--text-muted);
 }
+
+.pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1rem;
+}
+
+.pips i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: var(--r-full);
+  background: var(--accent);
+}
+
+.is-revealed .pips i {
+  animation: pip 6s var(--ease-out) calc(var(--i) * 180ms) infinite both;
+}
+
+@keyframes pip {
+  0%,
+  100% {
+    opacity: 0.2;
+    scale: 0.6;
+  }
+
+  8%,
+  75% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pips i {
+    animation: none !important;
+  }
+}
+
+:host-context(html[data-motion='reduced']) .pips i {
+  animation: none !important;
+}

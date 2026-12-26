@@ -196,6 +196,12 @@
     "statusWip": "En cours"
   },
   "projectDetail": {
+    "scene": {
+      "dashboard": "Life Rise : le tableau de bord et l’agenda",
+      "organization": "Life Rise : les tâches et les notes",
+      "grid": "Game Time : les jeux de lettres",
+      "drawing": "Game Time : le dessin en direct"
+    },
     "breadcrumb": "Fil d’Ariane",
     "preview": "Aperçu de l’interface",
     "context": "Le contexte",

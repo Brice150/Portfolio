@@ -196,6 +196,12 @@
     "statusWip": "In progress"
   },
   "projectDetail": {
+    "scene": {
+      "dashboard": "Life Rise: dashboard and calendar",
+      "organization": "Life Rise: tasks and notes",
+      "grid": "Game Time: word games",
+      "drawing": "Game Time: live drawing"
+    },
     "breadcrumb": "Breadcrumb",
     "preview": "Interface preview",
     "context": "The context",

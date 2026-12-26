@@ -7,6 +7,11 @@
       <p class="value" [appCountUp]="tr(item.value)"></p>
       <p class="label">{{ tr(item.label) }}</p>
       <p class="detail">{{ tr(item.detail) }}</p>
+      <span class="pips" aria-hidden="true">
+        @for (pip of pips(tr(item.value)); track pip) {
+          <i [style.--i]="pip"></i>
+        }
+      </span>
     </li>
   }
 </ul>

@@ -21,4 +21,11 @@ export class HighlightGridComponent {
   readonly items = input.required<Highlight[]>();
 
   readonly tr = inject(LanguageService).tr;
+
+  /** Une pastille par unité du chiffre affiché, douze au plus. */
+  pips(value: string): number[] {
+    const count = Math.min(parseInt(value, 10) || 0, 12);
+
+    return Array.from({ length: count }, (_, index) => index);
+  }
 }
