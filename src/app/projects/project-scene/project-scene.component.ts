@@ -32,5 +32,5 @@ export class ProjectSceneComponent {
   readonly t = inject(LanguageService).t;
 
   /** Game Time alterne ses deux scènes dans la même fenêtre. */
-  readonly drawing = signal(false);
+  readonly drawing = signal(true);
 }

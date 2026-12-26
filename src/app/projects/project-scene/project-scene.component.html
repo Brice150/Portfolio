@@ -7,11 +7,11 @@
         [attr.aria-label]="t().projectDetail.scene.game"
       >
         <div class="game">
-          <div [hidden]="drawing()">
-            <app-motion-grid [alternate]="true" (over)="drawing.set(true)" />
-          </div>
           <div [hidden]="!drawing()">
             <app-motion-draw [alternate]="true" (over)="drawing.set(false)" />
+          </div>
+          <div [hidden]="drawing()">
+            <app-motion-grid [alternate]="true" (over)="drawing.set(true)" />
           </div>
         </div>
       </app-scene-window>

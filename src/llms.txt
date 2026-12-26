@@ -86,6 +86,8 @@ déploiement et maintenance.
 - [Pick Me](https://portfolio-brice.web.app/projets/pickme) (2023-2024, archivé) :
   application de rencontre construite de zéro, profils, correspondance réciproque et
   messagerie, sur une API Java/Spring Boot et une base relationnelle.
+  Refonte : images servies par le serveur au lieu du base64, interface sur
+  Socle UI, Angular mis à jour, sans Angular Material.
   Code : https://github.com/Brice150/PICKME
 - [Simulateur de rénovation](https://portfolio-brice.web.app/projets/simulateur-renovation)
   (2023, en ligne) : simulateur d'aides à la rénovation énergétique, écrit en 2 jours :

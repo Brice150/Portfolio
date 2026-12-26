@@ -197,8 +197,8 @@
   },
   "projectDetail": {
     "scene": {
-      "life": "Life Rise: move a task, then ask Bob to create an event",
-      "game": "Game Time: word games, then live drawing",
+      "life": "Life Rise: ask Bob to create an event, then move a task",
+      "game": "Game Time: live drawing, then word games",
       "socle": "Socle UI: the command palette switches the theme"
     },
     "breadcrumb": "Breadcrumb",

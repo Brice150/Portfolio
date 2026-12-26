@@ -26,7 +26,9 @@ describe('ProjectSceneComponent', () => {
   it('montre les deux scènes de Game Time, une seule à la fois', async () => {
     const element = await host('gametime');
 
-    expect(element.querySelector('app-motion-grid')).not.toBeNull();
+    expect(element.querySelector('.game > [hidden] app-motion-grid')).not.toBe(
+      null,
+    );
     expect(element.querySelectorAll('.game > [hidden]')).toHaveLength(1);
   });
 
@@ -52,21 +54,22 @@ describe('les scènes en mouvement', () => {
     vi.unstubAllGlobals();
   });
 
-  it('déplace la tâche, interroge Bob, puis recommence', async () => {
+  it('interroge Bob, déplace la tâche, puis recommence', async () => {
     const fixture = await mount(LifeRiseSceneComponent);
     const scene = fixture.componentInstance;
     TestBed.tick();
+    expect(scene.page()).toBe('bob');
 
-    await vi.advanceTimersByTimeAsync(3000);
+    await vi.advanceTimersByTimeAsync(7000);
+    expect(scene.phase()).toBe('done');
+
+    await vi.advanceTimersByTimeAsync(5000);
     expect(scene.columns()[1].tasks.map((task) => task.name)).toContain(
       'Accrocher les cadres',
     );
 
-    await vi.advanceTimersByTimeAsync(8000);
-    expect(scene.phase()).toBe('done');
-
     await vi.advanceTimersByTimeAsync(5000);
-    expect(scene.page()).toBe('tasks');
+    expect(scene.page()).toBe('bob');
   });
 
   it('bascule en thème sombre depuis la palette de Socle UI', async () => {
@@ -84,7 +87,7 @@ describe('les scènes en mouvement', () => {
     expect(scene.dark()).toBe(true);
   });
 
-  it('passe de la grille au dessin dans la même fenêtre', async () => {
+  it('passe du dessin à la grille dans la même fenêtre', async () => {
     const fixture = await mount(ProjectSceneComponent, {
       inputs: { slug: 'gametime' },
     });
@@ -97,7 +100,7 @@ describe('les scènes en mouvement', () => {
       seen.push(fixture.componentInstance.drawing());
     }
 
-    expect(seen).toContain(true);
+    expect(seen).toContain(false);
   });
 
   it('joue la grille et le dessin de Game Time', async () => {
@@ -129,6 +132,7 @@ describe('LifeRiseSceneComponent sans animation', () => {
       check: () => undefined,
     });
 
+    expect(scene.page()).toBe('tasks');
     expect(scene.columns()[1].tasks).toHaveLength(2);
   });
 });
