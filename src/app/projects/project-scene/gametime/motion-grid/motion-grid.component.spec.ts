@@ -82,4 +82,14 @@ describe('MotionGridComponent', () => {
     expect(component.puzzle().game).toBe(PUZZLES[0].game);
     expect(component.solved()).toBe(false);
   });
+
+  it('ne passe la main que si elle alterne', () => {
+    let over = 0;
+    component.over.subscribe(() => over++);
+
+    expect(component.finished()).toBe(false);
+    fixture.componentRef.setInput('alternate', true);
+    expect(component.finished()).toBe(true);
+    expect(over).toBe(1);
+  });
 });

@@ -25,6 +25,8 @@ export interface MotionStep {
 export interface MotionScript {
   reset(): void;
   play(step: MotionStep): Promise<void>;
+  /** Appelée après la pause ; `true` passe la main au lieu de reboucler. */
+  finished?(): boolean;
 }
 
 export function prefersReducedMotion(): boolean {
@@ -127,7 +129,9 @@ export class MotionPlayer {
       }
       throw error;
     }
-    void this.loop();
+    if (!this.script.finished?.()) {
+      void this.loop();
+    }
   }
 }
 

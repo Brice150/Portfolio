@@ -1,3 +1,4 @@
+import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -11,7 +12,13 @@ import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, IconComponent, CopyTextDirective, RevealDirective],
+  imports: [
+    ButtonComponent,
+    RouterLink,
+    IconComponent,
+    CopyTextDirective,
+    RevealDirective,
+  ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

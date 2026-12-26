@@ -27,6 +27,27 @@ describe('ContactComponent', () => {
     expect(fixture.componentInstance.status()).toBe('idle');
   });
 
+  it('affiche l’erreur de chaque champ une fois le formulaire soumis', async () => {
+    const fixture = await mount(ContactComponent, { providers: httpProviders });
+    const component = fixture.componentInstance;
+
+    component.form.patchValue({ name: 'B', email: 'faux', message: 'court' });
+    component.submit();
+
+    expect(component.nameError()).toBeTruthy();
+    expect(component.emailError()).toBeTruthy();
+    expect(component.messageError()).toBeTruthy();
+
+    component.form.reset();
+    component.submit();
+    expect(component.nameError()).toBeTruthy();
+    expect(component.emailError()).toBeTruthy();
+    expect(component.messageError()).toBeTruthy();
+
+    component.form.patchValue({ name: 'B'.repeat(61) });
+    expect(component.nameError()).toBeTruthy();
+  });
+
   it('envoie le message et bascule sur l’état envoyé', async () => {
     const fixture = await mount(ContactComponent, { providers: httpProviders });
 

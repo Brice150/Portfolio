@@ -1,3 +1,4 @@
+import { ButtonComponent } from '@brice150/socle-ui/button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -34,6 +35,7 @@ const STATUS_LABELS: Record<ProjectStatus, StatusLabelKey> = {
 @Component({
   selector: 'app-projects',
   imports: [
+    ButtonComponent,
     RouterLink,
     PageHeroComponent,
     FilterBarComponent,

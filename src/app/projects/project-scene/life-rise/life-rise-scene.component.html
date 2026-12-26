@@ -1,19 +1,14 @@
-<div class="window" aria-hidden="true">
-  <div class="chrome">
-    <span class="dots"><i></i><i></i><i></i></span>
-    <span class="url"
-      >life-rise.fr{{
-        page() === 'tasks' ? '/organization/tasks' : '/dashboard'
-      }}</span
-    >
-  </div>
-
-  <div class="screen" #screen>
+<app-scene-window
+  [url]="
+    page() === 'tasks' ? 'life-rise.fr/organization/tasks' : 'life-rise.fr'
+  "
+>
+  <div class="app" aria-hidden="true">
     <nav class="menu">
-      <span [class.is-active]="page() === 'dashboard'" data-link="dashboard"
-        >Tableau de bord</span
-      >
       <span [class.is-active]="page() === 'tasks'">Tâches</span>
+      <span [class.is-active]="page() === 'bob'" data-link="bob"
+        >Demander à Bob</span
+      >
     </nav>
 
     @if (page() === 'tasks') {
@@ -42,34 +37,37 @@
         }
       </div>
     } @else {
-      <div class="day">
-        <p class="head">
-          Ma journée <span>{{ doneCount() }}/{{ day().length }}</span>
-        </p>
-        <div class="progress">
-          <span [style.width.%]="(doneCount() / day().length) * 100"></span>
+      <div class="chat">
+        <div class="messages">
+          @if (phase() !== 'typing') {
+            <p class="bubble mine">{{ typed() }}</p>
+          }
+          @if (phase() === 'thinking') {
+            <p class="bubble dots"><i></i><i></i><i></i></p>
+          }
+          @if (phase() === 'asking' || phase() === 'done') {
+            <p class="bubble">Je crée cet événement ?</p>
+            <div class="event">
+              <strong>Soirée crêpes</strong>
+              <span>Samedi · avec Julien</span>
+              @if (phase() === 'done') {
+                <span class="added">✓ Ajouté à l’agenda</span>
+              } @else {
+                <span class="buttons">
+                  <span class="button primary" data-confirm>Confirmer</span>
+                  <span class="button">Annuler</span>
+                </span>
+              }
+            </div>
+          }
         </div>
-        @for (entry of day(); track entry.name; let i = $index) {
-          <p class="entry" [class.is-done]="entry.done">
-            <span class="time">{{ entry.time }}</span>
-            <span class="name">{{ entry.name }}</span>
-            <span class="check" [attr.data-check]="i === 2 ? '' : null">{{
-              entry.done ? '✓' : ''
-            }}</span>
-          </p>
-        }
+        <div class="input">
+          <span class="field">{{
+            phase() === 'typing' && typed() ? typed() : 'Écrivez à Bob…'
+          }}</span>
+          <span class="send" data-send>➤</span>
+        </div>
       </div>
     }
-
-    <span
-      class="cursor"
-      [class.is-shown]="cursor().shown"
-      [class.is-pressed]="cursor().pressed"
-      [style.translate]="cursor().x + 'px ' + cursor().y + 'px'"
-    >
-      <svg viewBox="0 0 24 24" width="22" height="22">
-        <path d="M5 3l14 8.2-6.2 1.3 3.6 6.7-2.6 1.4-3.6-6.8L5 18.5z" />
-      </svg>
-    </span>
   </div>
-</div>
+</app-scene-window>

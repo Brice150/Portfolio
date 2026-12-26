@@ -1,3 +1,4 @@
+import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -110,7 +111,13 @@ const toRows = (
  */
 @Component({
   selector: 'app-admin',
-  imports: [DecimalPipe, RouterLink, IconComponent, CopyTextDirective],
+  imports: [
+    ButtonComponent,
+    DecimalPipe,
+    RouterLink,
+    IconComponent,
+    CopyTextDirective,
+  ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

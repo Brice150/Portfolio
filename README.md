@@ -26,7 +26,7 @@ en avant sont celles qu'il applique à lui-même.
 | Détection de changement | **Zoneless** + `OnPush` partout              | Pas de Zone.js dans le bundle, recalculs prévisibles     |
 | État                    | Signals (`signal`, `computed`, `input`)      | Réactivité fine, interopérabilité RxJS via `toSignal`    |
 | Rendu                   | `outputMode: static`, prerendering intégral  | Chaque route livrée en HTML, y compris les fiches projet |
-| UI                      | Angular Material 3 + CDK                     | Theming par tokens système, accent dynamique             |
+| UI                      | Socle UI (`@brice150/socle-ui`) + CDK        | Mon design system, habillé par les jetons du portfolio   |
 | Styles                  | CSS natif, `light-dark()`, container queries | Un seul jeu de tokens pour les deux thèmes               |
 | Icônes                  | SVG inline maison                            | Zéro requête réseau, zéro police d'icônes                |
 | Formulaire              | Reactive Forms typés + Formspree             | Pas de backend à maintenir                               |

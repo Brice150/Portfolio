@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../testing/mount';
 import { LifeRiseSceneComponent } from './life-rise/life-rise-scene.component';
 import { ProjectSceneComponent } from './project-scene.component';
+import { SocleUiSceneComponent } from './socle-ui/socle-ui-scene.component';
 
 /** Rend la scène visible dès qu'elle est observée. */
 class Visible {
@@ -22,11 +23,17 @@ describe('ProjectSceneComponent', () => {
     (await mount(ProjectSceneComponent, { inputs: { slug } }))
       .nativeElement as HTMLElement;
 
-  it('montre les deux scènes de Game Time', async () => {
+  it('montre les deux scènes de Game Time, une seule à la fois', async () => {
     const element = await host('gametime');
 
     expect(element.querySelector('app-motion-grid')).not.toBeNull();
-    expect(element.querySelector('app-motion-draw')).not.toBeNull();
+    expect(element.querySelectorAll('.game > [hidden]')).toHaveLength(1);
+  });
+
+  it('a sa démonstration pour Socle UI', async () => {
+    const element = await host('socle-ui');
+
+    expect(element.querySelector('app-socle-ui-scene')).not.toBeNull();
   });
 
   it('ne montre rien pour un autre projet', async () => {
@@ -45,7 +52,7 @@ describe('les scènes en mouvement', () => {
     vi.unstubAllGlobals();
   });
 
-  it('déplace la tâche puis coche une activité, avant de recommencer', async () => {
+  it('déplace la tâche, interroge Bob, puis recommence', async () => {
     const fixture = await mount(LifeRiseSceneComponent);
     const scene = fixture.componentInstance;
     TestBed.tick();
@@ -55,12 +62,42 @@ describe('les scènes en mouvement', () => {
       'Accrocher les cadres',
     );
 
-    await vi.advanceTimersByTimeAsync(5000);
-    expect(scene.page()).toBe('dashboard');
-    expect(scene.doneCount()).toBe(3);
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(scene.phase()).toBe('done');
 
     await vi.advanceTimersByTimeAsync(5000);
     expect(scene.page()).toBe('tasks');
+  });
+
+  it('bascule en thème sombre depuis la palette de Socle UI', async () => {
+    const fixture = await mount(SocleUiSceneComponent);
+    const scene = fixture.componentInstance;
+    TestBed.tick();
+
+    await vi.advanceTimersByTimeAsync(2800);
+    expect(scene.open()).toBe(true);
+    expect(scene.results().map((command) => command.label)).toEqual([
+      'Passer en thème sombre',
+    ]);
+
+    await vi.advanceTimersByTimeAsync(2500);
+    expect(scene.dark()).toBe(true);
+  });
+
+  it('passe de la grille au dessin dans la même fenêtre', async () => {
+    const fixture = await mount(ProjectSceneComponent, {
+      inputs: { slug: 'gametime' },
+    });
+    TestBed.tick();
+
+    // Le faux observateur dit les deux scènes visibles : on guette la bascule.
+    const seen: boolean[] = [];
+    for (let elapsed = 0; elapsed < 20000; elapsed += 500) {
+      await vi.advanceTimersByTimeAsync(500);
+      seen.push(fixture.componentInstance.drawing());
+    }
+
+    expect(seen).toContain(true);
   });
 
   it('joue la grille et le dessin de Game Time', async () => {
@@ -96,22 +133,30 @@ describe('LifeRiseSceneComponent sans animation', () => {
   });
 });
 
-describe('LifeRiseSceneComponent sans repères à viser', () => {
-  afterEach(() => vi.useRealTimers());
+describe('les scènes sans animation ni repères', () => {
+  const step = (instant: boolean) => ({
+    instant,
+    wait: () => Promise.resolve(),
+    check: () => undefined,
+  });
+
+  it('montre directement la tâche déplacée et la palette ouverte', async () => {
+    const life = (await mount(LifeRiseSceneComponent)).componentInstance;
+    await life.play(step(true));
+    expect(life.columns()[1].tasks).toHaveLength(2);
+
+    TestBed.resetTestingModule();
+    const socle = (await mount(SocleUiSceneComponent)).componentInstance;
+    await socle.play(step(true));
+    expect(socle.open()).toBe(true);
+  });
 
   it('va au bout du scénario même si rien n’est rendu', async () => {
-    vi.useFakeTimers();
     const fixture = await mount(LifeRiseSceneComponent);
-    const scene = fixture.componentInstance;
     (fixture.nativeElement as HTMLElement).replaceChildren();
 
-    const done = scene.play({
-      instant: false,
-      wait: () => Promise.resolve(),
-      check: () => undefined,
-    });
-    await done;
+    await fixture.componentInstance.play(step(false));
 
-    expect(scene.doneCount()).toBe(3);
+    expect(fixture.componentInstance.phase()).toBe('done');
   });
 });

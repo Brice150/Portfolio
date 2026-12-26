@@ -197,9 +197,9 @@
   },
   "projectDetail": {
     "scene": {
-      "life": "Life Rise: move a task, then tick off an activity of the day",
-      "grid": "Game Time: word games",
-      "drawing": "Game Time: live drawing"
+      "life": "Life Rise: move a task, then ask Bob to create an event",
+      "game": "Game Time: word games, then live drawing",
+      "socle": "Socle UI: the command palette switches the theme"
     },
     "breadcrumb": "Breadcrumb",
     "preview": "Interface preview",

@@ -1,3 +1,4 @@
+import { ButtonComponent } from '@brice150/socle-ui/button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -30,6 +31,7 @@ const MARQUEE_SIZE = 14;
 @Component({
   selector: 'app-home',
   imports: [
+    ButtonComponent,
     RouterLink,
     HeroComponent,
     HighlightGridComponent,

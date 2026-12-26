@@ -80,11 +80,11 @@
       </div>
 
       <div class="admin-actions">
-        <a routerLink="/" class="btn btn-ghost">
+        <a routerLink="/" uiButton>
           <app-icon name="home" size="1em" />
           Voir le site
         </a>
-        <button type="button" class="btn btn-ghost" (click)="signOut()">
+        <button type="button" uiButton (click)="signOut()">
           Se déconnecter
         </button>
       </div>
@@ -94,9 +94,7 @@
       <div class="status surface" role="alert">
         <app-icon name="alert" size="1.2em" />
         <p>{{ loadError() }}</p>
-        <button type="button" class="btn btn-ghost" (click)="load()">
-          Réessayer
-        </button>
+        <button type="button" uiButton (click)="load()">Réessayer</button>
       </div>
     } @else {
       <div class="toolbar">
@@ -104,7 +102,7 @@
           @for (option of periods; track option) {
             <button
               type="button"
-              class="chip"
+              class="ui-chip chip"
               [class.active]="option === period()"
               [attr.aria-pressed]="option === period()"
               (click)="selectPeriod(option)"
@@ -281,7 +279,7 @@
             @for (preset of linkPresets; track preset) {
               <button
                 type="button"
-                class="chip"
+                class="ui-chip chip"
                 [class.active]="preset === linkSource()"
                 (click)="linkSource.set(preset)"
               >
@@ -295,7 +293,7 @@
               <code>{{ link }}</code>
               <button
                 type="button"
-                class="btn btn-ghost"
+                uiButton
                 [appCopyText]="link"
                 appCopyLabel="Lien copié"
                 #copyLink="appCopyText"

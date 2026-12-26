@@ -1,3 +1,4 @@
+import { ButtonComponent } from '@brice150/socle-ui/button';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -26,6 +27,7 @@ const ROTATION_INTERVAL = 3200;
 @Component({
   selector: 'app-hero',
   imports: [
+    ButtonComponent,
     RouterLink,
     IconComponent,
     CopyTextDirective,

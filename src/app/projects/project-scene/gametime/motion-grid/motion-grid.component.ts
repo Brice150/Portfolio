@@ -2,6 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  input,
+  output,
   signal,
 } from '@angular/core';
 import {
@@ -99,11 +101,23 @@ export class MotionGridComponent implements MotionScript {
       .map((letter, index) => this.typed()[index] ?? ''),
   );
 
+  /** La scène cède la place à la suivante une fois jouée. */
+  readonly alternate = input(false);
+  readonly over = output<void>();
+
   constructor() {
     startMotion(this);
   }
 
   // Chaque nouveau tour passe au jeu suivant du catalogue.
+  finished(): boolean {
+    if (this.alternate()) {
+      this.over.emit();
+    }
+
+    return this.alternate();
+  }
+
   reset(): void {
     this.round.set(this.plays % PUZZLES.length);
     this.plays++;

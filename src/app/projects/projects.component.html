@@ -56,7 +56,11 @@
         </ul>
 
         <div class="actions">
-          <a [routerLink]="['/projets', project.slug]" class="btn">
+          <a
+            [routerLink]="['/projets', project.slug]"
+            uiButton
+            variant="primary"
+          >
             <span>{{ t().projects.seeDetail }}</span>
             <app-icon name="arrow-right" size="1.05em" />
           </a>
@@ -67,7 +71,7 @@
               [attr.data-track]="'demo_' + project.slug"
               target="_blank"
               rel="noopener"
-              class="btn btn-ghost"
+              uiButton
             >
               <span>{{
                 project.links.liveLabel
@@ -82,7 +86,7 @@
               [attr.data-track]="'code_' + project.slug"
               target="_blank"
               rel="noopener"
-              class="btn btn-ghost"
+              uiButton
             >
               <span>{{ t().common.sourceCode }}</span>
               <app-icon name="arrow-up-right" size="1.05em" />

@@ -25,7 +25,7 @@
     <p class="pitch justified">{{ format(t().hero.pitch, { years }) }}</p>
 
     <div class="actions">
-      <a routerLink="/projets" class="btn">
+      <a routerLink="/projets" uiButton variant="primary">
         <span>{{ t().hero.seeProjects }}</span>
         <app-icon name="arrow-right" size="1.05em" />
       </a>
@@ -35,7 +35,7 @@
         data-track="cv"
         [title]="t().common.downloadCvTitle"
         (click)="onCvDownload()"
-        class="btn btn-ghost"
+        uiButton
       >
         <app-icon name="download" size="1.05em" />
         <span>{{ t().common.downloadCv }}</span>
