@@ -55,9 +55,12 @@
     </figure>
   }
   @case ('pickme') {
-    <div class="rewrite">
-      <p class="rewrite-title">{{ t().projectDetail.scene.rewrite }}</p>
-      <p>{{ t().projectDetail.scene.rewriteNote }}</p>
-    </div>
+    <figure>
+      <app-pickme-scene
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.pickme"
+      />
+      <figcaption>{{ t().projectDetail.scene.pickme }}</figcaption>
+    </figure>
   }
 }

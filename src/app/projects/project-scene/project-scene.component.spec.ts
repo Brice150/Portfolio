@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../testing/mount';
 import { LifeRiseSceneComponent } from './life-rise/life-rise-scene.component';
+import { PickmeSceneComponent } from './pickme/pickme-scene.component';
 import { PortfolioSceneComponent } from './portfolio/portfolio-scene.component';
 import { ProjectSceneComponent } from './project-scene.component';
 import {
@@ -53,11 +54,10 @@ describe('ProjectSceneComponent', () => {
     expect(portfolio.querySelector('app-portfolio-scene')).not.toBeNull();
   });
 
-  it('annonce la refonte de Pick Me à la place de la démonstration', async () => {
+  it('a sa démonstration pour Pick Me', async () => {
     const element = await host('pickme');
 
-    expect(element.querySelector('figure')).toBeNull();
-    expect(element.querySelector('.rewrite')).not.toBeNull();
+    expect(element.querySelector('app-pickme-scene')).not.toBeNull();
   });
 
   it('ne montre rien pour un projet inconnu', async () => {
@@ -118,6 +118,19 @@ describe('les scènes en mouvement', () => {
     await vi.advanceTimersByTimeAsync(5600);
     expect(scene.accent()).toBe('emerald');
     expect(scene.lang()).toBe('en');
+  });
+
+  it('like, matche, puis échange un message', async () => {
+    const fixture = await mount(PickmeSceneComponent);
+    const scene = fixture.componentInstance;
+    TestBed.tick();
+
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(scene.phase()).toBe('match');
+
+    await vi.advanceTimersByTimeAsync(7000);
+    expect(scene.phase()).toBe('chat');
+    expect(scene.answered()).toBe(true);
   });
 
   it('bascule en thème sombre depuis la palette de Socle UI', async () => {
@@ -200,6 +213,11 @@ describe('les scènes sans animation ni repères', () => {
     const portfolio = (await mount(PortfolioSceneComponent)).componentInstance;
     await portfolio.play(step);
     expect(portfolio.ready()).toBe(true);
+
+    TestBed.resetTestingModule();
+    const pickme = (await mount(PickmeSceneComponent)).componentInstance;
+    await pickme.play(step);
+    expect(pickme.phase()).toBe('match');
   });
 
   const step = (instant: boolean) => ({

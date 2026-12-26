@@ -465,8 +465,8 @@ export const projects: Project[] = [
       {
         title: l('La refonte', 'The rewrite'),
         body: l(
-          'J’ai repris le projet sur trois points. Les photos, auparavant enregistrées en base64, sont devenues des images servies par le serveur, pour alléger les réponses et accélérer l’affichage. L’interface est passée sur Socle UI, ma bibliothèque de composants. Angular a été mis à jour et Angular Material retiré.',
-          'I reworked the project on three fronts. Photos, previously stored as base64, are now images served by the server, which lightens responses and speeds up rendering. The interface moved to Socle UI, my component library. Angular was upgraded and Angular Material removed.',
+          'J’ai repris le projet sur trois points. Les photos, auparavant enregistrées en base64, sont devenues des images servies par le serveur, pour alléger les réponses et accélérer l’affichage. L’interface est passée sur Socle UI, ma bibliothèque de composants. Angular a été mis à jour et Angular Material retiré. Le front a aussi gagné des pages publiques prérendues et une démo jouable sans compte.',
+          'I reworked the project on three fronts. Photos, previously stored as base64, are now images served by the server, which lightens responses and speeds up rendering. The interface moved to Socle UI, my component library. Angular was upgraded and Angular Material removed. The front end also gained prerendered public pages and a demo playable without an account.',
         ),
       },
       {

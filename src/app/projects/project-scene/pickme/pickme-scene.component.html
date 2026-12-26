@@ -1,0 +1,54 @@
+<app-scene-window url="localhost:4200/select">
+  <div class="app" aria-hidden="true">
+    <div class="top">
+      <strong><span class="heart">♥</span> PickMe</strong>
+      <span class="tab">{{ phase() === 'chat' ? 'Matches' : 'Discover' }}</span>
+    </div>
+
+    @if (phase() === 'chat') {
+      <div class="chat">
+        <div class="who">
+          <img src="assets/images/projects/pickme-scene.webp" alt="" />
+          <strong>Alice</strong>
+        </div>
+        <div class="messages">
+          @if (sent()) {
+            <p class="bubble mine">{{ typed() }}</p>
+          }
+          @if (answered()) {
+            <p class="bubble">{{ reply }}</p>
+          }
+        </div>
+        <div class="composer">
+          <span class="field">{{
+            !sent() && typed() ? typed() : 'Write a message…'
+          }}</span>
+          <span class="round like send" data-send>➤</span>
+        </div>
+      </div>
+    } @else {
+      <div class="card" [class.is-liked]="phase() !== 'card'">
+        <img src="assets/images/projects/pickme-scene.webp" alt="" />
+        @if (phase() === 'liked') {
+          <span class="stamp">LIKE</span>
+        }
+        <div class="identity">
+          <p><strong>Alice</strong> 29</p>
+          <p class="job">Designer · 6 km away</p>
+          <div class="actions">
+            <span class="round">✕</span>
+            <span class="round like" data-like>♥</span>
+          </div>
+        </div>
+      </div>
+      @if (phase() === 'match') {
+        <div class="match">
+          <img src="assets/images/projects/pickme-scene.webp" alt="" />
+          <p class="headline">It’s a match!</p>
+          <p>You and Alice liked each other.</p>
+          <span class="button" data-write>Send a message</span>
+        </div>
+      }
+    }
+  </div>
+</app-scene-window>

@@ -202,8 +202,7 @@
       "socle": "Socle UI: the command palette switches the theme",
       "simulator": "Simulator: two answers about the household, and the grant estimate appears",
       "portfolio": "Portfolio: AI agents build the page, then the visitor picks a colour and a language",
-      "rewrite": "Rewrite in progress",
-      "rewriteNote": "The animated demo of Pick Me will come with its new version."
+      "pickme": "Pick Me: a like, the match, then the first message"
     },
     "breadcrumb": "Breadcrumb",
     "preview": "Interface preview",

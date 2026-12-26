@@ -46,19 +46,3 @@ figcaption {
   font-size: var(--step--1);
   color: var(--text-muted);
 }
-
-/* Encart qui tient la place d'une démonstration pendant une refonte. */
-.rewrite {
-  max-width: 46rem;
-  margin-inline: auto;
-  padding: 2rem 1.5rem;
-  border: 1px dashed var(--accent);
-  border-radius: 18px;
-  background: var(--accent-soft);
-  text-align: center;
-}
-
-.rewrite-title {
-  font-size: var(--step-1);
-  font-weight: 700;
-}
