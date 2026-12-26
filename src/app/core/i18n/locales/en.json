@@ -145,7 +145,20 @@
     "guardrailsLead": "An agent that is useful in production is designed like a teammate: a clear scope, controlled sources and a systematic review.",
     "benefitsEyebrow": "Value",
     "benefitsHeading": "What the team gains",
-    "benefitsLead": "The goal is not to produce more code, but to spread attention better."
+    "benefitsLead": "The goal is not to produce more code, but to spread attention better.",
+    "scene": {
+      "label": "Animation: a Jira ticket becomes an interface, reviewed then submitted as a merge request, awaiting human approval.",
+      "ticket": "Jira ticket",
+      "ticketTitle": "Parcel management screen",
+      "build": "Development",
+      "review": "Review",
+      "checkRules": "Project rules",
+      "checkTests": "Tests",
+      "checkA11y": "Accessibility",
+      "mr": "Merge request",
+      "mrStatus": "Awaiting human approval",
+      "replay": "Replay"
+    }
   },
   "journey": {
     "eyebrow": "Career path",
