@@ -177,7 +177,7 @@ export const projects: Project[] = [
       'Treize jeux multijoueur en cinq familles, joués dans un salon à code : devinettes, imposteur, dessin, mots et jeux en vrai, avec des réponses arbitrées côté serveur.',
       'Thirteen multiplayer games in five families, played in a code-protected room: guessing, impostor, drawing, word and in-person games, with answers arbitrated server-side.',
     ),
-    year: '2023 - 2024',
+    year: '2023 - 2026',
     startYear: 2023,
     status: 'live',
     shots: {
@@ -415,7 +415,7 @@ export const projects: Project[] = [
       'Profils, préférences, système de correspondance réciproque et messagerie, sur une API Java/Spring Boot et une base relationnelle.',
       'Profiles, preferences, a mutual matching system and messaging, on a Java/Spring Boot API and a relational database.',
     ),
-    year: '2023 - 2026',
+    year: '2023 - 2024',
     startYear: 2023,
     status: 'archive',
     shots: {
