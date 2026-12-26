@@ -764,6 +764,20 @@ html[data-motion='reduced'] ::view-transition-group(*) {
     calc(var(--reveal-delay, 0ms) + 180ms) backwards;
 }
 
+/* Même rebond pour l’icône d’une carte, quand la carte arrive à l’écran. */
+[data-reveal].is-revealed
+  :is(
+    .card-icon,
+    .cert-icon,
+    .group-icon,
+    .offer-icon,
+    .practice-icon,
+    .strength-icon
+  ) {
+  animation: rail-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1)
+    calc(var(--reveal-delay, 0ms) + 180ms) backwards;
+}
+
 @keyframes rail-pop {
   from {
     opacity: 0;

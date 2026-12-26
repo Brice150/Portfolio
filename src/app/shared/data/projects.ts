@@ -110,6 +110,13 @@ export const projects: Project[] = [
         ),
       },
       {
+        title: l('Un abonnement avec Stripe', 'A subscription through Stripe'),
+        body: l(
+          'Le paiement passe par Stripe Checkout, relié à Firebase par l’extension officielle : aucune donnée bancaire ne transite par l’application. L’abonné gère ensuite son abonnement depuis le portail client de Stripe. Côté administration, je crée les offres et les codes promo, je peux résilier ou relancer un abonnement et je suis les revenus.',
+          'Payment goes through Stripe Checkout, connected to Firebase by the official extension: no card data passes through the application. Subscribers then manage their subscription from the Stripe customer portal. On the admin side, I create offers and promo codes, can cancel or resume a subscription and follow revenue.',
+        ),
+      },
+      {
         title: l('Ce que le projet a apporté', 'What the project brought'),
         body: l(
           'Mener un produit seul de bout en bout, sans product owner pour arbitrer ni tech lead pour valider, oblige à décider vite et à assumer ses choix. C’est aussi le meilleur terrain pour éprouver les nouveautés d’Angular en conditions réelles avant de les proposer en mission, et pour traiter sérieusement des sujets qu’on n’aborde pas toujours en régie : conformité RGPD, hébergement européen des données et chiffrement.',
@@ -276,6 +283,7 @@ export const projects: Project[] = [
         'Médailles par jeu, succès et classement entre amis ou général',
         'Connexion par email, Google ou en invité, liable ensuite sans perte',
         'Application installable et invitations poussées en temps réel',
+        'Emplacements publicitaires AdSense et recueil du consentement en place, pilotés depuis l’administration (publicité pas encore activée)',
         'Interface sur Socle UI, habillée aux couleurs du jeu par quelques jetons',
         'Format, lint, tests ciblés et build rejoués par la CI, puis déploiement automatique sur Firebase',
       ],
@@ -290,6 +298,7 @@ export const projects: Project[] = [
         'Medals per game, achievements and a friends or global leaderboard',
         'Email, Google or guest sign-in, linkable later without loss',
         'Installable application and invitations pushed in real time',
+        'AdSense ad slots and consent collection in place, driven from the admin panel (ads not switched on yet)',
         'Interface on Socle UI, dressed in the game’s colours with a few tokens',
         'Formatting, linting, targeted tests and build replayed by CI, then an automatic deployment to Firebase',
       ],

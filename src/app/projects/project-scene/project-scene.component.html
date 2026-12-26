@@ -1,0 +1,26 @@
+@if (slug() === 'gametime') {
+  <div class="game">
+    <figure>
+      <app-motion-grid
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.grid"
+      />
+      <figcaption>{{ t().projectDetail.scene.grid }}</figcaption>
+    </figure>
+    <figure>
+      <app-motion-draw
+        role="img"
+        [attr.aria-label]="t().projectDetail.scene.drawing"
+      />
+      <figcaption>{{ t().projectDetail.scene.drawing }}</figcaption>
+    </figure>
+  </div>
+} @else if (slug() === 'life-rise') {
+  <figure class="life">
+    <app-life-rise-scene
+      role="img"
+      [attr.aria-label]="t().projectDetail.scene.life"
+    />
+    <figcaption>{{ t().projectDetail.scene.life }}</figcaption>
+  </figure>
+}

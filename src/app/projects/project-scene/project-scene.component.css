@@ -1,0 +1,50 @@
+/* Les jetons de Game Time, repris de sa feuille de style : les deux scènes
+   gardent ses couleurs à l’intérieur du portfolio. */
+.game {
+  --accent: light-dark(#d97706, #f59e0b);
+  --accent-border: light-dark(rgba(180, 83, 9, 0.3), rgba(251, 191, 36, 0.32));
+  --accent-bright: light-dark(#b45309, #fcd34d);
+  --accent-soft: light-dark(rgba(245, 158, 11, 0.16), rgba(251, 191, 36, 0.14));
+  --bg-base: light-dark(#fbf7ef, #12100b);
+  --border-1: light-dark(rgba(38, 29, 12, 0.11), rgba(255, 255, 255, 0.09));
+  --danger: light-dark(#dc2626, #ff6b81);
+  --danger-glow: light-dark(rgba(220, 38, 38, 0.28), rgba(255, 107, 129, 0.35));
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gold: light-dark(#c98a00, #ffc93c);
+  --r-md: 16px;
+  --r-pill: 999px;
+  --speed: 0.28s;
+  --success: light-dark(#15803d, #34d399);
+  --success-border: light-dark(
+    rgba(21, 128, 61, 0.32),
+    rgba(52, 211, 153, 0.4)
+  );
+  --success-glow: light-dark(rgba(21, 128, 61, 0.25), rgba(52, 211, 153, 0.3));
+  --success-soft: light-dark(rgba(21, 128, 61, 0.12), rgba(52, 211, 153, 0.14));
+  --surface-2: light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.08));
+  --surface-3: light-dark(rgba(38, 29, 12, 0.08), rgba(255, 255, 255, 0.13));
+  --surface-solid: light-dark(#ffffff, #1a160e);
+  --text-1: light-dark(#1c1710, #f7f1e6);
+  --text-2: light-dark(rgba(28, 23, 16, 0.68), rgba(247, 241, 230, 0.68));
+  --text-3: light-dark(rgba(28, 23, 16, 0.46), rgba(247, 241, 230, 0.44));
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.life {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+app-motion-grid,
+app-motion-draw {
+  border: 1px solid var(--border-1);
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}

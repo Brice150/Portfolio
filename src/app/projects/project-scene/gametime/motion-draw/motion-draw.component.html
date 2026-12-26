@@ -1,0 +1,43 @@
+<div class="head">
+  <span class="stage-title">À vous de deviner</span>
+  <span class="timer">
+    <app-icon name="clock" size="1em" />
+    {{ seconds() }} s
+  </span>
+</div>
+
+<svg class="canvas" viewBox="0 0 320 196" aria-hidden="true">
+  @for (stroke of strokes; track stroke.d; let i = $index) {
+    <path
+      [attr.d]="stroke.d"
+      pathLength="1"
+      class="stroke {{ stroke.color }}"
+      [class.is-drawn]="i <= current()"
+      [style.transition-duration.ms]="stroke.ms"
+    />
+  }
+  <!-- Recree a chaque trait, la mine repart du debut de son trace. -->
+  @for (index of [current()]; track index) {
+    @if (strokes[index]; as stroke) {
+      <circle
+        class="pen"
+        r="4.5"
+        [style.offset-path]="'path(&quot;' + stroke.d + '&quot;)'"
+        [style.animation-duration.ms]="stroke.ms"
+      />
+    }
+  }
+</svg>
+
+<ul class="guesses">
+  @for (guess of guesses(); track guess.text) {
+    <li class="guess" [class.is-found]="guess.found">
+      <strong>{{ guess.who }}</strong>
+      {{ guess.text }}
+      @if (guess.found) {
+        <app-icon name="check" size="1em" />
+        <span>+2</span>
+      }
+    </li>
+  }
+</ul>

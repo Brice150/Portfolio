@@ -47,4 +47,34 @@ describe('AgentBuildComponent', () => {
     expect(host.querySelectorAll('.cursor').length).toBe(0);
     expect(host.querySelectorAll(`${TARGETS}.is-built`).length).toBe(5);
   });
+
+  it('ne rejoue pas à la deuxième visite', async () => {
+    const first = await setup();
+    await first.advance(5000);
+
+    const second = TestBed.createComponent(AiComponent);
+    second.detectChanges();
+    TestBed.tick();
+    const host = second.nativeElement as HTMLElement;
+
+    expect(host.querySelectorAll('.cursor').length).toBe(0);
+    expect(host.querySelectorAll(`${TARGETS}.is-built`).length).toBe(5);
+  });
+
+  it('affiche la page d’emblée quand les animations sont réduites', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    const { host } = await setup();
+
+    expect(host.querySelectorAll(`${TARGETS}.is-built`).length).toBe(5);
+    vi.unstubAllGlobals();
+  });
+
+  it('ne place aucun curseur quand il n’y a rien à construire', async () => {
+    const { host, advance } = await setup();
+    host.querySelector('app-page-hero')?.remove();
+
+    await advance(700);
+
+    expect(host.querySelectorAll('.cursor').length).toBe(0);
+  });
 });

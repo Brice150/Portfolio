@@ -196,6 +196,11 @@
     "statusWip": "In progress"
   },
   "projectDetail": {
+    "scene": {
+      "life": "Life Rise: move a task, then tick off an activity of the day",
+      "grid": "Game Time: word games",
+      "drawing": "Game Time: live drawing"
+    },
     "breadcrumb": "Breadcrumb",
     "preview": "Interface preview",
     "context": "The context",

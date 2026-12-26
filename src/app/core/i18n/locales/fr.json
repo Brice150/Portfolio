@@ -196,6 +196,11 @@
     "statusWip": "En cours"
   },
   "projectDetail": {
+    "scene": {
+      "life": "Life Rise : déplacer une tâche, puis cocher une activité de la journée",
+      "grid": "Game Time : les jeux de lettres",
+      "drawing": "Game Time : le dessin en direct"
+    },
     "breadcrumb": "Fil d’Ariane",
     "preview": "Aperçu de l’interface",
     "context": "Le contexte",
