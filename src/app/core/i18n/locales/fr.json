@@ -146,18 +146,11 @@
     "benefitsEyebrow": "Apport",
     "benefitsHeading": "Ce que l’équipe y gagne",
     "benefitsLead": "L’objectif n’est pas de produire plus de code, mais de mieux répartir l’attention.",
-    "scene": {
-      "label": "Animation : un ticket Jira devient une interface, relue puis proposée en merge request, en attente de validation humaine.",
-      "ticket": "Ticket Jira",
-      "ticketTitle": "Écran de gestion des parcelles",
-      "build": "Développement",
+    "build": {
+      "development": "Développement",
       "review": "Relecture",
-      "checkRules": "Règles du projet",
-      "checkTests": "Tests",
-      "checkA11y": "Accessibilité",
-      "mr": "Merge request",
-      "mrStatus": "En attente de validation humaine",
-      "replay": "Rejouer"
+      "mergeRequest": "Merge request",
+      "ready": "Page prête"
     }
   },
   "journey": {

@@ -18,7 +18,7 @@ import { IconComponent } from '../shared/components/icon/icon.component';
 import { PageHeroComponent } from '../shared/components/page-hero/page-hero.component';
 import { SectionHeaderComponent } from '../shared/components/section-header/section-header.component';
 import { RevealDirective } from '../shared/directives/reveal.directive';
-import { PipelineSceneComponent } from './pipeline-scene/pipeline-scene.component';
+import { AgentBuildComponent } from './agent-build/agent-build.component';
 
 @Component({
   selector: 'app-ai',
@@ -27,7 +27,7 @@ import { PipelineSceneComponent } from './pipeline-scene/pipeline-scene.componen
     SectionHeaderComponent,
     IconComponent,
     RevealDirective,
-    PipelineSceneComponent,
+    AgentBuildComponent,
   ],
   templateUrl: './ai.component.html',
   styleUrl: './ai.component.css',
