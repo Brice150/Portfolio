@@ -15,8 +15,8 @@ export const skillGroups: SkillGroup[] = [
         name: l('Angular', 'Angular'),
         level: 95,
         note: l(
-          'Versions 12 à 21. Architecture par features, lazy loading, signals, formulaires réactifs typés, SSR et prerendering.',
-          'Versions 12 to 21. Feature-based architecture, lazy loading, signals, typed reactive forms, SSR and prerendering.',
+          'Versions 12 à 22. Architecture par features, lazy loading, signals, formulaires réactifs typés, SSR et prerendering.',
+          'Versions 12 to 22. Feature-based architecture, lazy loading, signals, typed reactive forms, SSR and prerendering.',
         ),
       },
       {
@@ -74,8 +74,8 @@ export const skillGroups: SkillGroup[] = [
         name: l('Tests front (Vitest, Playwright)', 'Front-end testing'),
         level: 84,
         note: l(
-          'Vitest pour les composants, les services et les guards, Playwright pour les parcours complets. Sur mes applications, un plancher d’au moins 95 % de couverture, vérifié par la suite complète ; sur chaque pull request, la CI lance les tests des fichiers touchés.',
-          'Vitest for components, services and guards, Playwright for full journeys. On my applications, a coverage floor of at least 95%, checked by the full suite; on every pull request, CI runs the tests for the files touched.',
+          'Vitest pour les composants, les services et les guards, Playwright pour les parcours complets. Sur mes applications, un plancher d’au moins 90 % de couverture, vérifié par la suite complète ; sur chaque pull request, la CI lance les tests des fichiers touchés.',
+          'Vitest for components, services and guards, Playwright for full journeys. On my applications, a coverage floor of at least 90%, checked by the full suite; on every pull request, CI runs the tests for the files touched.',
         ),
       },
       {
