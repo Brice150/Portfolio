@@ -4,79 +4,89 @@
   <app-highlight-grid [items]="highlights" />
 </section>
 
-<app-tech-marquee [items]="technologies()" [label]="t().home.marqueeLabel" />
+@defer (on immediate; hydrate on viewport) {
+  <app-tech-marquee [items]="technologies()" [label]="t().home.marqueeLabel" />
+}
 
-<section id="profil" class="section shell">
-  <app-profile-intro />
-</section>
+@defer (on immediate; hydrate on viewport) {
+  <section id="profil" class="section shell">
+    <app-profile-intro />
+  </section>
+}
 
-<section class="section shell">
-  <div class="ai card-hover card-hover--line-top" appReveal>
+@defer (on immediate; hydrate on viewport) {
+  <section class="section shell">
+    <div class="ai card-hover card-hover--line-top" appReveal>
+      <app-section-header
+        [eyebrow]="t().home.aiEyebrow"
+        [heading]="t().home.aiHeading"
+        [lead]="t().home.aiLead"
+      />
+
+      <ol class="ai-agents">
+        @for (agent of agents; track agent.id; let i = $index) {
+          <li class="ai-agent">
+            <span class="ai-icon" aria-hidden="true">
+              <app-icon [name]="agent.icon" size="1.15em" />
+            </span>
+            <div>
+              <h3>{{ tr(agent.name) }}</h3>
+              <p>{{ tr(agent.tagline) }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+
+      <a routerLink="/ia" uiButton variant="primary">
+        <span>{{ t().home.aiSee }}</span>
+        <app-icon name="arrow-right" size="1.05em" />
+      </a>
+    </div>
+  </section>
+}
+
+@defer (on immediate; hydrate on viewport) {
+  <section class="section shell" aria-labelledby="principes-titre">
     <app-section-header
-      [eyebrow]="t().home.aiEyebrow"
-      [heading]="t().home.aiHeading"
-      [lead]="t().home.aiLead"
+      [eyebrow]="t().home.principlesEyebrow"
+      [heading]="t().home.principlesHeading"
+      [lead]="t().home.principlesLead"
+      centered
     />
 
-    <ol class="ai-agents">
-      @for (agent of agents; track agent.id; let i = $index) {
-        <li class="ai-agent">
-          <span class="ai-icon" aria-hidden="true">
-            <app-icon [name]="agent.icon" size="1.15em" />
+    <ul class="principles">
+      @for (principle of principles; track principle.icon; let i = $index) {
+        <li class="principle card-hover" [appReveal]="i * 90">
+          <span class="principle-icon" aria-hidden="true">
+            <app-icon [name]="principle.icon" size="1.2em" />
           </span>
+          <h3>{{ tr(principle.title) }}</h3>
+          <p class="justified">{{ tr(principle.description) }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+@defer (on immediate; hydrate on viewport) {
+  <section class="section shell">
+    <app-section-header
+      [eyebrow]="t().home.collaborationEyebrow"
+      [heading]="tr(collaboration.title)"
+      [lead]="t().home.collaborationLead"
+      centered
+    />
+
+    <ul class="collab">
+      @for (point of collaboration.points; track point.icon; let i = $index) {
+        <li class="collab-item card-hover" [appReveal]="i * 80">
+          <app-icon [name]="point.icon" size="1.2em" />
           <div>
-            <h3>{{ tr(agent.name) }}</h3>
-            <p>{{ tr(agent.tagline) }}</p>
+            <h3>{{ tr(point.title) }}</h3>
+            <p class="justified">{{ tr(point.text) }}</p>
           </div>
         </li>
       }
-    </ol>
-
-    <a routerLink="/ia" uiButton variant="primary">
-      <span>{{ t().home.aiSee }}</span>
-      <app-icon name="arrow-right" size="1.05em" />
-    </a>
-  </div>
-</section>
-
-<section class="section shell" aria-labelledby="principes-titre">
-  <app-section-header
-    [eyebrow]="t().home.principlesEyebrow"
-    [heading]="t().home.principlesHeading"
-    [lead]="t().home.principlesLead"
-    centered
-  />
-
-  <ul class="principles">
-    @for (principle of principles; track principle.icon; let i = $index) {
-      <li class="principle card-hover" [appReveal]="i * 90">
-        <span class="principle-icon" aria-hidden="true">
-          <app-icon [name]="principle.icon" size="1.2em" />
-        </span>
-        <h3>{{ tr(principle.title) }}</h3>
-        <p class="justified">{{ tr(principle.description) }}</p>
-      </li>
-    }
-  </ul>
-</section>
-
-<section class="section shell">
-  <app-section-header
-    [eyebrow]="t().home.collaborationEyebrow"
-    [heading]="tr(collaboration.title)"
-    [lead]="t().home.collaborationLead"
-    centered
-  />
-
-  <ul class="collab">
-    @for (point of collaboration.points; track point.icon; let i = $index) {
-      <li class="collab-item card-hover" [appReveal]="i * 80">
-        <app-icon [name]="point.icon" size="1.2em" />
-        <div>
-          <h3>{{ tr(point.title) }}</h3>
-          <p class="justified">{{ tr(point.text) }}</p>
-        </div>
-      </li>
-    }
-  </ul>
-</section>
+    </ul>
+  </section>
+}

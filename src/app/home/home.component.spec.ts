@@ -7,6 +7,8 @@ import { HomeComponent } from './home.component';
 describe('HomeComponent', () => {
   it('assemble les sections de la page d’accueil', async () => {
     const fixture = await mount(HomeComponent);
+    // Les blocs différés chargent leurs composants avant de s'afficher.
+    await fixture.whenStable();
     const host = fixture.nativeElement as HTMLElement;
 
     expect(host.querySelector('app-hero')).toBeTruthy();
