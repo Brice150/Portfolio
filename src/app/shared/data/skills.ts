@@ -50,8 +50,8 @@ export const skillGroups: SkillGroup[] = [
         ),
         level: 85,
         note: l(
-          'Socle UI : 66 composants Angular accessibles, jetons en trois couches, thèmes clair et sombre avec light-dark(), un point d’entrée par composant, Storybook et versionnement sémantique. Partagé par Life Rise et Game Time.',
-          'Socle UI: 66 accessible Angular components, three layers of tokens, light and dark themes with light-dark(), one entry point per component, Storybook and semantic versioning. Shared by Life Rise and Game Time.',
+          'Socle UI : 66 composants Angular accessibles, jetons en trois couches, thèmes clair et sombre avec light-dark(), un point d’entrée par composant, Storybook et versionnement sémantique. Partagé par mes cinq applications.',
+          'Socle UI: 66 accessible Angular components, three layers of tokens, light and dark themes with light-dark(), one entry point per component, Storybook and semantic versioning. Shared by my five applications.',
         ),
       },
       {

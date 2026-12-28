@@ -8,7 +8,7 @@
     <div class="cards">
       <div class="card">
         <span class="line short"></span><span class="line"></span>
-        <span class="button">Bouton</span>
+        <span class="button" data-save>Enregistrer</span>
       </div>
       <div class="card">
         <span class="line short"></span><span class="line"></span>
@@ -19,6 +19,36 @@
         <span class="tag">Puce</span>
       </div>
     </div>
+
+    <div class="panel">
+      <div class="tabs">
+        <span [class.is-current]="tab() === 'tasks'">Tâches</span>
+        <span data-charts [class.is-current]="tab() === 'charts'"
+          >Graphiques</span
+        >
+      </div>
+
+      @if (tab() === 'tasks') {
+        <ul class="rows">
+          @for (width of [70, 55, 82]; track width) {
+            <li><i></i><span class="line" [style.width.%]="width"></span></li>
+          }
+        </ul>
+      } @else {
+        <div class="charts">
+          <span class="donut"></span>
+          <span class="bars">
+            @for (height of [45, 70, 55, 90, 65, 80]; track $index) {
+              <i [style.height.%]="height"></i>
+            }
+          </span>
+        </div>
+      }
+    </div>
+
+    @if (saved()) {
+      <p class="toast">✓ Modifications enregistrées</p>
+    }
 
     @if (open()) {
       <div class="backdrop"></div>
