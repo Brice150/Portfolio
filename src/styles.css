@@ -851,12 +851,17 @@ ngx-sonner-toaster [data-sonner-toast][data-styled='true'] [data-close-button] {
   transform: none;
 }
 
-ngx-sonner-toaster [data-sonner-toast][data-styled='true'] [data-close-button]:hover {
+ngx-sonner-toaster
+  [data-sonner-toast][data-styled='true']
+  [data-close-button]:hover {
   background: var(--accent-soft);
   color: var(--text);
 }
 
-ngx-sonner-toaster [data-sonner-toast][data-styled='true'] [data-close-button] svg {
+ngx-sonner-toaster
+  [data-sonner-toast][data-styled='true']
+  [data-close-button]
+  svg {
   width: 14px;
   height: 14px;
 }
