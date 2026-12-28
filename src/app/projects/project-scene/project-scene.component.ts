@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { MotionDrawComponent } from './gametime/motion-draw/motion-draw.component';
 import { MotionGridComponent } from './gametime/motion-grid/motion-grid.component';
@@ -30,7 +24,6 @@ import { SocleUiSceneComponent } from './socle-ui/socle-ui-scene.component';
   ],
   templateUrl: './project-scene.component.html',
   styleUrl: './project-scene.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectSceneComponent {
   readonly slug = input.required<string>();

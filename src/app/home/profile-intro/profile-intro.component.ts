@@ -1,5 +1,5 @@
 import { ButtonComponent } from '@brice150/socle-ui/button';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { profile, profileFacts } from '../../shared/data/profile';
 import { LanguageService } from '../../core/services/language.service';
@@ -20,7 +20,6 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   ],
   templateUrl: './profile-intro.component.html',
   styleUrl: './profile-intro.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfileIntroComponent {
   private readonly languageService = inject(LanguageService);

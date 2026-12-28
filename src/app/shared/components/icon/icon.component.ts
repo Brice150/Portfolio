@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { ICONS, IconDefinition } from '../../data/icons';
 import { IconName } from '../../../core/interfaces/icon';
 
@@ -12,7 +7,6 @@ import { IconName } from '../../../core/interfaces/icon';
   selector: 'app-icon',
   templateUrl: './icon.component.html',
   styleUrl: './icon.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'app-icon' },
 })
 export class IconComponent {

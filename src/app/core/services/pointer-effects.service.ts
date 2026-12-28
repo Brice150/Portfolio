@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { PLATFORM_ID, inject, Service } from '@angular/core';
 import { ThemeService } from './theme.service';
 
 /**
@@ -8,7 +8,7 @@ import { ThemeService } from './theme.service';
  * posées sur le fond seul, jamais sur la racine : une variable héritée
  * modifiée à chaque image forcerait le recalcul des styles de toute la page.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class PointerEffectsService {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));

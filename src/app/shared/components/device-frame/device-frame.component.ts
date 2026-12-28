@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   OnDestroy,
@@ -26,7 +25,6 @@ const MIN_SCROLLABLE = 48;
   imports: [IconComponent],
   templateUrl: './device-frame.component.html',
   styleUrl: './device-frame.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.is-desktop]': 'variant() === "desktop"',
     '[class.is-phone]': 'variant() === "phone"',

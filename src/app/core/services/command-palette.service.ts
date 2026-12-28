@@ -1,7 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+import { signal, Service } from '@angular/core';
 
 /** État d'ouverture de la palette, partagé entre l'entête et la palette. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class CommandPaletteService {
   readonly isOpen = signal(false);
 

@@ -8,7 +8,13 @@
     @if (phase() === 'chat') {
       <div class="chat">
         <div class="who">
-          <img src="assets/images/projects/pickme-scene.webp" alt="" />
+          <img
+            ngSrc="assets/images/projects/pickme-scene.webp"
+            alt=""
+            width="480"
+            height="447"
+            loading="eager"
+          />
           <strong>Alice</strong>
         </div>
         <div class="messages">
@@ -28,7 +34,13 @@
       </div>
     } @else {
       <div class="card" [class.is-liked]="phase() !== 'card'">
-        <img src="assets/images/projects/pickme-scene.webp" alt="" />
+        <img
+          ngSrc="assets/images/projects/pickme-scene.webp"
+          alt=""
+          width="480"
+          height="447"
+          loading="eager"
+        />
         @if (phase() === 'liked') {
           <span class="stamp">LIKE</span>
         }
@@ -43,7 +55,13 @@
       </div>
       @if (phase() === 'match') {
         <div class="match">
-          <img src="assets/images/projects/pickme-scene.webp" alt="" />
+          <img
+            ngSrc="assets/images/projects/pickme-scene.webp"
+            alt=""
+            width="480"
+            height="447"
+            loading="eager"
+          />
           <p class="headline">It’s a match!</p>
           <p>You and Alice liked each other.</p>
           <span class="button" data-write>Send a message</span>

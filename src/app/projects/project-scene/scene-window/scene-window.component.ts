@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
+import { Component, ElementRef, inject, input, signal } from '@angular/core';
 import type { MotionStep } from '../motion-player';
 
 export const TRAVEL = 800;
@@ -18,7 +11,6 @@ export const TRAVEL = 800;
   selector: 'app-scene-window',
   templateUrl: './scene-window.component.html',
   styleUrl: './scene-window.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneWindowComponent {
   readonly url = input.required<string>();

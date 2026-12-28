@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -23,7 +18,6 @@ const TYPING = 30;
   imports: [SceneWindowComponent],
   templateUrl: './company-scene.component.html',
   styleUrl: './company-scene.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CompanySceneComponent implements MotionScript {
   readonly page = signal<'home' | 'jobs' | 'contact'>('home');

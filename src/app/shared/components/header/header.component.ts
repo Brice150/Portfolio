@@ -1,13 +1,7 @@
+import { NgOptimizedImage } from '@angular/common';
 import { DOCUMENT } from '@angular/common';
 import { A11yModule } from '@angular/cdk/a11y';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  HostListener,
-  afterNextRender,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, afterNextRender, inject, signal } from '@angular/core';
 import {
   NavigationEnd,
   Router,
@@ -33,11 +27,16 @@ import { SettingsPanelComponent } from '../settings-panel/settings-panel.compone
     IconComponent,
     LanguageSwitcherComponent,
     SettingsPanelComponent,
+    NgOptimizedImage,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { id: 'haut-de-page', tabindex: '-1' },
+  host: {
+    '(document:scroll)': 'onScroll()',
+    '(document:keydown.escape)': 'onEscape()',
+    id: 'haut-de-page',
+    tabindex: '-1',
+  },
 })
 export class HeaderComponent {
   private readonly languageService = inject(LanguageService);
@@ -82,7 +81,6 @@ export class HeaderComponent {
     this.palette.open();
   }
 
-  @HostListener('document:scroll')
   onScroll(): void {
     const view = this.document.defaultView;
     if (!view) return;
@@ -95,7 +93,6 @@ export class HeaderComponent {
     this.progress.set(height > 0 ? Math.min(100, (offset / height) * 100) : 0);
   }
 
-  @HostListener('document:keydown.escape')
   onEscape(): void {
     if (this.menuOpen()) this.closeMenu();
   }

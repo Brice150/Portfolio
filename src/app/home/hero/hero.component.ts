@@ -1,6 +1,6 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ButtonComponent } from '@brice150/socle-ui/button';
 import {
-  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   afterNextRender,
@@ -33,10 +33,10 @@ const ROTATION_INTERVAL = 3200;
     CopyTextDirective,
     TiltDirective,
     ScrambleTextComponent,
+    NgOptimizedImage,
   ],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroComponent implements OnDestroy {
   private readonly languageService = inject(LanguageService);

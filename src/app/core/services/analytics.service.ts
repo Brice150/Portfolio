@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { DestroyRef, Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { DestroyRef, PLATFORM_ID, inject, Service } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
@@ -29,7 +29,7 @@ export const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
  * vues, clics), sans cookie, sans identifiant ni adresse IP. Un clic est
  * compté sur tout élément portant `data-track="clé"`.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AnalyticsService {
   private readonly backend = inject(ANALYTICS_BACKEND);
   private readonly document = inject(DOCUMENT);

@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, computed, signal, viewChild } from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -37,7 +31,6 @@ export type BobPhase = 'typing' | 'thinking' | 'asking' | 'done';
   imports: [SceneWindowComponent],
   templateUrl: './life-rise-scene.component.html',
   styleUrl: './life-rise-scene.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LifeRiseSceneComponent implements MotionScript {
   readonly page = signal<'tasks' | 'bob'>('bob');

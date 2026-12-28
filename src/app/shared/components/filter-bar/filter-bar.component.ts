@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { IconName } from '../../../core/interfaces/icon';
 import { IconComponent } from '../icon/icon.component';
 
@@ -19,7 +14,6 @@ export interface FilterOption {
   imports: [IconComponent],
   templateUrl: './filter-bar.component.html',
   styleUrl: './filter-bar.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterBarComponent {
   readonly options = input.required<FilterOption[]>();

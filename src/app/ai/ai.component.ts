@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  inject,
-} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {
   agentBenefits,
   agentGuardrails,
@@ -31,7 +26,6 @@ import { AgentBuildComponent } from './agent-build/agent-build.component';
   ],
   templateUrl: './ai.component.html',
   styleUrl: './ai.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AiComponent implements OnInit {
   private readonly seoService = inject(SeoService);

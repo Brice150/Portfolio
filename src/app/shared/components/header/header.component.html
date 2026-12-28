@@ -12,13 +12,12 @@
       "
     >
       <img
-        [src]="imagePath + 'logo.webp'"
+        [ngSrc]="imagePath + 'logo.webp'"
         alt=""
         class="avatar"
         width="76"
         height="76"
-        fetchpriority="high"
-        decoding="async"
+        priority
       />
       <span class="brand-text">
         <span class="brand-name">{{ profile.fullName }}</span>

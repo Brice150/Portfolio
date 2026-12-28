@@ -1,9 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { Component, signal, viewChild } from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -23,10 +19,9 @@ export type PickMePhase = 'card' | 'liked' | 'match' | 'chat';
  */
 @Component({
   selector: 'app-pickme-scene',
-  imports: [SceneWindowComponent],
+  imports: [SceneWindowComponent, NgOptimizedImage],
   templateUrl: './pickme-scene.component.html',
   styleUrl: './pickme-scene.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PickmeSceneComponent implements MotionScript {
   readonly phase = signal<PickMePhase>('card');

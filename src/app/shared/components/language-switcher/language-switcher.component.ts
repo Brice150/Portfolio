@@ -1,8 +1,6 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
-  HostListener,
   Injector,
   afterNextRender,
   inject,
@@ -16,11 +14,14 @@ import { FlagComponent } from '../flag/flag.component';
 
 /** Popover fait main plutôt que l'overlay du CDK : l'entête pèse sur le bundle initial. */
 @Component({
+  host: {
+    '(document:click)': 'onDocumentClick($event)',
+    '(keydown)': 'onKeydown($event)',
+  },
   selector: 'app-language-switcher',
   imports: [IconComponent, FlagComponent],
   templateUrl: './language-switcher.component.html',
   styleUrl: './language-switcher.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageSwitcherComponent {
   private readonly languageService = inject(LanguageService);
@@ -37,7 +38,6 @@ export class LanguageSwitcherComponent {
   readonly t = this.languageService.t;
   readonly format = this.languageService.format;
 
-  @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     if (!this.open()) return;
 
@@ -45,7 +45,6 @@ export class LanguageSwitcherComponent {
     if (!target.closest('app-language-switcher')) this.close();
   }
 
-  @HostListener('keydown', ['$event'])
   onKeydown(event: KeyboardEvent): void {
     if (!this.open()) return;
 

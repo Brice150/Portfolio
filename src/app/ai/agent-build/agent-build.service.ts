@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
 /** La construction ne se joue qu’une fois par chargement du site. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AgentBuildMemory {
   played = false;
 }
