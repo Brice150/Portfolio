@@ -177,8 +177,8 @@ export const projects: Project[] = [
       'Treize jeux multijoueur en cinq familles, joués dans un salon à code : devinettes, imposteur, dessin, mots et jeux en vrai, avec des réponses arbitrées côté serveur.',
       'Thirteen multiplayer games in five families, played in a code-protected room: guessing, impostor, drawing, word and in-person games, with answers arbitrated server-side.',
     ),
-    year: '2023 - 2026',
-    startYear: 2023,
+    year: '2024 - 2026',
+    startYear: 2024,
     status: 'live',
     shots: {
       desktop: 'projects/gametime-desktop.webp',
@@ -212,8 +212,8 @@ export const projects: Project[] = [
       },
     ],
     context: l(
-      'Game Time est né en 2023 comme un Motus en ligne à deux joueurs. La refonte de 2025-2026 en a fait un jeu de soirée : treize jeux dans cinq familles, des parties dont l’issue ne dépend plus de ce que le navigateur déclare, et une application installable qui se met à jour sans interrompre une manche.',
-      'Game Time started in 2023 as an online word game for two players. The 2025-2026 rewrite turned it into a party game: thirteen games in five families, sessions whose outcome no longer depends on the browser, and an installable application that updates without interrupting a round.',
+      'Game Time est né en 2024 comme un Motus en ligne à deux joueurs. La refonte de 2025-2026 en a fait un jeu de soirée : treize jeux dans cinq familles, des parties dont l’issue ne dépend plus de ce que le navigateur déclare, et une application installable qui se met à jour sans interrompre une manche.',
+      'Game Time started in 2024 as an online word game for two players. The 2025-2026 rewrite turned it into a party game: thirteen games in five families, sessions whose outcome no longer depends on the browser, and an installable application that updates without interrupting a round.',
     ),
     sections: [
       {
@@ -322,8 +322,8 @@ export const projects: Project[] = [
       'Le site d’une agence immobilière fictive, avec carte de visite interactive, contact et recrutement : tout ce qu’il affiche est une donnée, remplaçable sans toucher au code.',
       'The website of a fictional estate agency, with an interactive business card, contact and careers pages: everything it shows is data, replaceable without touching the code.',
     ),
-    year: '2025 - 2026',
-    startYear: 2025,
+    year: '2023',
+    startYear: 2023,
     status: 'live',
     shots: {
       desktop: 'projects/company-desktop.webp',
