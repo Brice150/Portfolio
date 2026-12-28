@@ -33,7 +33,6 @@ const PORT = 9333;
 const TARGETS = [
   { slug: 'life-rise', url: 'https://life-rise.web.app/' },
   { slug: 'gametime', url: 'https://game-time-64133.web.app/' },
-  { slug: 'pickme', url: 'https://pick-me-site.web.app/' },
   { slug: 'company', url: 'https://vitrine-immo.web.app/' },
   { slug: 'portfolio', url: 'http://localhost:4200/' },
 ];
