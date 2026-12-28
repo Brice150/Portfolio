@@ -66,10 +66,10 @@ describe('ProjectDetailComponent', () => {
     expect(textOf(fixture)).toContain(fixture.componentInstance.tr(liveLabel!));
   });
 
-  it('classe Socle UI entre le portfolio et Life Rise', () => {
+  it('place Socle UI en tête, avant le portfolio et Life Rise', () => {
     const slugs = projectsByDate().map((project) => project.slug);
 
-    expect(slugs.slice(0, 3)).toEqual(['portfolio', 'socle-ui', 'life-rise']);
+    expect(slugs.slice(0, 3)).toEqual(['socle-ui', 'portfolio', 'life-rise']);
   });
 
   it('termine par Pick Me et le site d’entreprise', () => {

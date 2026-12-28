@@ -502,89 +502,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'portfolio',
-    name: l('Ce portfolio', 'This portfolio'),
-    tagline: l(
-      'Un site qui applique à lui-même ce qu’il met en avant',
-      'A site that applies to itself what it advocates',
-    ),
-    summary: l(
-      'Une vitrine technique autant qu’un CV : pages prérendues, détection de changement sans Zone.js et accessibilité traitée dès la conception.',
-      'A technical showcase as much as a CV: prerendered pages, change detection without Zone.js and accessibility handled from the design stage.',
-    ),
-    year: '2026',
-    startYear: 2026,
-    status: 'live',
-    shots: {
-      desktop: 'projects/portfolio-desktop.webp',
-      mobile: 'projects/portfolio-mobile.webp',
-    },
-    stack: ['Angular', 'TypeScript', 'Socle UI'],
-    facts: [
-      {
-        label: l('Durée (temps libre)', 'Duration (spare time)'),
-        value: l('2 semaines', '2 weeks'),
-      },
-      { label: l('Thèmes', 'Themes'), value: l('8 variantes', '8 variants') },
-      {
-        label: l('Détection', 'Detection'),
-        value: l('Zoneless + OnPush', 'Zoneless + OnPush'),
-      },
-      { label: l('Référentiel', 'Standard'), value: l('RGAA', 'RGAA') },
-    ],
-    context: l(
-      'Un portfolio de développeur est le seul projet dont le visiteur inspectera le code source, l’onglet réseau et parfois le score Lighthouse. Il devait donc démontrer, sur lui-même, les pratiques défendues en mission.',
-      'A developer’s portfolio is the one project whose source, network tab and sometimes Lighthouse score the visitor will actually inspect. It therefore had to demonstrate, on itself, the practices defended on assignment.',
-    ),
-    sections: [
-      {
-        title: l('Zoneless et signals', 'Zoneless and signals'),
-        body: l(
-          'L’application tourne sans Zone.js : l’état est porté par des signals et tous les composants sont en stratégie OnPush. Le résultat est un bundle plus léger et une détection de changement prévisible. C’est le parti pris que je tiens sur l’ensemble de mes développements personnels.',
-          'The application runs without Zone.js: state is carried by signals and every component uses the OnPush strategy. The result is a lighter bundle and predictable change detection. It is the stance I hold across all my personal work.',
-        ),
-      },
-      {
-        title: l('Le contenu avant le JavaScript', 'Content before JavaScript'),
-        body: l(
-          'Chaque route, fiches projet comprises, est générée en HTML au moment du build. Firebase Hosting ne sert que des fichiers statiques, le contenu est visible immédiatement et indexable, puis l’application prend le relais côté navigateur.',
-          'Every route, project case studies included, is generated as HTML at build time. Firebase Hosting serves nothing but static files, the content is visible immediately and indexable, and the application then takes over in the browser.',
-        ),
-      },
-      {
-        title: l(
-          'Accessibilité dès la conception',
-          'Accessibility from the design stage',
-        ),
-        body: l(
-          'Structure sémantique, lien d’évitement, navigation clavier complète, contrastes vérifiés, préférences de mouvement respectées, et un panneau de réglages qui laisse la main au visiteur sur le thème, la couleur d’accent et les animations. Les règles d’accessibilité des templates sont vérifiées par ESLint à chaque build.',
-          'Semantic structure, a skip link, full keyboard navigation, verified contrast, motion preferences honoured, and a settings panel that hands the visitor control over theme, accent colour and animations. Template accessibility rules are checked by ESLint on every build.',
-        ),
-      },
-    ],
-    features: ll(
-      [
-        'Thème clair, sombre ou système, avec 4 couleurs d’accent',
-        'Réglage des animations, mémorisé entre les visites',
-        'Maquettes desktop et mobile réellement défilables',
-        'Routes prérendues, dont les fiches projet générées à partir des données',
-        'Aucune dépendance d’icônes ni de carrousel : tout est fait main',
-        'Tests, lint et build rejoués par la CI à chaque push, puis déploiement automatique sur Firebase',
-      ],
-      [
-        'Light, dark or system theme, with 4 accent colours',
-        'Animation setting, remembered between visits',
-        'Desktop and mobile mock-ups that genuinely scroll',
-        'Prerendered routes, including project pages generated from the data',
-        'No icon or carousel dependency: everything is hand-made',
-        'Tests, linting and build replayed by CI on every push, then an automatic deployment to Firebase',
-      ],
-    ),
-    links: {
-      github: 'https://github.com/Brice150/Portfolio',
-    },
-  },
-  {
     slug: 'socle-ui',
     name: l('Socle UI', 'Socle UI'),
     tagline: l(
@@ -715,6 +632,89 @@ export const projects: Project[] = [
       liveLabel: l('Voir le Storybook', 'Open the Storybook'),
       github: 'https://github.com/Brice150/Socle-UI',
       npm: 'https://www.npmjs.com/package/@brice150/socle-ui',
+    },
+  },
+  {
+    slug: 'portfolio',
+    name: l('Ce portfolio', 'This portfolio'),
+    tagline: l(
+      'Un site qui applique à lui-même ce qu’il met en avant',
+      'A site that applies to itself what it advocates',
+    ),
+    summary: l(
+      'Une vitrine technique autant qu’un CV : pages prérendues, détection de changement sans Zone.js et accessibilité traitée dès la conception.',
+      'A technical showcase as much as a CV: prerendered pages, change detection without Zone.js and accessibility handled from the design stage.',
+    ),
+    year: '2026',
+    startYear: 2026,
+    status: 'live',
+    shots: {
+      desktop: 'projects/portfolio-desktop.webp',
+      mobile: 'projects/portfolio-mobile.webp',
+    },
+    stack: ['Angular', 'TypeScript', 'Socle UI'],
+    facts: [
+      {
+        label: l('Durée (temps libre)', 'Duration (spare time)'),
+        value: l('2 semaines', '2 weeks'),
+      },
+      { label: l('Thèmes', 'Themes'), value: l('8 variantes', '8 variants') },
+      {
+        label: l('Détection', 'Detection'),
+        value: l('Zoneless + OnPush', 'Zoneless + OnPush'),
+      },
+      { label: l('Référentiel', 'Standard'), value: l('RGAA', 'RGAA') },
+    ],
+    context: l(
+      'Un portfolio de développeur est le seul projet dont le visiteur inspectera le code source, l’onglet réseau et parfois le score Lighthouse. Il devait donc démontrer, sur lui-même, les pratiques défendues en mission.',
+      'A developer’s portfolio is the one project whose source, network tab and sometimes Lighthouse score the visitor will actually inspect. It therefore had to demonstrate, on itself, the practices defended on assignment.',
+    ),
+    sections: [
+      {
+        title: l('Zoneless et signals', 'Zoneless and signals'),
+        body: l(
+          'L’application tourne sans Zone.js : l’état est porté par des signals et tous les composants sont en stratégie OnPush. Le résultat est un bundle plus léger et une détection de changement prévisible. C’est le parti pris que je tiens sur l’ensemble de mes développements personnels.',
+          'The application runs without Zone.js: state is carried by signals and every component uses the OnPush strategy. The result is a lighter bundle and predictable change detection. It is the stance I hold across all my personal work.',
+        ),
+      },
+      {
+        title: l('Le contenu avant le JavaScript', 'Content before JavaScript'),
+        body: l(
+          'Chaque route, fiches projet comprises, est générée en HTML au moment du build. Firebase Hosting ne sert que des fichiers statiques, le contenu est visible immédiatement et indexable, puis l’application prend le relais côté navigateur.',
+          'Every route, project case studies included, is generated as HTML at build time. Firebase Hosting serves nothing but static files, the content is visible immediately and indexable, and the application then takes over in the browser.',
+        ),
+      },
+      {
+        title: l(
+          'Accessibilité dès la conception',
+          'Accessibility from the design stage',
+        ),
+        body: l(
+          'Structure sémantique, lien d’évitement, navigation clavier complète, contrastes vérifiés, préférences de mouvement respectées, et un panneau de réglages qui laisse la main au visiteur sur le thème, la couleur d’accent et les animations. Les règles d’accessibilité des templates sont vérifiées par ESLint à chaque build.',
+          'Semantic structure, a skip link, full keyboard navigation, verified contrast, motion preferences honoured, and a settings panel that hands the visitor control over theme, accent colour and animations. Template accessibility rules are checked by ESLint on every build.',
+        ),
+      },
+    ],
+    features: ll(
+      [
+        'Thème clair, sombre ou système, avec 4 couleurs d’accent',
+        'Réglage des animations, mémorisé entre les visites',
+        'Maquettes desktop et mobile réellement défilables',
+        'Routes prérendues, dont les fiches projet générées à partir des données',
+        'Aucune dépendance d’icônes ni de carrousel : tout est fait main',
+        'Tests, lint et build rejoués par la CI à chaque push, puis déploiement automatique sur Firebase',
+      ],
+      [
+        'Light, dark or system theme, with 4 accent colours',
+        'Animation setting, remembered between visits',
+        'Desktop and mobile mock-ups that genuinely scroll',
+        'Prerendered routes, including project pages generated from the data',
+        'No icon or carousel dependency: everything is hand-made',
+        'Tests, linting and build replayed by CI on every push, then an automatic deployment to Firebase',
+      ],
+    ),
+    links: {
+      github: 'https://github.com/Brice150/Portfolio',
     },
   },
 ];
