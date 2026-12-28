@@ -170,7 +170,3 @@ diluerait le chiffre.
 Chaque push et chaque pull request déclenchent un job unique : installation,
 vérification du formatage Prettier, ESLint, tests, puis build de production. Un
 nouveau push sur une branche annule le run encore en cours.
-
-Dependabot suit les dépendances npm et les actions GitHub, groupées par famille.
-Les majors d'Angular en sont exclus : ils se migrent avec `ng update`, pas en
-fusionnant un bot.
