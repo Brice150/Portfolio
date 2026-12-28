@@ -145,6 +145,13 @@ export const fr = {
   online: 'En ligne',
   projects: [
     [
+      'Socle UI',
+      '2026',
+      'https://brice150.github.io/Socle-UI/',
+      'Design system publié sur npm : **66 composants Angular** accessibles (RGAA), thèmes clair et sombre, documentés dans Storybook et partagés par mes cinq applications.',
+      ['Angular CDK', 'Storybook', 'Vitest', 'npm'],
+    ],
+    [
       'Mon portfolio',
       '2026',
       'https://portfolio-brice.web.app/',
@@ -157,13 +164,6 @@ export const fr = {
       'https://life-rise.web.app/',
       'Toute la vie quotidienne dans une seule application : **22 espaces de gestion** reliés par un **assistant conversationnel** qui agit après confirmation. Jusqu’à 4 profils par compte, cache hors ligne et abonnement Stripe.',
       ['Angular', 'Firebase', 'IndexedDB', 'IA générative', 'Stripe'],
-    ],
-    [
-      'Socle UI',
-      '2026',
-      'https://brice150.github.io/Socle-UI/',
-      'Design system publié sur npm : **66 composants Angular** accessibles (RGAA), thèmes clair et sombre, documentés dans Storybook et partagés par mes cinq applications.',
-      ['Angular CDK', 'Storybook', 'Vitest', 'npm'],
     ],
     [
       'Game Time',
@@ -417,6 +417,13 @@ export const en = {
   online: 'Live',
   projects: [
     [
+      'Socle UI',
+      '2026',
+      'https://brice150.github.io/Socle-UI/',
+      'Design system published on npm: **66 accessible Angular components** (RGAA), light and dark themes, documented in Storybook and shared by my five applications.',
+      ['Angular CDK', 'Storybook', 'Vitest', 'npm'],
+    ],
+    [
       'My portfolio',
       '2026',
       'https://portfolio-brice.web.app/',
@@ -429,13 +436,6 @@ export const en = {
       'https://life-rise.web.app/',
       'All of daily life in a single application: **22 management spaces** tied together by a **conversational assistant** that acts after confirmation. Up to 4 profiles per account, offline cache and Stripe subscription.',
       ['Angular', 'Firebase', 'IndexedDB', 'Generative AI', 'Stripe'],
-    ],
-    [
-      'Socle UI',
-      '2026',
-      'https://brice150.github.io/Socle-UI/',
-      'Design system published on npm: **66 accessible Angular components** (RGAA), light and dark themes, documented in Storybook and shared by my five applications.',
-      ['Angular CDK', 'Storybook', 'Vitest', 'npm'],
     ],
     [
       'Game Time',
