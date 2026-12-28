@@ -329,7 +329,7 @@ export const projects: Project[] = [
       desktop: 'projects/company-desktop.webp',
       mobile: 'projects/company-mobile.webp',
     },
-    stack: ['Angular', 'TypeScript', 'Socle UI'],
+    stack: ['Angular', 'TypeScript', 'Socle UI', 'Firebase'],
     facts: [
       { label: l('Nature', 'Nature'), value: l('Site vitrine', 'Showcase') },
       {
@@ -342,7 +342,7 @@ export const projects: Project[] = [
       },
       {
         label: l('Hébergement', 'Hosting'),
-        value: l('GitHub Pages', 'GitHub Pages'),
+        value: l('Firebase', 'Firebase'),
       },
     ],
     context: l(
@@ -385,7 +385,7 @@ export const projects: Project[] = [
         'Formulaire de contact validé, présélectionné selon le profil',
         'Recrutement : offres filtrables par contrat et candidature',
         'Formulaires en démonstration : rien n’est envoyé',
-        'Tests, lint et build rejoués par la CI, puis déploiement automatique sur GitHub Pages',
+        'Tests, lint et build rejoués par la CI, puis déploiement automatique sur Firebase',
       ],
       [
         'Home page with an animated business card and profile-based paths',
@@ -393,11 +393,11 @@ export const projects: Project[] = [
         'Validated contact form, preselected from the profile',
         'Careers: openings filtered by contract, and applications',
         'Demonstration forms: nothing is sent',
-        'Tests, linting and build replayed by CI, then an automatic deployment to GitHub Pages',
+        'Tests, linting and build replayed by CI, then an automatic deployment to Firebase',
       ],
     ),
     links: {
-      live: 'https://brice150.github.io/CARD/',
+      live: 'https://vitrine-entreprise.web.app/',
     },
   },
   {

@@ -93,8 +93,8 @@ déploiement et maintenance.
 - [Site d’entreprise](https://portfolio-brice.web.app/projets/site-entreprise)
   (2025-2026, en ligne) : site vitrine paramétrable (carte de visite interactive,
   contact, recrutement), présenté avec une agence immobilière fictive. Angular,
-  Socle UI, GitHub Pages.
-  Site : https://brice150.github.io/CARD/
+  Socle UI, Firebase Hosting.
+  Site : https://vitrine-entreprise.web.app/
 
 ## Contact
 
