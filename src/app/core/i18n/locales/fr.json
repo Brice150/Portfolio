@@ -200,7 +200,7 @@
       "life": "Life Rise : demander à Bob de créer un événement, puis déplacer une tâche",
       "game": "Game Time : le dessin en direct, puis les jeux de lettres",
       "socle": "Socle UI : la palette de commandes bascule le thème",
-      "simulator": "Simulateur : deux réponses sur le foyer, et l’estimation des aides s’affiche",
+      "company": "Site d’entreprise : la carte de visite se retourne, puis une candidature depuis les offres",
       "portfolio": "Portfolio : des agents IA construisent la page, puis le visiteur choisit sa couleur et sa langue",
       "pickme": "Pick Me : un like, le match, puis le premier message"
     },
@@ -308,7 +308,7 @@
     "aiTitle": "IA appliquée | Brice Lecomte, développeur Angular & Java",
     "aiDescription": "Les 3 agents IA que je conçois chez Open sur GitHub Copilot : développement full-stack depuis le ticket Jira, relecture du code, merge requests GitLab. 2 jours gagnés par semaine.",
     "projectsTitle": "Projets | Brice Lecomte, développeur Angular & Java",
-    "projectsDescription": "6 projets conçus, développés et déployés de bout en bout : un design system Angular accessible, gestion du quotidien, jeux multijoueur, simulateur d’aides et application Full-Stack Java.",
+    "projectsDescription": "6 projets conçus, développés et déployés de bout en bout : un design system Angular accessible, gestion du quotidien, jeux multijoueur, site d’entreprise et application Full-Stack Java.",
     "contactTitle": "Contact | Brice Lecomte, développeur Angular & Java",
     "contactDescription": "Contacter Brice Lecomte, développeur Full-Stack Angular et Java : formulaire, e-mail ou LinkedIn. Réponse sous 48 heures ouvrées.",
     "notFoundTitle": "Page introuvable | Brice Lecomte",

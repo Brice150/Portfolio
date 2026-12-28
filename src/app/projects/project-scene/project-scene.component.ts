@@ -8,11 +8,11 @@ import {
 import { LanguageService } from '../../core/services/language.service';
 import { MotionDrawComponent } from './gametime/motion-draw/motion-draw.component';
 import { MotionGridComponent } from './gametime/motion-grid/motion-grid.component';
+import { CompanySceneComponent } from './company/company-scene.component';
 import { LifeRiseSceneComponent } from './life-rise/life-rise-scene.component';
 import { PickmeSceneComponent } from './pickme/pickme-scene.component';
 import { PortfolioSceneComponent } from './portfolio/portfolio-scene.component';
 import { SceneWindowComponent } from './scene-window/scene-window.component';
-import { SimulatorSceneComponent } from './simulator/simulator-scene.component';
 import { SocleUiSceneComponent } from './socle-ui/socle-ui-scene.component';
 
 /** La démonstration animée d'un projet, dans la même fenêtre pour tous. */
@@ -24,7 +24,7 @@ import { SocleUiSceneComponent } from './socle-ui/socle-ui-scene.component';
     MotionDrawComponent,
     LifeRiseSceneComponent,
     SocleUiSceneComponent,
-    SimulatorSceneComponent,
+    CompanySceneComponent,
     PortfolioSceneComponent,
     PickmeSceneComponent,
   ],
