@@ -12,11 +12,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { toast } from 'ngx-sonner';
 import { IconName } from '../../../core/interfaces/icon';
 import { CommandPaletteService } from '../../../core/services/command-palette.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { ThemeService } from '../../../core/services/theme.service';
-import { ToastService } from '../../../core/services/toast.service';
 import { navItems, profile } from '../../data/profile';
 import { projects } from '../../data/projects';
 import { IconComponent } from '../icon/icon.component';
@@ -80,7 +80,6 @@ export class CommandPaletteComponent {
   private readonly palette = inject(CommandPaletteService);
   private readonly languageService = inject(LanguageService);
   private readonly themeService = inject(ThemeService);
-  private readonly toastService = inject(ToastService);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
@@ -360,7 +359,7 @@ export class CommandPaletteComponent {
     link.href = tr(profile.cv);
     link.download = tr(profile.cvFileName);
     link.click();
-    this.toastService.success(this.t().toast.cvDownloaded);
+    toast.success(this.t().toast.cvDownloaded);
   }
 
   private async copyEmail(): Promise<void> {
@@ -369,9 +368,9 @@ export class CommandPaletteComponent {
       if (!clipboard) throw new Error('Presse-papier indisponible.');
 
       await clipboard.writeText(profile.email);
-      this.toastService.success(this.t().common.emailCopied);
+      toast.success(this.t().common.emailCopied);
     } catch {
-      this.toastService.error(this.t().toast.copyFailed);
+      toast.error(this.t().toast.copyFailed);
     }
   }
 }

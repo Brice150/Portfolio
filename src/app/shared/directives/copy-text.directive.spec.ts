@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ToastService } from '../../core/services/toast.service';
+import { toast } from 'ngx-sonner';
 import { mount } from '../../../testing/mount';
 import { CopyTextDirective } from './copy-text.directive';
 
@@ -28,6 +27,7 @@ afterEach(() => {
 
 describe('CopyTextDirective', () => {
   it('copie la valeur et confirme par un toast', async () => {
+    const success = vi.spyOn(toast, 'success');
     const writeText = vi.fn(() => Promise.resolve());
     stubClipboard(writeText);
 
@@ -36,10 +36,11 @@ describe('CopyTextDirective', () => {
     await fixture.whenStable();
 
     expect(writeText).toHaveBeenCalledWith('contact@exemple.fr');
-    expect(TestBed.inject(ToastService).toasts()[0].tone).toBe('success');
+    expect(success).toHaveBeenCalledOnce();
   });
 
   it('signale l’échec quand aucun mécanisme de copie n’aboutit', async () => {
+    const error = vi.spyOn(toast, 'error');
     stubClipboard(() => Promise.reject(new Error('refusé')));
     Object.defineProperty(document, 'execCommand', {
       value: () => false,
@@ -50,10 +51,11 @@ describe('CopyTextDirective', () => {
     (fixture.nativeElement as HTMLElement).querySelector('button')?.click();
     await fixture.whenStable();
 
-    expect(TestBed.inject(ToastService).toasts()[0].tone).toBe('error');
+    expect(error).toHaveBeenCalledOnce();
   });
 
   it('retombe sur la méthode historique quand le presse-papier refuse', async () => {
+    const success = vi.spyOn(toast, 'success');
     stubClipboard(() => Promise.reject(new Error('hors contexte sécurisé')));
     const execCommand = vi.fn(() => true);
     Object.defineProperty(document, 'execCommand', {
@@ -66,12 +68,13 @@ describe('CopyTextDirective', () => {
     await fixture.whenStable();
 
     expect(execCommand).toHaveBeenCalledWith('copy');
-    expect(TestBed.inject(ToastService).toasts()[0].tone).toBe('success');
+    expect(success).toHaveBeenCalledOnce();
     // Le champ technique ne doit pas rester dans le document.
     expect(document.querySelector('body > textarea')).toBeNull();
   });
 
   it('copie sans presse-papier disponible du tout', async () => {
+    const success = vi.spyOn(toast, 'success');
     const execCommand = vi.fn(() => true);
     Object.defineProperty(document, 'execCommand', {
       value: execCommand,
@@ -83,7 +86,7 @@ describe('CopyTextDirective', () => {
     await fixture.whenStable();
 
     expect(execCommand).toHaveBeenCalledWith('copy');
-    expect(TestBed.inject(ToastService).toasts()[0].tone).toBe('success');
+    expect(success).toHaveBeenCalledOnce();
   });
 
   it('efface la confirmation visuelle après son délai', async () => {

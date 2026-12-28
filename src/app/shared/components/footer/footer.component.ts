@@ -2,13 +2,13 @@ import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { toast } from 'ngx-sonner';
 import { environment } from '../../../../environments/environment';
 import { navItems, profile } from '../../data/profile';
 import { IconComponent } from '../icon/icon.component';
 import { CopyTextDirective } from '../../directives/copy-text.directive';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { LanguageService } from '../../../core/services/language.service';
-import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-footer',
@@ -24,7 +24,6 @@ import { ToastService } from '../../../core/services/toast.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {
-  private readonly toastService = inject(ToastService);
   private readonly document = inject(DOCUMENT);
   private readonly languageService = inject(LanguageService);
 
@@ -46,6 +45,6 @@ export class FooterComponent {
   }
 
   onCvDownload(): void {
-    this.toastService.success(this.t().toast.cvDownloaded);
+    toast.success(this.t().toast.cvDownloaded);
   }
 }

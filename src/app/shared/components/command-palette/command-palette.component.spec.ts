@@ -5,7 +5,7 @@ import { mount } from '../../../../testing/mount';
 import { CommandPaletteService } from '../../../core/services/command-palette.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { ThemeService } from '../../../core/services/theme.service';
-import { ToastService } from '../../../core/services/toast.service';
+import { toast } from 'ngx-sonner';
 import { profile } from '../../data/profile';
 import {
   Command,
@@ -201,8 +201,6 @@ describe('commandes de la palette', () => {
     return found;
   };
 
-  const lastToast = () => TestBed.inject(ToastService).toasts().at(-1);
-
   const stubClipboard = (value: unknown): void => {
     Object.defineProperty(navigator, 'clipboard', {
       value,
@@ -235,6 +233,7 @@ describe('commandes de la palette', () => {
   });
 
   it('télécharge le CV de la langue affichée', async () => {
+    const success = vi.spyOn(toast, 'success');
     const fixture = await build();
     let downloaded = '';
     const click = vi
@@ -247,10 +246,11 @@ describe('commandes de la palette', () => {
 
     expect(click).toHaveBeenCalled();
     expect(downloaded).toBe(profile.cvFileName.fr);
-    expect(lastToast()?.tone).toBe('success');
+    expect(success).toHaveBeenCalledOnce();
   });
 
   it('copie l’adresse e-mail', async () => {
+    const success = vi.spyOn(toast, 'success');
     const fixture = await build();
     const writeText = vi.fn().mockResolvedValue(undefined);
     stubClipboard({ writeText });
@@ -259,23 +259,22 @@ describe('commandes de la palette', () => {
     await fixture.whenStable();
 
     expect(writeText).toHaveBeenCalledWith(profile.email);
-    expect(lastToast()?.tone).toBe('success');
+    expect(success).toHaveBeenCalledOnce();
   });
 
   it('signale une copie impossible', async () => {
+    const error = vi.spyOn(toast, 'error');
     const fixture = await build();
 
     stubClipboard(undefined);
     command(fixture, 'copy-email').run();
     await fixture.whenStable();
-    expect(lastToast()?.tone).toBe('error');
+    expect(error).toHaveBeenCalledOnce();
 
     stubClipboard({ writeText: vi.fn().mockRejectedValue(new Error('non')) });
-    const count = TestBed.inject(ToastService).toasts().length;
     command(fixture, 'copy-email').run();
     await fixture.whenStable();
-    expect(TestBed.inject(ToastService).toasts().length).toBe(count + 1);
-    expect(lastToast()?.tone).toBe('error');
+    expect(error).toHaveBeenCalledTimes(2);
   });
 
   it('propose le thème opposé au thème affiché', async () => {

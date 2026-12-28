@@ -817,3 +817,21 @@ html[data-motion='reduced'] ::view-transition-group(*) {
     scale: 1 0;
   }
 }
+
+/* Notifications aux couleurs du site. */
+ngx-sonner-toaster [data-sonner-toast][data-styled='true'] {
+  border-color: var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-family: inherit;
+}
+
+ngx-sonner-toaster [data-sonner-toast][data-type='success'] [data-icon] {
+  color: var(--success);
+}
+
+ngx-sonner-toaster [data-sonner-toast][data-type='error'] [data-icon] {
+  color: var(--danger);
+}

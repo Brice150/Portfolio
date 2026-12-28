@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { toast } from 'ngx-sonner';
 import { environment } from '../../../environments/environment';
 import {
   profile,
@@ -20,7 +21,6 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { CopyTextDirective } from '../../shared/directives/copy-text.directive';
 import { TiltDirective } from '../../shared/directives/tilt.directive';
 import { ScrambleTextComponent } from '../../shared/components/scramble-text/scramble-text.component';
-import { ToastService } from '../../core/services/toast.service';
 
 const ROTATION_INTERVAL = 3200;
 
@@ -39,7 +39,6 @@ const ROTATION_INTERVAL = 3200;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroComponent implements OnDestroy {
-  private readonly toastService = inject(ToastService);
   private readonly languageService = inject(LanguageService);
 
   readonly t = this.languageService.t;
@@ -72,6 +71,6 @@ export class HeroComponent implements OnDestroy {
   }
 
   onCvDownload(): void {
-    this.toastService.success(this.t().toast.cvDownloaded);
+    toast.success(this.t().toast.cvDownloaded);
   }
 }

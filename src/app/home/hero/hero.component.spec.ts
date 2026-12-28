@@ -1,8 +1,7 @@
 import { signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ThemeService } from '../../core/services/theme.service';
-import { ToastService } from '../../core/services/toast.service';
+import { toast } from 'ngx-sonner';
 import { mount, textOf } from '../../../testing/mount';
 import { HeroComponent } from './hero.component';
 
@@ -42,11 +41,12 @@ describe('HeroComponent', () => {
   });
 
   it('signale le téléchargement du CV par un toast', async () => {
+    const success = vi.spyOn(toast, 'success');
     const fixture = await mount(HeroComponent);
 
     fixture.componentInstance.onCvDownload();
 
-    expect(TestBed.inject(ToastService).toasts().length).toBe(1);
+    expect(success).toHaveBeenCalledOnce();
   });
 
   it('fait tourner les rôles en boucle', async () => {
