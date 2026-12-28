@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, effect, inject, signal } from '@angular/core';
+import { effect, inject, signal, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE_URL, profile } from '../../shared/data/profile';
 import { Lang, Localized } from '../i18n/lang';
@@ -25,7 +25,7 @@ const ROBOTS_EXCLUDED = 'noindex, follow';
 const SHARE_IMAGE = 'og-banner.jpg';
 
 /** `DOCUMENT` et non le `document` global : le JSON-LD doit sortir au prerendering. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class SeoService {
   private readonly meta = inject(Meta);
   private readonly title = inject(Title);

@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -65,7 +59,6 @@ export const SECONDS_PER_STROKE = 5;
   templateUrl: './motion-draw.component.html',
   styleUrls: ['../motion-stage.css', './motion-draw.component.css'],
   imports: [IconComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MotionDrawComponent implements MotionScript {
   readonly strokes = STROKES;

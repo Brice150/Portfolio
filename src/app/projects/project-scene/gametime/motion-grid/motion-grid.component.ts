@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -84,7 +77,6 @@ export function scoreGuess(guess: string, target: string): LetterState[] {
   selector: 'app-motion-grid',
   templateUrl: './motion-grid.component.html',
   styleUrls: ['../motion-stage.css', './motion-grid.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MotionGridComponent implements MotionScript {
   private plays = 0;

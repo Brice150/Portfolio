@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, computed, signal, viewChild } from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -50,7 +44,6 @@ export type Block = (typeof BUILD)[number]['block'];
   imports: [SceneWindowComponent],
   templateUrl: './portfolio-scene.component.html',
   styleUrl: './portfolio-scene.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortfolioSceneComponent implements MotionScript {
   readonly accents = ACCENTS;

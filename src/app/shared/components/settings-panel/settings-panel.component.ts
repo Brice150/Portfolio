@@ -1,12 +1,5 @@
 import { A11yModule } from '@angular/cdk/a11y';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  HostListener,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { LanguageService } from '../../../core/services/language.service';
 import {
   AccentName,
@@ -16,11 +9,14 @@ import {
 import { IconComponent } from '../icon/icon.component';
 
 @Component({
+  host: {
+    '(document:keydown.escape)': 'onEscape()',
+    '(document:click)': 'onDocumentClick($event)',
+  },
   selector: 'app-settings-panel',
   imports: [A11yModule, IconComponent],
   templateUrl: './settings-panel.component.html',
   styleUrl: './settings-panel.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsPanelComponent {
   private readonly themeService = inject(ThemeService);
@@ -40,12 +36,10 @@ export class SettingsPanelComponent {
 
   readonly motionEnabled = computed(() => this.motion() === 'full');
 
-  @HostListener('document:keydown.escape')
   onEscape(): void {
     if (this.open()) this.close();
   }
 
-  @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     if (!this.open()) return;
 

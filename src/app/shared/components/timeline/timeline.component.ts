@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  booleanAttribute,
-  inject,
-  input,
-} from '@angular/core';
+import { Component, booleanAttribute, inject, input } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { Milestone, MilestoneKind } from '../../../core/interfaces/experience';
 import { IconName } from '../../../core/interfaces/icon';
@@ -35,7 +29,6 @@ const KIND_LABELS: Record<MilestoneKind, KindLabelKey> = {
   imports: [IconComponent, RevealDirective],
   templateUrl: './timeline.component.html',
   styleUrl: './timeline.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimelineComponent {
   readonly milestones = input.required<Milestone[]>();

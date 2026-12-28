@@ -1,14 +1,7 @@
 import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DOCUMENT } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import {
   email,
   FieldState,
@@ -61,7 +54,6 @@ const EMPTY = { name: '', email: '', message: '', website: '' };
   ],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactComponent implements OnInit {
   private readonly http = inject(HttpClient);

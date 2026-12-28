@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { serviceOffers } from '../shared/data/expertise';
 import { practices, skillGroups } from '../shared/data/skills';
 import { fromDictionary } from '../core/i18n/localize';
@@ -31,7 +24,6 @@ import { PageHeroComponent } from '../shared/components/page-hero/page-hero.comp
   ],
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkillsComponent implements OnInit {
   private readonly seoService = inject(SeoService);

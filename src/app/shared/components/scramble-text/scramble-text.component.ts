@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
@@ -38,7 +37,6 @@ interface Glyph {
   selector: 'app-scramble-text',
   templateUrl: './scramble-text.component.html',
   styleUrl: './scramble-text.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ScrambleTextComponent {
   readonly text = input.required<string>();

@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -26,7 +21,6 @@ export type PickMePhase = 'card' | 'liked' | 'match' | 'chat';
   imports: [SceneWindowComponent],
   templateUrl: './pickme-scene.component.html',
   styleUrl: './pickme-scene.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PickmeSceneComponent implements MotionScript {
   readonly phase = signal<PickMePhase>('card');

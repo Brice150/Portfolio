@@ -1,12 +1,5 @@
 import { ButtonComponent } from '@brice150/socle-ui/button';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProjectStatus } from '../core/interfaces/project';
 import { projectsByDate } from '../shared/data/projects';
@@ -45,7 +38,6 @@ const STATUS_LABELS: Record<ProjectStatus, StatusLabelKey> = {
   ],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsComponent implements OnInit {
   private readonly seoService = inject(SeoService);

@@ -1,6 +1,5 @@
 import { DOCUMENT } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   Injector,
@@ -69,7 +68,6 @@ export const matches = (haystack: string, query: string): boolean => {
   imports: [IconComponent],
   templateUrl: './command-palette.component.html',
   styleUrl: './command-palette.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown)': 'onDocumentKeydown($event)',
     '(pointerdown)': 'onPointerDown($event)',

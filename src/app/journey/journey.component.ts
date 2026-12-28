@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import {
   certifications,
   milestones,
@@ -40,7 +33,6 @@ type JourneyFilter = 'all' | MilestoneKind;
   ],
   templateUrl: './journey.component.html',
   styleUrl: './journey.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JourneyComponent implements OnInit {
   private readonly seoService = inject(SeoService);

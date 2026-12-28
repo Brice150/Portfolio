@@ -1,7 +1,6 @@
 import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DecimalPipe } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   OnInit,
   afterNextRender,
@@ -120,7 +119,6 @@ const toRows = (
   ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminComponent implements OnInit {
   private readonly backend = inject(ANALYTICS_BACKEND);

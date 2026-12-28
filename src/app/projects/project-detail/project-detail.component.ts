@@ -1,12 +1,5 @@
 import { ButtonComponent } from '@brice150/socle-ui/button';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  computed,
-  inject,
-  input,
-} from '@angular/core';
+import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { SITE_URL } from '../../shared/data/profile';
 import { projectBySlug, projectsByDate } from '../../shared/data/projects';
@@ -33,7 +26,6 @@ import { ProjectSceneComponent } from '../project-scene/project-scene.component'
   ],
   templateUrl: './project-detail.component.html',
   styleUrl: './project-detail.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDetailComponent implements OnInit {
   /** Alimenté par le routeur grâce à `withComponentInputBinding`. */

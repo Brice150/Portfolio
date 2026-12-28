@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  input,
-} from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Highlight } from '../../core/interfaces/content';
 import { LanguageService } from '../../core/services/language.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
@@ -15,7 +10,6 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
   imports: [IconComponent, RevealDirective, CountUpDirective],
   templateUrl: './highlight-grid.component.html',
   styleUrl: './highlight-grid.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HighlightGridComponent {
   readonly items = input.required<Highlight[]>();

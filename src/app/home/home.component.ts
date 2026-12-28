@@ -1,11 +1,5 @@
 import { ButtonComponent } from '@brice150/socle-ui/button';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  computed,
-  inject,
-} from '@angular/core';
+import { Component, OnInit, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { agents } from '../shared/data/ai';
 import { collaboration } from '../shared/data/expertise';
@@ -43,7 +37,6 @@ const MARQUEE_SIZE = 14;
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements OnInit {
   private readonly seoService = inject(SeoService);

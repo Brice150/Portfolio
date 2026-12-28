@@ -1,6 +1,5 @@
 import { DOCUMENT } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   OnDestroy,
@@ -42,7 +41,6 @@ const SKIP_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
   selector: 'app-agent-build',
   templateUrl: './agent-build.component.html',
   styleUrl: './agent-build.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'aria-hidden': 'true' },
 })
 export class AgentBuildComponent implements OnDestroy {

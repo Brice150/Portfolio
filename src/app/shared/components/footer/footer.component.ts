@@ -1,6 +1,6 @@
 import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { toast } from 'ngx-sonner';
 import { environment } from '../../../../environments/environment';
@@ -21,7 +21,6 @@ import { LanguageService } from '../../../core/services/language.service';
   ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {
   private readonly document = inject(DOCUMENT);

@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
+import { PLATFORM_ID, effect, inject, signal, Service } from '@angular/core';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type AccentName = 'azure' | 'violet' | 'emerald' | 'amber';
@@ -23,7 +23,7 @@ interface StoredPreferences {
   motion: MotionMode;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);

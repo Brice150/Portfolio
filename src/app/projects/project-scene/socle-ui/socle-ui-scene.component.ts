@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, computed, signal, viewChild } from '@angular/core';
 import {
   startMotion,
   type MotionScript,
@@ -30,7 +24,6 @@ const TYPING = 220;
   imports: [SceneWindowComponent],
   templateUrl: './socle-ui-scene.component.html',
   styleUrl: './socle-ui-scene.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SocleUiSceneComponent implements MotionScript {
   readonly open = signal(false);

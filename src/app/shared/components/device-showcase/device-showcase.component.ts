@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   booleanAttribute,
   computed,
@@ -19,7 +18,6 @@ const SELF_SLUG = 'portfolio';
   imports: [DeviceFrameComponent],
   templateUrl: './device-showcase.component.html',
   styleUrl: './device-showcase.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.is-compact]': 'compact()' },
 })
 export class DeviceShowcaseComponent {

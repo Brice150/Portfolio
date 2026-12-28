@@ -1,11 +1,11 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
-  Injectable,
   PLATFORM_ID,
   computed,
   effect,
   inject,
   signal,
+  Service,
 } from '@angular/core';
 import { format } from '../i18n/format';
 import { DEFAULT_LANG, LANGS, Lang, isLang } from '../i18n/lang';
@@ -20,7 +20,7 @@ const matchLang = (tag: string | undefined | null): Lang => {
 };
 
 /** Le prerendering reste en français ; le navigateur bascule à l'hydratation. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);

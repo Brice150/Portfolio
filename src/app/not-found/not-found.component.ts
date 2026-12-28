@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  OnInit,
-  inject,
-} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { navItems } from '../shared/data/profile';
 import { fromDictionary } from '../core/i18n/localize';
@@ -16,7 +11,6 @@ import { IconComponent } from '../shared/components/icon/icon.component';
   imports: [RouterLink, IconComponent],
   templateUrl: './not-found.component.html',
   styleUrl: './not-found.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFoundComponent implements OnInit {
   private readonly seoService = inject(SeoService);
