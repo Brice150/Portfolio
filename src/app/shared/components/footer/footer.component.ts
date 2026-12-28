@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DOCUMENT } from '@angular/common';
 import { Component, inject } from '@angular/core';
@@ -18,6 +19,7 @@ import { LanguageService } from '../../../core/services/language.service';
     IconComponent,
     CopyTextDirective,
     RevealDirective,
+    NgOptimizedImage,
   ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css',

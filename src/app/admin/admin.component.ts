@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ButtonComponent } from '@brice150/socle-ui/button';
 import { DecimalPipe } from '@angular/common';
 import {
@@ -116,6 +117,7 @@ const toRows = (
     RouterLink,
     IconComponent,
     CopyTextDirective,
+    NgOptimizedImage,
   ],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',

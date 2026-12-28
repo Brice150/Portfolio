@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, signal, viewChild } from '@angular/core';
 import {
   startMotion,
@@ -18,7 +19,7 @@ export type PickMePhase = 'card' | 'liked' | 'match' | 'chat';
  */
 @Component({
   selector: 'app-pickme-scene',
-  imports: [SceneWindowComponent],
+  imports: [SceneWindowComponent, NgOptimizedImage],
   templateUrl: './pickme-scene.component.html',
   styleUrl: './pickme-scene.component.css',
 })

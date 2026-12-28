@@ -28,13 +28,11 @@
     <div class="grid">
       <div class="col identity">
         <img
-          [src]="imagePath + 'logo.webp'"
+          [ngSrc]="imagePath + 'logo.webp'"
           alt=""
           class="avatar"
           width="76"
           height="76"
-          loading="lazy"
-          decoding="async"
         />
         <p class="name">{{ profile.fullName }}</p>
         <p class="role">{{ tr(profile.role) }}</p>

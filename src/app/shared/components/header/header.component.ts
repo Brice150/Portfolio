@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { DOCUMENT } from '@angular/common';
 import { A11yModule } from '@angular/cdk/a11y';
 import { Component, afterNextRender, inject, signal } from '@angular/core';
@@ -26,6 +27,7 @@ import { SettingsPanelComponent } from '../settings-panel/settings-panel.compone
     IconComponent,
     LanguageSwitcherComponent,
     SettingsPanelComponent,
+    NgOptimizedImage,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',

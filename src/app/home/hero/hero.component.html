@@ -90,12 +90,11 @@
   <div class="portrait">
     <div class="portrait-frame" appTilt="9">
       <img
-        [src]="imagePath + 'logo.webp'"
+        [ngSrc]="imagePath + 'logo.webp'"
         [alt]="format(t().hero.portraitAlt, { name: profile.fullName })"
         width="420"
         height="420"
-        fetchpriority="high"
-        decoding="async"
+        priority
       />
     </div>
   </div>
