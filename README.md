@@ -172,7 +172,7 @@ règles d'accessibilité des templates Angular.
 
 Les tests tournent sous Vitest, sur jsdom : 280 tests, sans navigateur à installer.
 La couverture est verrouillée par un seuil, vérifié par la suite complète en local — 95 %
-des instructions, des branches, des fonctions et des lignes. Les gabarits compilés
+des instructions, des fonctions et des lignes, 88 % des branches. Les gabarits compilés
 et le bootstrap en sont exclus : ce n'est pas du code qu'on teste, et les compter
 diluerait le chiffre.
 
