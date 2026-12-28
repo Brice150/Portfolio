@@ -818,16 +818,67 @@ html[data-motion='reduced'] ::view-transition-group(*) {
   }
 }
 
-/* Notifications : le style de ngx-sonner, seules les couleurs suivent le site. */
+/* Notifications : la forme de celles de Life Rise, aux couleurs du portfolio. */
 ngx-sonner-toaster [data-sonner-toaster][data-theme] {
+  --ngx-sonner-font-family: var(--font-body);
+  --ngx-sonner-border-radius: var(--radius-card-compact);
   --ngx-sonner-toast-normal-background: var(--bg-elev);
-  --ngx-sonner-toast-normal-border-color: var(--border-strong);
+  --ngx-sonner-toast-normal-border-color: var(--border);
   --ngx-sonner-toast-normal-color: var(--text);
   /* Le thème sombre de la bibliothèque lit ses propres variables. */
   --ngx-sonner-toast-dark-normal-background: var(--bg-elev);
-  --ngx-sonner-toast-dark-normal-border-color: var(--border-strong);
+  --ngx-sonner-toast-dark-normal-border-color: var(--border);
   --ngx-sonner-toast-dark-normal-color: var(--text);
-  --ngx-sonner-toast-close-button-background: var(--bg-elev);
-  --ngx-sonner-toast-close-button-border: 1px solid var(--border-strong);
-  --ngx-sonner-toast-close-button-color: var(--text-muted);
+}
+
+ngx-sonner-toaster [data-sonner-toast][data-styled='true'] {
+  gap: 10px;
+  padding: 14px 40px 14px 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Croix de fermeture : discrète, en haut à droite, sur tous les toasts. */
+ngx-sonner-toaster [data-sonner-toast][data-styled='true'] [data-close-button] {
+  top: 8px;
+  right: 8px;
+  left: auto;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-faint);
+  transform: none;
+}
+
+ngx-sonner-toaster
+  [data-sonner-toast][data-styled='true']
+  [data-close-button]:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+ngx-sonner-toaster
+  [data-sonner-toast][data-styled='true']
+  [data-close-button]
+  svg {
+  width: 14px;
+  height: 14px;
+}
+
+ngx-sonner-toaster [data-sonner-toast][data-styled='true'] [data-title] {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+ngx-sonner-toaster [data-sonner-toast][data-styled='true'] [data-icon] {
+  color: var(--accent);
+}
+
+ngx-sonner-toaster [data-sonner-toast][data-type='success'] [data-icon] {
+  color: var(--success);
+}
+
+ngx-sonner-toaster [data-sonner-toast][data-type='error'] [data-icon] {
+  color: var(--danger);
 }
