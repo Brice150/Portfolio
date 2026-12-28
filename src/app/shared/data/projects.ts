@@ -397,7 +397,7 @@ export const projects: Project[] = [
       ],
     ),
     links: {
-      live: 'https://brice150.github.io/CARD/',
+      live: 'https://brice150.github.io/CARD/?ref=demo',
     },
   },
   {
