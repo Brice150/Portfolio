@@ -63,7 +63,7 @@ déploiement et maintenance.
 
 - [Ce portfolio](https://portfolio-brice.web.app/projets/portfolio) (2026, en ligne) :
   vitrine technique autant que CV, pages prérendues, détection de changement sans
-  Zone.js, accessibilité traitée dès la conception. Angular 21, Firebase Hosting.
+  Zone.js, accessibilité traitée dès la conception. Angular 22, Firebase Hosting.
   Code : https://github.com/Brice150/Portfolio
 - [Socle UI](https://portfolio-brice.web.app/projets/socle-ui) (2026, en ligne) :
   design system Angular de 66 composants et 9 directives accessibles (RGAA), thèmes

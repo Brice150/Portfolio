@@ -156,7 +156,7 @@ export const fr = {
       '2026',
       'https://portfolio-brice.web.app/',
       'Pages **prérendues**, détection de changement **sans Zone.js**, bilinguisme et accessibilité dès la conception.',
-      ['Angular 21', 'SSR / Prerendering'],
+      ['Angular 22', 'SSR / Prerendering'],
     ],
     [
       'Life Rise',
@@ -235,7 +235,7 @@ export const fr = {
     [
       'Frontend',
       [
-        ['Angular (v12 → v21)', 95],
+        ['Angular (v12 → v22)', 95],
         ['TypeScript', 92],
         ['HTML sémantique & CSS', 90],
         ['Angular CDK', 88],
@@ -428,7 +428,7 @@ export const en = {
       '2026',
       'https://portfolio-brice.web.app/',
       '**Prerendered** pages, change detection **without Zone.js**, bilingual content and accessibility from the design stage.',
-      ['Angular 21', 'SSR / Prerendering'],
+      ['Angular 22', 'SSR / Prerendering'],
     ],
     [
       'Life Rise',
@@ -504,7 +504,7 @@ export const en = {
     [
       'Frontend',
       [
-        ['Angular (v12 → v21)', 95],
+        ['Angular (v12 → v22)', 95],
         ['TypeScript', 92],
         ['Semantic HTML & modern CSS', 90],
         ['Angular CDK', 88],
