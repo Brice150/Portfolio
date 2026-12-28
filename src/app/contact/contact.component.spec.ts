@@ -31,27 +31,33 @@ describe('ContactComponent', () => {
     const fixture = await mount(ContactComponent, { providers: httpProviders });
     const component = fixture.componentInstance;
 
-    component.form.patchValue({ name: 'B', email: 'faux', message: 'court' });
+    component.model.update((value) => ({
+      ...value,
+      ...{ name: 'B', email: 'faux', message: 'court' },
+    }));
     component.submit();
 
     expect(component.nameError()).toBeTruthy();
     expect(component.emailError()).toBeTruthy();
     expect(component.messageError()).toBeTruthy();
 
-    component.form.reset();
+    component.model.set({ name: '', email: '', message: '', website: '' });
     component.submit();
     expect(component.nameError()).toBeTruthy();
     expect(component.emailError()).toBeTruthy();
     expect(component.messageError()).toBeTruthy();
 
-    component.form.patchValue({ name: 'B'.repeat(61) });
+    component.model.update((value) => ({
+      ...value,
+      ...{ name: 'B'.repeat(61) },
+    }));
     expect(component.nameError()).toBeTruthy();
   });
 
   it('envoie le message et bascule sur l’état envoyé', async () => {
     const fixture = await mount(ContactComponent, { providers: httpProviders });
 
-    fixture.componentInstance.form.setValue({ ...validValues, website: '' });
+    fixture.componentInstance.model.set({ ...validValues, website: '' });
     fixture.componentInstance.submit();
 
     const request = TestBed.inject(HttpTestingController).expectOne(
@@ -65,7 +71,7 @@ describe('ContactComponent', () => {
   it('traduit un refus du service en message d’erreur', async () => {
     const fixture = await mount(ContactComponent, { providers: httpProviders });
 
-    fixture.componentInstance.form.setValue({ ...validValues, website: '' });
+    fixture.componentInstance.model.set({ ...validValues, website: '' });
     fixture.componentInstance.submit();
 
     TestBed.inject(HttpTestingController)
@@ -82,7 +88,10 @@ describe('ContactComponent', () => {
   it('fait semblant d’accepter le pot de miel sans rien envoyer', async () => {
     const fixture = await mount(ContactComponent, { providers: httpProviders });
 
-    fixture.componentInstance.form.patchValue({ website: 'robot' });
+    fixture.componentInstance.model.update((value) => ({
+      ...value,
+      website: 'robot',
+    }));
     fixture.componentInstance.submit();
 
     expect(fixture.componentInstance.status()).toBe('sent');
@@ -99,7 +108,7 @@ describe('ContactComponent', () => {
         providers: httpProviders,
       });
 
-      fixture.componentInstance.form.setValue({ ...validValues, website: '' });
+      fixture.componentInstance.model.set({ ...validValues, website: '' });
       fixture.componentInstance.submit();
 
       TestBed.inject(HttpTestingController)
@@ -122,7 +131,7 @@ describe('ContactComponent', () => {
   it('ignore un second envoi tant que le premier est en cours', async () => {
     const fixture = await mount(ContactComponent, { providers: httpProviders });
 
-    fixture.componentInstance.form.setValue({ ...validValues, website: '' });
+    fixture.componentInstance.model.set({ ...validValues, website: '' });
     fixture.componentInstance.submit();
     fixture.componentInstance.submit();
 
@@ -137,7 +146,7 @@ describe('ContactComponent', () => {
   it('remet le formulaire à zéro après un échec', async () => {
     const fixture = await mount(ContactComponent, { providers: httpProviders });
 
-    fixture.componentInstance.form.setValue({ ...validValues, website: '' });
+    fixture.componentInstance.model.set({ ...validValues, website: '' });
     fixture.componentInstance.submit();
 
     TestBed.inject(HttpTestingController)
@@ -148,6 +157,6 @@ describe('ContactComponent', () => {
 
     expect(fixture.componentInstance.status()).toBe('idle');
     expect(fixture.componentInstance.errorMessage()).toBe('');
-    expect(fixture.componentInstance.form.controls.name.value).toBe('');
+    expect(fixture.componentInstance.model().name).toBe('');
   });
 });

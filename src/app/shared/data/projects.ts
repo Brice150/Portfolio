@@ -559,8 +559,8 @@ export const projects: Project[] = [
           'An API designed for the people who use it',
         ),
         body: l(
-          'Une bibliothèque se juge à la facilité avec laquelle on s’en sert sans relire son code. Tous les champs de formulaire héritent d’un même socle : mêmes entrées (libellé, aide, erreur, désactivé), même branchement aux formulaires réactifs, mêmes états. Les composants qui dépendent de l’application (assistant, confirmation avant perte de saisie, fond de carte) ne l’importent jamais : ils déclarent des jetons d’injection que l’application fournit. Chaque composant a son propre point d’entrée, et une page ne charge que ce qu’elle utilise.',
-          'A library is judged by how easily it can be used without reading its code. Every form field inherits from the same foundation: the same inputs (label, hint, error, disabled), the same wiring to reactive forms, the same states. Components that depend on the application (assistant, confirmation before losing input, map data) never import it: they declare injection tokens that the application provides. Every component has its own entry point, and a page only loads what it uses.',
+          'Une bibliothèque se juge à la facilité avec laquelle on s’en sert sans relire son code. Tous les champs de formulaire héritent d’un même socle : mêmes entrées (libellé, aide, erreur, désactivé), même branchement aux formulaires Angular (Signal Forms comme réactifs), mêmes états. Les composants qui dépendent de l’application (assistant, confirmation avant perte de saisie, fond de carte) ne l’importent jamais : ils déclarent des jetons d’injection que l’application fournit. Chaque composant a son propre point d’entrée, et une page ne charge que ce qu’elle utilise.',
+          'A library is judged by how easily it can be used without reading its code. Every form field inherits from the same foundation: the same inputs (label, hint, error, disabled), the same wiring to Angular forms (Signal Forms and reactive), the same states. Components that depend on the application (assistant, confirmation before losing input, map data) never import it: they declare injection tokens that the application provides. Every component has its own entry point, and a page only loads what it uses.',
         ),
       },
       {
@@ -604,7 +604,7 @@ export const projects: Project[] = [
     features: ll(
       [
         '66 composants et 9 directives : saisie, navigation, retours, volets, tableaux, graphiques, carte du monde',
-        'Champs de formulaire sur un socle commun, branchés aux formulaires réactifs',
+        'Champs de formulaire sur un socle commun, branchés à Signal Forms comme aux formulaires réactifs',
         'Limites de saisie (longueur, bornes, e-mail, adresse web) qui valent comme validateurs',
         'Accessibilité RGAA : motifs ARIA, focus maîtrisé, annonces aux lecteurs d’écran',
         'Thèmes clair et sombre déclarés une seule fois avec light-dark()',
@@ -617,7 +617,7 @@ export const projects: Project[] = [
       ],
       [
         '66 components and 9 directives: inputs, navigation, feedback, panels, tables, charts, world map',
-        'Form fields on a shared foundation, wired to reactive forms',
+        'Form fields on a shared foundation, wired to Signal Forms and reactive forms',
         'Input limits (length, range, email, web address) that act as validators',
         'RGAA accessibility: ARIA patterns, managed focus, screen-reader announcements',
         'Light and dark themes declared once with light-dark()',

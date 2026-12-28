@@ -96,7 +96,7 @@
       }
 
       @default {
-        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <form novalidate (submit)="$event.preventDefault(); submit()">
           <h2>{{ t().contact.formHeading }}</h2>
           <p class="form-intro justified">{{ t().contact.formIntro }}</p>
 
@@ -116,7 +116,7 @@
 
           <div class="row">
             <ui-input
-              formControlName="name"
+              [formField]="form.name"
               autocomplete="name"
               [label]="t().contact.nameLabel + ' *'"
               [error]="nameError()"
@@ -124,7 +124,7 @@
 
             <ui-input
               type="email"
-              formControlName="email"
+              [formField]="form.email"
               autocomplete="email"
               [label]="t().contact.emailFieldLabel + ' *'"
               [error]="emailError()"
@@ -133,9 +133,8 @@
 
           <ui-textarea
             class="message-field"
-            formControlName="message"
+            [formField]="form.message"
             [label]="t().contact.messageLabel + ' *'"
-            [maxLength]="messageMaxLength"
             [error]="messageError()"
           />
 
@@ -144,7 +143,7 @@
             <input
               id="website"
               type="text"
-              formControlName="website"
+              [formField]="form.website"
               tabindex="-1"
               autocomplete="off"
             />

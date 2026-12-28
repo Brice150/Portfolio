@@ -9,7 +9,15 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  email,
+  FieldState,
+  form,
+  FormField,
+  maxLength,
+  minLength,
+  required,
+} from '@angular/forms/signals';
 import { InputComponent } from '@brice150/socle-ui/input';
 import { TextareaComponent } from '@brice150/socle-ui/textarea';
 import { toast } from 'ngx-sonner';
@@ -37,11 +45,13 @@ interface ContactChannel {
   hint: string;
 }
 
+const EMPTY = { name: '', email: '', message: '', website: '' };
+
 @Component({
   selector: 'app-contact',
   imports: [
     ButtonComponent,
-    ReactiveFormsModule,
+    FormField,
     InputComponent,
     TextareaComponent,
     PageHeroComponent,
@@ -55,7 +65,6 @@ interface ContactChannel {
 })
 export class ContactComponent implements OnInit {
   private readonly http = inject(HttpClient);
-  private readonly formBuilder = inject(FormBuilder);
   private readonly seoService = inject(SeoService);
   private readonly document = inject(DOCUMENT);
   private readonly languageService = inject(LanguageService);
@@ -83,24 +92,17 @@ export class ContactComponent implements OnInit {
     return contact.errorUnavailable;
   });
 
-  readonly form = this.formBuilder.nonNullable.group({
-    name: [
-      '',
-      [Validators.required, Validators.minLength(2), Validators.maxLength(60)],
-    ],
-    email: [
-      '',
-      [Validators.required, Validators.email, Validators.maxLength(120)],
-    ],
-    message: [
-      '',
-      [
-        Validators.required,
-        Validators.minLength(20),
-        Validators.maxLength(MESSAGE_MAX_LENGTH),
-      ],
-    ],
-    website: [''],
+  readonly model = signal({ ...EMPTY });
+  readonly form = form(this.model, (path) => {
+    required(path.name);
+    minLength(path.name, 2);
+    maxLength(path.name, 60);
+    required(path.email);
+    email(path.email);
+    maxLength(path.email, 120);
+    required(path.message);
+    minLength(path.message, 20);
+    maxLength(path.message, MESSAGE_MAX_LENGTH);
   });
 
   readonly isSending = computed(() => this.status() === 'sending');
@@ -126,39 +128,45 @@ export class ContactComponent implements OnInit {
     ];
   });
 
-  /* Des méthodes et non des signaux calculés : l'état d'un champ (touché,
-     erreurs) n'est pas un signal. */
-  nameError(): string | undefined {
-    const control = this.form.controls.name;
+  readonly nameError = computed(() => {
     const contact = this.t().contact;
+    const kinds = this.kindsOf(this.form.name());
 
-    if (!control.touched || control.valid) return undefined;
-    if (control.hasError('required')) return contact.nameRequired;
-    if (control.hasError('minlength')) return contact.nameTooShort;
+    if (!kinds) return undefined;
+    if (kinds.includes('required')) return contact.nameRequired;
+    if (kinds.includes('minLength')) return contact.nameTooShort;
 
     return contact.nameTooLong;
-  }
+  });
 
-  emailError(): string | undefined {
-    const control = this.form.controls.email;
+  readonly emailError = computed(() => {
     const contact = this.t().contact;
+    const kinds = this.kindsOf(this.form.email());
 
-    if (!control.touched || control.valid) return undefined;
+    if (!kinds) return undefined;
 
-    return control.hasError('required')
+    return kinds.includes('required')
       ? contact.emailRequired
       : contact.emailInvalid;
-  }
+  });
 
-  messageError(): string | undefined {
-    const control = this.form.controls.message;
+  readonly messageError = computed(() => {
     const contact = this.t().contact;
+    const kinds = this.kindsOf(this.form.message());
 
-    if (!control.touched || control.valid) return undefined;
+    if (!kinds) return undefined;
 
-    return control.hasError('required')
+    return kinds.includes('required')
       ? contact.messageRequired
       : contact.messageTooShort;
+  });
+
+  /** Les erreurs d'un champ déjà visité, `undefined` s'il n'y a rien à dire. */
+  private kindsOf(
+    field: Pick<FieldState<unknown>, 'touched' | 'errors'>,
+  ): string[] | undefined {
+    const kinds = field.errors().map((error) => error.kind);
+    return field.touched() && kinds.length ? kinds : undefined;
   }
 
   ngOnInit(): void {
@@ -175,13 +183,13 @@ export class ContactComponent implements OnInit {
     if (this.isSending()) return;
 
     // Robot détecté : on simule un succès sans rien envoyer.
-    if (this.form.controls.website.value) {
+    if (this.model().website) {
       this.status.set('sent');
       return;
     }
 
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    if (this.form().invalid()) {
+      this.form().markAsTouched();
       this.focusFirstInvalidField();
       return;
     }
@@ -189,7 +197,7 @@ export class ContactComponent implements OnInit {
     this.status.set('sending');
     this.errorStatus.set(null);
 
-    const { name, email, message } = this.form.getRawValue();
+    const { name, email, message } = this.model();
 
     this.http
       .post(FORMSPREE_ENDPOINT, {
@@ -202,7 +210,7 @@ export class ContactComponent implements OnInit {
       .subscribe({
         next: () => {
           this.status.set('sent');
-          this.form.reset();
+          this.form().reset({ ...EMPTY });
           this.analyticsService.track('contact_sent');
           toast.success(this.t().toast.messageSent);
         },
@@ -215,15 +223,15 @@ export class ContactComponent implements OnInit {
   }
 
   reset(): void {
-    this.form.reset();
+    this.form().reset({ ...EMPTY });
     this.status.set('idle');
     this.errorStatus.set(null);
   }
 
   private focusFirstInvalidField(): void {
-    const invalid = this.document.querySelector<HTMLElement>(
-      'form .ng-invalid input, form .ng-invalid textarea',
-    );
-    invalid?.focus();
+    const { name, email, message } = this.form;
+    [name, email, message]
+      .find((field) => field().invalid())?.()
+      .focusBoundControl();
   }
 }
