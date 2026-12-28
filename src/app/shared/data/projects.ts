@@ -259,8 +259,8 @@ export const projects: Project[] = [
           'Life Rise’s components, Game Time’s identity',
         ),
         body: l(
-          'Game Time partage avec Life Rise la même bibliothèque, Socle UI : modales, menus, onglets, champs, tableaux de classement et graphiques de statistiques sont les mêmes composants, avec la même accessibilité au clavier et aux lecteurs d’écran. L’application ne redéclare que quelques jetons (couleurs ambre, boutons plus arrondis, cartes plus douces) pour retrouver son identité de jeu. Une correction faite dans la bibliothèque profite aux deux applications à la version suivante.',
-          'Game Time shares the same library as Life Rise, Socle UI: modals, menus, tabs, fields, leaderboard tables and statistics charts are the same components, with the same keyboard and screen-reader accessibility. The application only redeclares a few tokens (amber colours, rounder buttons, softer cards) to recover its game identity. A fix made in the library benefits both applications at the next version.',
+          'Game Time partage avec Life Rise la même bibliothèque, Socle UI : modales, menus, onglets, champs, tableaux de classement et graphiques de statistiques sont les mêmes composants, avec la même accessibilité au clavier et aux lecteurs d’écran. L’application ne redéclare que quelques jetons (couleurs ambre, boutons plus arrondis, cartes plus douces) pour retrouver son identité de jeu. Une correction faite dans la bibliothèque profite à toutes les applications à la version suivante.',
+          'Game Time shares the same library as Life Rise, Socle UI: modals, menus, tabs, fields, leaderboard tables and statistics charts are the same components, with the same keyboard and screen-reader accessibility. The application only redeclares a few tokens (amber colours, rounder buttons, softer cards) to recover its game identity. A fix made in the library benefits every application at the next version.',
         ),
       },
       {
@@ -398,6 +398,7 @@ export const projects: Project[] = [
     ),
     links: {
       live: 'https://vitrine-entreprise.web.app/',
+      github: 'https://github.com/Brice150/CARD',
     },
   },
   {
@@ -426,6 +427,7 @@ export const projects: Project[] = [
       'Java',
       'Spring Boot',
       'PostgreSQL',
+      'Firebase',
     ],
     facts: [
       {
@@ -509,8 +511,8 @@ export const projects: Project[] = [
       'The accessible design system my applications run on',
     ),
     summary: l(
-      'Une bibliothèque Angular de 66 composants conformes au RGAA, thèmes clair et sombre, publiée sur npm et partagée par Life Rise et Game Time.',
-      'An Angular library of 66 RGAA-compliant components, light and dark themes, published on npm and shared by Life Rise and Game Time.',
+      'Une bibliothèque Angular de 66 composants conformes au RGAA, thèmes clair et sombre, publiée sur npm et partagée par mes cinq applications.',
+      'An Angular library of 66 RGAA-compliant components, light and dark themes, published on npm and shared by my five applications.',
     ),
     year: '2026',
     startYear: 2026,
@@ -542,13 +544,16 @@ export const projects: Project[] = [
       },
       {
         label: l('Applications', 'Applications'),
-        value: l('Life Rise, Game Time', 'Life Rise, Game Time'),
+        value: l(
+          'Life Rise, Game Time, Pick Me, site d’entreprise, portfolio',
+          'Life Rise, Game Time, Pick Me, company website, portfolio',
+        ),
       },
       { label: l('Distribution', 'Distribution'), value: l('npm', 'npm') },
     ],
     context: l(
-      'Life Rise et Game Time avaient chacune leurs boutons, leurs champs, leurs modales et leurs graphiques, écrits deux fois, testés deux fois et corrigés deux fois. Chaque amélioration d’accessibilité faite d’un côté manquait de l’autre. Socle UI sort ces briques des applications pour en faire un produit à part entière : une bibliothèque publiée sur npm, versionnée, documentée et testée, que chaque application installe d’une commande puis habille à ses couleurs. C’est le passage du développeur qui construit des écrans à celui qui outille ceux qui les construisent.',
-      'Life Rise and Game Time each had their own buttons, fields, modals and charts, written twice, tested twice and fixed twice. Every accessibility improvement made on one side was missing on the other. Socle UI pulls those building blocks out of the applications and turns them into a product in its own right: a versioned, documented, tested library published on npm, which each application installs with one command and then dresses in its own colours. It is the step from building screens to equipping the people who build them.',
+      'Life Rise et Game Time avaient chacune leurs boutons, leurs champs, leurs modales et leurs graphiques, écrits deux fois, testés deux fois et corrigés deux fois. Chaque amélioration d’accessibilité faite d’un côté manquait de l’autre. Socle UI sort ces briques des applications pour en faire un produit à part entière : une bibliothèque publiée sur npm, versionnée, documentée et testée, que chaque application installe d’une commande puis habille à ses couleurs. C’est le passage du développeur qui construit des écrans à celui qui outille ceux qui les construisent. Depuis, Pick Me, le site d’entreprise et ce portfolio l’utilisent aussi.',
+      'Life Rise and Game Time each had their own buttons, fields, modals and charts, written twice, tested twice and fixed twice. Every accessibility improvement made on one side was missing on the other. Socle UI pulls those building blocks out of the applications and turns them into a product in its own right: a versioned, documented, tested library published on npm, which each application installs with one command and then dresses in its own colours. It is the step from building screens to equipping the people who build them. Pick Me, the company website and this portfolio have since adopted it too.',
     ),
     sections: [
       {
@@ -577,8 +582,8 @@ export const projects: Project[] = [
           'One theme, three layers of tokens',
         ),
         body: l(
-          'Chaque couleur est déclarée une seule fois avec light-dark() : le mode sombre n’est pas une seconde feuille de style à maintenir. Les jetons se lisent en trois couches : la marque (couleur principale, police), que chaque application redéclare ; les jetons sémantiques (surfaces, textes, états), seuls lus par les composants ; et des jetons de composant facultatifs pour un ajustement ciblé. La couleur d’accent est dérivée de la couleur principale avec une luminosité bornée, pour garantir un contraste de 4,5:1 dans les deux thèmes quelle que soit la marque choisie. Life Rise et Game Time partagent les mêmes composants, mais pas la même identité.',
-          'Every colour is declared once with light-dark(): dark mode is not a second stylesheet to maintain. Tokens come in three layers: the brand (primary colour, font), which each application redeclares; semantic tokens (surfaces, text, states), the only ones components read; and optional component tokens for targeted adjustments. The accent colour is derived from the primary colour with a bounded lightness, guaranteeing a 4.5:1 contrast in both themes whatever brand is chosen. Life Rise and Game Time share the same components, but not the same identity.',
+          'Chaque couleur est déclarée une seule fois avec light-dark() : le mode sombre n’est pas une seconde feuille de style à maintenir. Les jetons se lisent en trois couches : la marque (couleur principale, police), que chaque application redéclare ; les jetons sémantiques (surfaces, textes, états), seuls lus par les composants ; et des jetons de composant facultatifs pour un ajustement ciblé. La couleur d’accent est dérivée de la couleur principale avec une luminosité bornée, pour garantir un contraste de 4,5:1 dans les deux thèmes quelle que soit la marque choisie. Les cinq applications partagent les mêmes composants, mais chacune garde son identité.',
+          'Every colour is declared once with light-dark(): dark mode is not a second stylesheet to maintain. Tokens come in three layers: the brand (primary colour, font), which each application redeclares; semantic tokens (surfaces, text, states), the only ones components read; and optional component tokens for targeted adjustments. The accent colour is derived from the primary colour with a bounded lightness, guaranteeing a 4.5:1 contrast in both themes whatever brand is chosen. The five applications share the same components, yet each keeps its own identity.',
         ),
       },
       {
@@ -629,7 +634,7 @@ export const projects: Project[] = [
     ),
     links: {
       live: 'https://brice150.github.io/Socle-UI/',
-      liveLabel: l('Voir le Storybook', 'Open the Storybook'),
+      liveLabel: l('Storybook', 'Storybook'),
       github: 'https://github.com/Brice150/Socle-UI',
       npm: 'https://www.npmjs.com/package/@brice150/socle-ui',
     },
@@ -652,7 +657,7 @@ export const projects: Project[] = [
       desktop: 'projects/portfolio-desktop.webp',
       mobile: 'projects/portfolio-mobile.webp',
     },
-    stack: ['Angular', 'TypeScript', 'Socle UI'],
+    stack: ['Angular', 'TypeScript', 'Socle UI', 'Firebase'],
     facts: [
       {
         label: l('Durée (temps libre)', 'Duration (spare time)'),

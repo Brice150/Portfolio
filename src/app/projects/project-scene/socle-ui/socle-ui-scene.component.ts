@@ -21,7 +21,10 @@ const COMMANDS = [
 const QUERY = 'thè';
 const TYPING = 220;
 
-/** La palette de commandes de Socle UI, qui bascule la page en thème sombre. */
+/**
+ * La palette de commandes bascule la page en thème sombre, puis les onglets
+ * affichent les graphiques et un bouton déclenche une notification.
+ */
 @Component({
   selector: 'app-socle-ui-scene',
   imports: [SceneWindowComponent],
@@ -33,6 +36,8 @@ export class SocleUiSceneComponent implements MotionScript {
   readonly open = signal(false);
   readonly query = signal('');
   readonly dark = signal(false);
+  readonly tab = signal<'tasks' | 'charts'>('tasks');
+  readonly saved = signal(false);
 
   readonly results = computed(() => {
     const query = this.query().toLowerCase();
@@ -52,6 +57,8 @@ export class SocleUiSceneComponent implements MotionScript {
     this.open.set(false);
     this.query.set('');
     this.dark.set(false);
+    this.tab.set('tasks');
+    this.saved.set(false);
     this.window().hide();
   }
 
@@ -76,7 +83,15 @@ export class SocleUiSceneComponent implements MotionScript {
     await this.window().click('[data-result]', step);
     this.open.set(false);
     this.dark.set(true);
+    await step.wait(900);
+
+    await this.window().click('[data-charts]', step);
+    this.tab.set('charts');
+    await step.wait(1200);
+
+    await this.window().click('[data-save]', step);
+    this.saved.set(true);
     this.window().hide();
-    await step.wait(1600);
+    await step.wait(1200);
   }
 }

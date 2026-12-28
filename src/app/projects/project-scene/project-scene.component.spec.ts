@@ -98,9 +98,13 @@ describe('les scènes en mouvement', () => {
     await vi.advanceTimersByTimeAsync(3000);
     expect(scene.flipped()).toBe(true);
 
-    await vi.advanceTimersByTimeAsync(7000);
+    await vi.advanceTimersByTimeAsync(4500);
     expect(scene.page()).toBe('jobs');
     expect(scene.applied()).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(4500);
+    expect(scene.page()).toBe('contact');
+    expect(scene.sent()).toBe(true);
   });
 
   it('construit la page, puis change de couleur et de langue', async () => {
@@ -143,6 +147,10 @@ describe('les scènes en mouvement', () => {
 
     await vi.advanceTimersByTimeAsync(2500);
     expect(scene.dark()).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(4500);
+    expect(scene.tab()).toBe('charts');
+    expect(scene.saved()).toBe(true);
   });
 
   it('passe du dessin à la grille dans la même fenêtre', async () => {

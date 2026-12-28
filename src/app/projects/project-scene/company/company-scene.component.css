@@ -112,6 +112,34 @@ em {
   border-radius: 999px;
 }
 
+.contact {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  animation: arrive 0.4s var(--ease-out);
+}
+
+.field {
+  align-self: stretch;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+  background: #252628;
+}
+
+.message {
+  min-height: 4.5rem;
+}
+
+.sent {
+  color: var(--gold);
+  animation: arrive 0.3s var(--ease-out);
+}
+
 @keyframes arrive {
   from {
     opacity: 0;
