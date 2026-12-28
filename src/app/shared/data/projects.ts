@@ -544,10 +544,7 @@ export const projects: Project[] = [
       },
       {
         label: l('Applications', 'Applications'),
-        value: l(
-          'Life Rise, Game Time, Pick Me, site d’entreprise, portfolio',
-          'Life Rise, Game Time, Pick Me, company website, portfolio',
-        ),
+        value: l('Toutes', 'All'),
       },
       { label: l('Distribution', 'Distribution'), value: l('npm', 'npm') },
     ],
