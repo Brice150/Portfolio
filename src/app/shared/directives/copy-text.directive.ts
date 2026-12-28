@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Directive, OnDestroy, inject, input, signal } from '@angular/core';
+import { toast } from 'ngx-sonner';
 import { LanguageService } from '../../core/services/language.service';
-import { ToastService } from '../../core/services/toast.service';
 
 const FEEDBACK_DELAY = 2200;
 
@@ -18,7 +18,6 @@ export class CopyTextDirective implements OnDestroy {
   readonly appCopyLabel = input('');
 
   private readonly document = inject(DOCUMENT);
-  private readonly toastService = inject(ToastService);
   private readonly languageService = inject(LanguageService);
   private timer?: ReturnType<typeof setTimeout>;
 
@@ -33,11 +32,11 @@ export class CopyTextDirective implements OnDestroy {
       await this.write(value);
       this.failed.set(false);
       this.copied.set(true);
-      this.toastService.success(this.appCopyLabel() || messages.copied);
+      toast.success(this.appCopyLabel() || messages.copied);
     } catch {
       this.copied.set(false);
       this.failed.set(true);
-      this.toastService.error(messages.copyFailed);
+      toast.error(messages.copyFailed);
     }
 
     clearTimeout(this.timer);

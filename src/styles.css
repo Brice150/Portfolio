@@ -817,3 +817,17 @@ html[data-motion='reduced'] ::view-transition-group(*) {
     scale: 1 0;
   }
 }
+
+/* Notifications : le style de ngx-sonner, seules les couleurs suivent le site. */
+ngx-sonner-toaster [data-sonner-toaster][data-theme] {
+  --ngx-sonner-toast-normal-background: var(--bg-elev);
+  --ngx-sonner-toast-normal-border-color: var(--border-strong);
+  --ngx-sonner-toast-normal-color: var(--text);
+  /* Le thème sombre de la bibliothèque lit ses propres variables. */
+  --ngx-sonner-toast-dark-normal-background: var(--bg-elev);
+  --ngx-sonner-toast-dark-normal-border-color: var(--border-strong);
+  --ngx-sonner-toast-dark-normal-color: var(--text);
+  --ngx-sonner-toast-close-button-background: var(--bg-elev);
+  --ngx-sonner-toast-close-button-border: 1px solid var(--border-strong);
+  --ngx-sonner-toast-close-button-color: var(--text-muted);
+}

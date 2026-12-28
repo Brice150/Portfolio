@@ -1,6 +1,5 @@
-import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ToastService } from '../../../core/services/toast.service';
+import { toast } from 'ngx-sonner';
 import { mount, textOf } from '../../../../testing/mount';
 import { FooterComponent } from './footer.component';
 
@@ -13,12 +12,11 @@ describe('FooterComponent', () => {
 
   it('signale le téléchargement du CV par un toast', async () => {
     const fixture = await mount(FooterComponent);
-    const toastService = TestBed.inject(ToastService);
+    const success = vi.spyOn(toast, 'success');
 
     fixture.componentInstance.onCvDownload();
 
-    expect(toastService.toasts().length).toBe(1);
-    expect(toastService.toasts()[0].tone).toBe('success');
+    expect(success).toHaveBeenCalledOnce();
   });
 
   it('remonte en haut et y ramène aussi le focus clavier', async () => {

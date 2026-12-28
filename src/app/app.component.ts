@@ -10,13 +10,15 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { ToasterLabelsDirective } from '@brice150/socle-ui/toaster-labels';
+import { NgxSonnerToaster } from 'ngx-sonner';
 import { filter, map } from 'rxjs';
 import { LanguageService } from './core/services/language.service';
 import { PointerEffectsService } from './core/services/pointer-effects.service';
+import { ThemeService } from './core/services/theme.service';
 import { CommandPaletteComponent } from './shared/components/command-palette/command-palette.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { HeaderComponent } from './shared/components/header/header.component';
-import { ToastHostComponent } from './shared/components/toast-host/toast-host.component';
 
 @Component({
   selector: 'app-root',
@@ -24,7 +26,8 @@ import { ToastHostComponent } from './shared/components/toast-host/toast-host.co
     RouterOutlet,
     HeaderComponent,
     FooterComponent,
-    ToastHostComponent,
+    NgxSonnerToaster,
+    ToasterLabelsDirective,
     CommandPaletteComponent,
   ],
   templateUrl: './app.component.html',
@@ -33,6 +36,7 @@ import { ToastHostComponent } from './shared/components/toast-host/toast-host.co
 })
 export class AppComponent {
   readonly t = inject(LanguageService).t;
+  readonly theme = inject(ThemeService).theme;
 
   private readonly router = inject(Router);
 

@@ -160,13 +160,14 @@ ESLint impose notamment `OnPush` sur tous les composants, l'absence de `any` et 
 règles d'accessibilité des templates Angular.
 
 Les tests tournent sous Vitest, sur jsdom : 244 tests, sans navigateur à installer.
-La couverture est verrouillée par un seuil que la CI refuse de voir baisser — 95 %
+La couverture est verrouillée par un seuil, vérifié par la suite complète en local — 95 %
 des instructions, des branches, des fonctions et des lignes. Les gabarits compilés
 et le bootstrap en sont exclus : ce n'est pas du code qu'on teste, et les compter
 diluerait le chiffre.
 
 ### Intégration continue
 
-Chaque push et chaque pull request déclenchent un job unique : installation,
-vérification du formatage Prettier, ESLint, tests, puis build de production. Un
-nouveau push sur une branche annule le run encore en cours.
+Une pull request prête déclenche un job unique : installation, vérification du
+formatage Prettier, ESLint, tests des fichiers touchés (`npm run test:affected`),
+puis build de production. La suite complète et ses seuils de couverture se lancent
+en local. Un nouveau push sur la branche annule le run encore en cours.

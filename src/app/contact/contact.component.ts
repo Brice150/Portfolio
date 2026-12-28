@@ -12,13 +12,13 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputComponent } from '@brice150/socle-ui/input';
 import { TextareaComponent } from '@brice150/socle-ui/textarea';
+import { toast } from 'ngx-sonner';
 import { profile } from '../shared/data/profile';
 import { IconName } from '../core/interfaces/icon';
 import { fromDictionary } from '../core/i18n/localize';
 import { AnalyticsService } from '../core/services/analytics.service';
 import { LanguageService } from '../core/services/language.service';
 import { SeoService } from '../core/services/seo.service';
-import { ToastService } from '../core/services/toast.service';
 import { IconComponent } from '../shared/components/icon/icon.component';
 import { PageHeroComponent } from '../shared/components/page-hero/page-hero.component';
 import { CopyTextDirective } from '../shared/directives/copy-text.directive';
@@ -56,7 +56,6 @@ interface ContactChannel {
 export class ContactComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly toastService = inject(ToastService);
   private readonly seoService = inject(SeoService);
   private readonly document = inject(DOCUMENT);
   private readonly languageService = inject(LanguageService);
@@ -205,12 +204,12 @@ export class ContactComponent implements OnInit {
           this.status.set('sent');
           this.form.reset();
           this.analyticsService.track('contact_sent');
-          this.toastService.success(this.t().toast.messageSent);
+          toast.success(this.t().toast.messageSent);
         },
         error: (error: HttpErrorResponse) => {
           this.status.set('error');
           this.errorStatus.set(error.status);
-          this.toastService.error(this.t().toast.messageFailed);
+          toast.error(this.t().toast.messageFailed);
         },
       });
   }

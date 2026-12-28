@@ -19,7 +19,12 @@
   <app-footer />
 }
 
-<app-toast-host />
+<ngx-sonner-toaster
+  uiToasterLabels
+  position="bottom-center"
+  [theme]="theme()"
+  [closeButton]="true"
+/>
 
 <!-- Chargée une fois la page au repos : ses données (projets compris) ne
      pèsent pas sur le premier affichage. Un clic sur le bouton avant son
