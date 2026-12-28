@@ -155,7 +155,7 @@ export const fr = {
       'Life Rise',
       '2025 — 2026',
       'https://life-rise.web.app/',
-      'Toute la vie quotidienne dans une seule application : **22 espaces de gestion** reliés par un **assistant conversationnel** qui agit après confirmation. Jusqu’à 6 profils par compte, cache hors ligne et abonnement Stripe.',
+      'Toute la vie quotidienne dans une seule application : **22 espaces de gestion** reliés par un **assistant conversationnel** qui agit après confirmation. Jusqu’à 4 profils par compte, cache hors ligne et abonnement Stripe.',
       ['Angular', 'Firebase', 'IndexedDB', 'IA générative', 'Stripe'],
     ],
     [
@@ -427,7 +427,7 @@ export const en = {
       'Life Rise',
       '2025 — 2026',
       'https://life-rise.web.app/',
-      'All of daily life in a single application: **22 management spaces** tied together by a **conversational assistant** that acts after confirmation. Up to 6 profiles per account, offline cache and Stripe subscription.',
+      'All of daily life in a single application: **22 management spaces** tied together by a **conversational assistant** that acts after confirmation. Up to 4 profiles per account, offline cache and Stripe subscription.',
       ['Angular', 'Firebase', 'IndexedDB', 'Generative AI', 'Stripe'],
     ],
     [

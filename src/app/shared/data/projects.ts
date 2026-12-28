@@ -39,7 +39,7 @@ export const projects: Project[] = [
       { label: l('Espaces', 'Spaces'), value: l('22', '22') },
       {
         label: l('Profils', 'Profiles'),
-        value: l('6 par compte', '6 per account'),
+        value: l('4 par compte', '4 per account'),
       },
       {
         label: l('Assistant', 'Assistant'),
@@ -85,8 +85,8 @@ export const projects: Project[] = [
           'Built for groups, not just for one',
         ),
         body: l(
-          'Jusqu’à 6 profils par compte, avec partage de recettes, de séances de sport et d’éléments d’inventaire, gestion à plusieurs des tâches et des repas, et une messagerie temps réel avec réactions. Les finances, elles, restent strictement personnelles à chaque profil. C’est la partie qui a demandé le plus de soin sur le modèle de données : décider, domaine par domaine, ce qui se partage et ce qui ne se partage pas.',
-          'Up to 6 profiles per account, with sharing of recipes, workouts and inventory items, collaborative management of tasks and meals, and real-time messaging with reactions. Finances, by contrast, stay strictly private to each profile. That is the part that demanded the most care in the data model: deciding, domain by domain, what is shared and what is not.',
+          'Jusqu’à 4 profils par compte, avec partage de recettes, de séances de sport et d’éléments d’inventaire, gestion à plusieurs des tâches et des repas, et une messagerie temps réel avec réactions. Les finances, elles, restent strictement personnelles à chaque profil. C’est la partie qui a demandé le plus de soin sur le modèle de données : décider, domaine par domaine, ce qui se partage et ce qui ne se partage pas.',
+          'Up to 4 profiles per account, with sharing of recipes, workouts and inventory items, collaborative management of tasks and meals, and real-time messaging with reactions. Finances, by contrast, stay strictly private to each profile. That is the part that demanded the most care in the data model: deciding, domain by domain, what is shared and what is not.',
         ),
       },
       {
@@ -129,7 +129,7 @@ export const projects: Project[] = [
         '22 espaces de gestion, du tableau de bord aux prévisions',
         'Assistant conversationnel capable de créer, modifier et supprimer après confirmation',
         'Complétion automatique des formulaires à partir du contexte',
-        'Jusqu’à 6 profils par compte, avec partage d’éléments entre profils',
+        'Jusqu’à 4 profils par compte, avec partage d’éléments entre profils',
         'Finances strictement personnelles à chaque profil',
         'Messagerie temps réel avec réactions',
         'Dessin de schémas directement dans les notes',
@@ -145,7 +145,7 @@ export const projects: Project[] = [
         '22 management spaces, from the dashboard to forecasts',
         'A conversational assistant able to create, edit and delete after confirmation',
         'Automatic form completion from context',
-        'Up to 6 profiles per account, with item sharing between profiles',
+        'Up to 4 profiles per account, with item sharing between profiles',
         'Finances kept strictly private to each profile',
         'Real-time messaging with reactions',
         'Diagrams drawn straight into notes',
