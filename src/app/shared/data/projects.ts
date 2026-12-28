@@ -139,7 +139,7 @@ export const projects: Project[] = [
         'Pages publiques prérendues au build, pour un premier affichage immédiat',
         'Données hébergées en Europe et conformité RGPD',
         'Règles Firestore testées sur émulateur et App Check exigé sur les fonctions',
-        'Format, lint et build rejoués par la CI sur chaque pull request, puis déploiement automatique sur Firebase',
+        'Format, lint, tests ciblés et build rejoués par la CI sur chaque pull request, puis déploiement automatique sur Firebase',
       ],
       [
         '22 management spaces, from the dashboard to forecasts',
@@ -155,7 +155,7 @@ export const projects: Project[] = [
         'Public pages prerendered at build time, for an instant first paint',
         'Data hosted in Europe and GDPR compliance',
         'Firestore rules tested on the emulator and App Check required on functions',
-        'Formatting, linting and build replayed by CI on every pull request, then an automatic deployment to Firebase',
+        'Formatting, linting, targeted tests and build replayed by CI on every pull request, then an automatic deployment to Firebase',
       ],
     ),
     links: {
@@ -385,7 +385,7 @@ export const projects: Project[] = [
         'Formulaire de contact validé, présélectionné selon le profil',
         'Recrutement : offres filtrables par contrat et candidature',
         'Formulaires en démonstration : rien n’est envoyé',
-        'Tests, lint et build rejoués par la CI, puis déploiement automatique sur Firebase',
+        'Tests ciblés, lint et build rejoués par la CI, puis déploiement automatique sur Firebase',
       ],
       [
         'Home page with an animated business card and profile-based paths',
@@ -393,7 +393,7 @@ export const projects: Project[] = [
         'Validated contact form, preselected from the profile',
         'Careers: openings filtered by contract, and applications',
         'Demonstration forms: nothing is sent',
-        'Tests, linting and build replayed by CI, then an automatic deployment to Firebase',
+        'Targeted tests, linting and build replayed by CI, then an automatic deployment to Firebase',
       ],
     ),
     links: {
@@ -484,7 +484,7 @@ export const projects: Project[] = [
         'Système de correspondance réciproque',
         'Messagerie entre profils correspondants',
         'API REST Java/Spring Boot sur base PostgreSQL',
-        'Tests front, tests back et parcours de bout en bout, rejoués par la CI',
+        'Tests front ciblés et tests back rejoués par la CI, parcours de bout en bout lancés à la demande',
       ],
       [
         'Sign-up, authentication and profile management',
@@ -493,7 +493,7 @@ export const projects: Project[] = [
         'Mutual matching system',
         'Messaging between matched profiles',
         'Java/Spring Boot REST API on a PostgreSQL database',
-        'Front-end tests, back-end tests and end-to-end journeys, replayed by CI',
+        'Targeted front-end tests and back-end tests replayed by CI, end-to-end journeys run on demand',
       ],
     ),
     links: {
@@ -611,7 +611,7 @@ export const projects: Project[] = [
         'Un point d’entrée par composant : une page ne charge que ce qu’elle utilise',
         'Storybook avec audit axe-core sur chaque story et bascule de thème',
         'Publié sur npm (@brice150/socle-ui), avec journal des changements et guides de migration',
-        'Format, lint, tests et builds rejoués par la CI sur chaque pull request, Storybook publié à chaque fusion',
+        'Format, lint, tests ciblés et builds rejoués par la CI sur chaque pull request, Storybook publié à chaque fusion',
       ],
       [
         '66 components and 9 directives: inputs, navigation, feedback, panels, tables, charts, world map',
@@ -624,7 +624,7 @@ export const projects: Project[] = [
         'One entry point per component: a page only loads what it uses',
         'Storybook with an axe-core audit on every story and a theme switch',
         'Published on npm (@brice150/socle-ui), with a changelog and migration guides',
-        'Formatting, linting, tests and builds replayed by CI on every pull request, Storybook published on every merge',
+        'Formatting, linting, targeted tests and builds replayed by CI on every pull request, Storybook published on every merge',
       ],
     ),
     links: {
@@ -702,7 +702,7 @@ export const projects: Project[] = [
         'Maquettes desktop et mobile réellement défilables',
         'Routes prérendues, dont les fiches projet générées à partir des données',
         'Aucune dépendance d’icônes ni de carrousel : tout est fait main',
-        'Tests, lint et build rejoués par la CI à chaque push, puis déploiement automatique sur Firebase',
+        'Tests ciblés, lint et build rejoués par la CI sur chaque pull request, puis déploiement automatique sur Firebase',
       ],
       [
         'Light, dark or system theme, with 4 accent colours',
@@ -710,7 +710,7 @@ export const projects: Project[] = [
         'Desktop and mobile mock-ups that genuinely scroll',
         'Prerendered routes, including project pages generated from the data',
         'No icon or carousel dependency: everything is hand-made',
-        'Tests, linting and build replayed by CI on every push, then an automatic deployment to Firebase',
+        'Targeted tests, linting and build replayed by CI on every pull request, then an automatic deployment to Firebase',
       ],
     ),
     links: {
