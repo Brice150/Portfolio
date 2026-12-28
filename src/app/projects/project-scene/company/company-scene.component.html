@@ -1,0 +1,46 @@
+<app-scene-window url="brice150.github.io/CARD">
+  <div class="app" aria-hidden="true">
+    <div class="bar">
+      <strong>Maison Aurèle</strong>
+      <span class="tab" [class.is-active]="page() === 'home'">Accueil</span>
+      <span class="tab" data-jobs [class.is-active]="page() === 'jobs'"
+        >Recrutement</span
+      >
+    </div>
+
+    @if (page() === 'home') {
+      <div class="home">
+        <span class="headline"
+          >Des lieux choisis avec <em>soin</em>, gérés dans la
+          <em>durée</em>.</span
+        >
+        <div class="card" data-card [class.is-flipped]="flipped()">
+          <div class="face front">
+            <strong>Maison Aurèle</strong>
+            <small>Agence immobilière</small>
+          </div>
+          <div class="face back">
+            <strong>Camille Aurèle</strong>
+            <span>02 61 91 24 60</span>
+            <span>bonjour&#64;maison-aurele.example.com</span>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="jobs">
+        <div class="job">
+          <small>CDI · Nantes</small>
+          <strong>Gestionnaire locatif</strong>
+          <span class="button" data-apply>{{
+            applied() ? 'Candidature prête' : 'Postuler'
+          }}</span>
+        </div>
+        <div class="job">
+          <small>Alternance · Nantes</small>
+          <strong>Communication</strong>
+          <span class="button">Postuler</span>
+        </div>
+      </div>
+    }
+  </div>
+</app-scene-window>

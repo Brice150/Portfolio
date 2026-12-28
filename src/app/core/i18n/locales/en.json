@@ -200,7 +200,7 @@
       "life": "Life Rise: ask Bob to create an event, then move a task",
       "game": "Game Time: live drawing, then word games",
       "socle": "Socle UI: the command palette switches the theme",
-      "simulator": "Simulator: two answers about the household, and the grant estimate appears",
+      "company": "Company website: the business card flips, then an application from the openings",
       "portfolio": "Portfolio: AI agents build the page, then the visitor picks a colour and a language",
       "pickme": "Pick Me: a like, the match, then the first message"
     },
@@ -308,7 +308,7 @@
     "aiTitle": "Applied AI | Brice Lecomte, Angular & Java developer",
     "aiDescription": "The 3 AI agents I design at Open on GitHub Copilot: full-stack development from the Jira ticket, code review, GitLab merge requests. 2 days saved per week.",
     "projectsTitle": "Projects | Brice Lecomte, Angular & Java developer",
-    "projectsDescription": "6 projects designed, built and deployed solo: an accessible Angular design system, daily-life management, multiplayer games, a grant simulator and a Full-Stack Java application.",
+    "projectsDescription": "6 projects designed, built and deployed solo: an accessible Angular design system, daily-life management, multiplayer games, a company website and a Full-Stack Java application.",
     "contactTitle": "Contact | Brice Lecomte, Angular & Java developer",
     "contactDescription": "Contact Brice Lecomte, Full-Stack Angular and Java developer: form, email or LinkedIn. Answer within 48 working hours.",
     "notFoundTitle": "Page not found | Brice Lecomte",

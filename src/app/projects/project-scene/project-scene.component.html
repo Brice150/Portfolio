@@ -36,13 +36,13 @@
       <figcaption>{{ t().projectDetail.scene.socle }}</figcaption>
     </figure>
   }
-  @case ('simulateur-renovation') {
+  @case ('site-entreprise') {
     <figure>
-      <app-simulator-scene
+      <app-company-scene
         role="img"
-        [attr.aria-label]="t().projectDetail.scene.simulator"
+        [attr.aria-label]="t().projectDetail.scene.company"
       />
-      <figcaption>{{ t().projectDetail.scene.simulator }}</figcaption>
+      <figcaption>{{ t().projectDetail.scene.company }}</figcaption>
     </figure>
   }
   @case ('portfolio') {

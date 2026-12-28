@@ -72,14 +72,10 @@ describe('ProjectDetailComponent', () => {
     expect(slugs.slice(0, 3)).toEqual(['portfolio', 'socle-ui', 'life-rise']);
   });
 
-  it('garde Pick Me après Game Time et le simulateur à sa suite', () => {
+  it('termine par Game Time et Pick Me', () => {
     const slugs = projectsByDate().map((project) => project.slug);
 
-    expect(slugs.slice(3)).toEqual([
-      'gametime',
-      'pickme',
-      'simulateur-renovation',
-    ]);
+    expect(slugs.slice(-2)).toEqual(['gametime', 'pickme']);
   });
 
   it('propose le paquet npm d’une bibliothèque', async () => {
