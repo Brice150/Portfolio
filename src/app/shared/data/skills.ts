@@ -74,8 +74,8 @@ export const skillGroups: SkillGroup[] = [
         name: l('Tests front (Vitest, Playwright)', 'Front-end testing'),
         level: 84,
         note: l(
-          'Vitest pour les composants, les services et les guards, Playwright pour les parcours complets. Un plancher de 95 % de couverture sur chaque projet, vérifié par la CI à chaque push.',
-          'Vitest for components, services and guards, Playwright for full journeys. A 95% coverage floor on every project, checked by CI on every push.',
+          'Vitest pour les composants, les services et les guards, Playwright pour les parcours complets. Sur mes applications, un plancher d’au moins 95 % de couverture, vérifié par la suite complète ; sur chaque pull request, la CI lance les tests des fichiers touchés.',
+          'Vitest for components, services and guards, Playwright for full journeys. On my applications, a coverage floor of at least 95%, checked by the full suite; on every pull request, CI runs the tests for the files touched.',
         ),
       },
       {
@@ -206,8 +206,8 @@ export const skillGroups: SkillGroup[] = [
         name: l('CI/CD & déploiement', 'CI/CD & deployment'),
         level: 72,
         note: l(
-          'Pipelines GitLab CI en mission, GitHub Actions sur mes projets personnels : format, lint, tests et build à chaque push, puis déploiement automatique en production sur Firebase Hosting ou GitHub Pages.',
-          'GitLab CI pipelines on assignment, GitHub Actions on my own projects: formatting, linting, tests and build on every push, then an automatic deployment to production on Firebase Hosting or GitHub Pages.',
+          'Pipelines GitLab CI en mission, GitHub Actions sur mes projets personnels : format, lint, tests et build sur chaque pull request, puis déploiement automatique en production sur Firebase Hosting ou GitHub Pages.',
+          'GitLab CI pipelines on assignment, GitHub Actions on my own projects: formatting, linting, tests and build on every pull request, then an automatic deployment to production on Firebase Hosting or GitHub Pages.',
         ),
       },
       {
@@ -289,8 +289,8 @@ export const practices: Practice[] = [
     icon: 'check',
     title: l('Une CI qui fait foi', 'CI as the referee'),
     description: l(
-      'Format, lint, tests et build rejoués à chaque push, un plancher de couverture que la CI refuse de voir baisser, puis un déploiement automatique. Ce qui n’est pas vérifié par la machine finit par casser.',
-      'Formatting, linting, tests and build replayed on every push, a coverage floor CI refuses to see drop, then an automatic deployment. Whatever the machine does not check ends up breaking.',
+      'Format, lint, tests des fichiers touchés et build rejoués sur chaque pull request, puis un déploiement automatique à la fusion. Ce qui n’est pas vérifié par la machine finit par casser.',
+      'Formatting, linting, tests for the files touched and build replayed on every pull request, then an automatic deployment on merge. Whatever the machine does not check ends up breaking.',
     ),
   },
 ];
