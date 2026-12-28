@@ -29,7 +29,7 @@ en avant sont celles qu'il applique à lui-même.
 | UI                      | Socle UI (`@brice150/socle-ui`) + CDK        | Mon design system, habillé par les jetons du portfolio   |
 | Styles                  | CSS natif, `light-dark()`, container queries | Un seul jeu de tokens pour les deux thèmes               |
 | Icônes                  | SVG inline maison                            | Zéro requête réseau, zéro police d'icônes                |
-| Formulaire              | Reactive Forms typés + Formspree             | Pas de backend à maintenir                               |
+| Formulaire              | Signal Forms + Formspree                     | Pas de backend à maintenir                               |
 
 Aucune dépendance de carrousel ni d'icônes : tout est fait main. Les notifications
 viennent de `ngx-sonner`.

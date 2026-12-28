@@ -15,8 +15,8 @@ export const skillGroups: SkillGroup[] = [
         name: l('Angular', 'Angular'),
         level: 95,
         note: l(
-          'Versions 12 à 22. Architecture par features, lazy loading, signals, formulaires réactifs typés, SSR et prerendering.',
-          'Versions 12 to 22. Feature-based architecture, lazy loading, signals, typed reactive forms, SSR and prerendering.',
+          'Versions 12 à 22. Architecture par features, lazy loading, signals, Signal Forms, SSR et prerendering.',
+          'Versions 12 to 22. Feature-based architecture, lazy loading, signals, Signal Forms, SSR and prerendering.',
         ),
       },
       {
@@ -270,8 +270,8 @@ export const practices: Practice[] = [
     icon: 'shield',
     title: l('Typage strict de bout en bout', 'Strict typing end to end'),
     description: l(
-      'Interfaces partagées, formulaires réactifs typés, templates vérifiés strictement. Les erreurs se voient à la compilation, pas en production.',
-      'Shared interfaces, typed reactive forms, strictly checked templates. Errors show up at compile time, not in production.',
+      'Interfaces partagées, formulaires typés, templates vérifiés strictement. Les erreurs se voient à la compilation, pas en production.',
+      'Shared interfaces, typed forms, strictly checked templates. Errors show up at compile time, not in production.',
     ),
   },
   {
