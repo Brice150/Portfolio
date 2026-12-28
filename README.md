@@ -31,7 +31,8 @@ en avant sont celles qu'il applique à lui-même.
 | Icônes                  | SVG inline maison                            | Zéro requête réseau, zéro police d'icônes                |
 | Formulaire              | Reactive Forms typés + Formspree             | Pas de backend à maintenir                               |
 
-Aucune dépendance de carrousel, de notifications ou d'icônes : tout est fait main.
+Aucune dépendance de carrousel ni d'icônes : tout est fait main. Les notifications
+viennent de `ngx-sonner`.
 
 ## Accessibilité
 
@@ -148,6 +149,16 @@ Socle UI fait exception : c'est une bibliothèque, pas un site. Sa maquette desk
 une capture du Storybook (`npm run build-storybook` dans le dépôt Socle-UI, servi en
 local), et sa maquette mobile assemble des stories réelles rendues en thème sombre.
 
+## CV
+
+Les deux CV (`src/assets/files`) sont générés depuis `tools/cv/content.mjs` :
+
+```bash
+node tools/cv/build-cv.mjs
+```
+
+Chrome est nécessaire ; `CHROME_PATH` désigne un autre exécutable.
+
 ## Qualité
 
 ```bash
@@ -159,7 +170,7 @@ npm run test:ci
 ESLint impose notamment `OnPush` sur tous les composants, l'absence de `any` et les
 règles d'accessibilité des templates Angular.
 
-Les tests tournent sous Vitest, sur jsdom : 244 tests, sans navigateur à installer.
+Les tests tournent sous Vitest, sur jsdom : 280 tests, sans navigateur à installer.
 La couverture est verrouillée par un seuil, vérifié par la suite complète en local — 95 %
 des instructions, des branches, des fonctions et des lignes. Les gabarits compilés
 et le bootstrap en sont exclus : ce n'est pas du code qu'on teste, et les compter

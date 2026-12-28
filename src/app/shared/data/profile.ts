@@ -114,8 +114,8 @@ export const highlights: Highlight[] = [
     value: l('6', '6'),
     label: l('projets personnels aboutis', 'personal projects completed'),
     detail: l(
-      'Menés de bout en bout : conception, développement, déploiement et maintenance. 5 sont en ligne aujourd’hui, dont un design system partagé par cinq applications.',
-      'Taken end to end: design, development, deployment and maintenance. 5 of them are online today, including a design system shared by five applications.',
+      'Menés de bout en bout : conception, développement, déploiement et maintenance. Tous sont en ligne aujourd’hui, dont un design system partagé par cinq applications.',
+      'Taken end to end: design, development, deployment and maintenance. All of them are online today, including a design system shared by five applications.',
     ),
   },
   {
