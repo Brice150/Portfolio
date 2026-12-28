@@ -329,7 +329,7 @@ export const projects: Project[] = [
       desktop: 'projects/company-desktop.webp',
       mobile: 'projects/company-mobile.webp',
     },
-    stack: ['Angular', 'TypeScript', 'Socle UI', 'Firebase'],
+    stack: ['Angular', 'TypeScript', 'Socle UI'],
     facts: [
       { label: l('Nature', 'Nature'), value: l('Site vitrine', 'Showcase') },
       {
@@ -340,7 +340,10 @@ export const projects: Project[] = [
         label: l('Détection', 'Detection'),
         value: l('Zoneless + OnPush', 'Zoneless + OnPush'),
       },
-      { label: l('Hébergement', 'Hosting'), value: l('Firebase', 'Firebase') },
+      {
+        label: l('Hébergement', 'Hosting'),
+        value: l('GitHub Pages', 'GitHub Pages'),
+      },
     ],
     context: l(
       'La plupart des petites entreprises attendent la même chose de leur site : dire qui elles sont, donner leurs coordonnées, recevoir des messages et parfois recruter. Ce projet en fait un produit réutilisable, présenté ici avec Maison Aurèle, une agence fictive.',
@@ -382,7 +385,7 @@ export const projects: Project[] = [
         'Formulaire de contact validé, présélectionné selon le profil',
         'Recrutement : offres filtrables par contrat et candidature',
         'Formulaires en démonstration : rien n’est envoyé',
-        'Tests, lint et build rejoués par la CI, puis déploiement automatique sur Firebase',
+        'Tests, lint et build rejoués par la CI, puis déploiement automatique sur GitHub Pages',
       ],
       [
         'Home page with an animated business card and profile-based paths',
@@ -390,11 +393,11 @@ export const projects: Project[] = [
         'Validated contact form, preselected from the profile',
         'Careers: openings filtered by contract, and applications',
         'Demonstration forms: nothing is sent',
-        'Tests, linting and build replayed by CI, then an automatic deployment to Firebase',
+        'Tests, linting and build replayed by CI, then an automatic deployment to GitHub Pages',
       ],
     ),
     links: {
-      live: 'https://vitrine-immo.web.app/',
+      live: 'https://brice150.github.io/CARD/',
     },
   },
   {
