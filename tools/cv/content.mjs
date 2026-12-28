@@ -145,6 +145,13 @@ export const fr = {
   online: 'En ligne',
   projects: [
     [
+      'Mon portfolio',
+      '2026',
+      'https://portfolio-brice.web.app/',
+      'Pages **prérendues**, détection de changement **sans Zone.js**, bilinguisme et accessibilité dès la conception.',
+      ['Angular 21', 'SSR / Prerendering'],
+    ],
+    [
       'Life Rise',
       '2025 — 2026',
       'https://life-rise.web.app/',
@@ -178,13 +185,6 @@ export const fr = {
       'https://vitrine-entreprise.web.app/',
       'Site vitrine dont tout le contenu est une donnée : une autre entreprise, c’est un autre fichier.',
       ['Angular', 'Firebase'],
-    ],
-    [
-      'Mon portfolio',
-      '2026',
-      'https://portfolio-brice.web.app/',
-      'Pages **prérendues**, détection de changement **sans Zone.js**, bilinguisme et accessibilité dès la conception.',
-      ['Angular 21', 'SSR / Prerendering'],
     ],
   ],
   services: [
@@ -417,6 +417,13 @@ export const en = {
   online: 'Live',
   projects: [
     [
+      'My portfolio',
+      '2026',
+      'https://portfolio-brice.web.app/',
+      '**Prerendered** pages, change detection **without Zone.js**, bilingual content and accessibility from the design stage.',
+      ['Angular 21', 'SSR / Prerendering'],
+    ],
+    [
       'Life Rise',
       '2025 — 2026',
       'https://life-rise.web.app/',
@@ -450,13 +457,6 @@ export const en = {
       'https://vitrine-entreprise.web.app/',
       'A showcase website whose whole content is data: another company is just another file.',
       ['Angular', 'Firebase'],
-    ],
-    [
-      'My portfolio',
-      '2026',
-      'https://portfolio-brice.web.app/',
-      '**Prerendered** pages, change detection **without Zone.js**, bilingual content and accessibility from the design stage.',
-      ['Angular 21', 'SSR / Prerendering'],
     ],
   ],
   services: [
